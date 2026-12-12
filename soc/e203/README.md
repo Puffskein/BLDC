@@ -58,7 +58,7 @@ python tools/build_fpga.py --gw-sh C:/Gowin/IDE/bin/gw_sh.exe
 
 工具路径按实际安装修改。脚本为 HDL/Gowin 创建独立英文临时目录。若 Windows 应用沙箱的临时目录过长，可将 `BLDC_BUILD_ROOT` 设置为一个已有的短英文可写目录，例如 `D:/build_tmp`。
 
-Gowin 完成后，新产物放在 `verification/fpga/impl/`。必须重新检查新版本时序和管脚；实验四原版的综合、上板与 Flash PASS 不能直接继承。不要用原来的 `D:/fpga/e203_primer25k` 入口编译此版本。
+Gowin 完成后，新产物放在 `verification/fpga/impl/`。位流和部分构建输出由仓库根目录的 `.gitignore` 排除。2026-12-12 构建记录对应的位流见[历史文件](../../verification/README.md#历史文件)。每次重新构建后都要复核新版本时序和管脚。不要用原来的 `D:/fpga/e203_primer25k` 入口编译此版本。
 
 当前构建未接电机控制输出；接入 100 MHz 时钟、BLDC 寄存器/CDC、死区/Break、Hall、IRQ 及固件换相后，还需要完整 SoC 和实物验收。
 

@@ -14,3 +14,26 @@ syn/build_timer/
 /soc/e203/verification/fpga/impl/pnr/e203_primer25k.p
 /soc/e203/verification/fpga/impl/pnr/e203_primer25k.pr
 /verification/ubuntu_results.tar.gz
+
+# Historical documents and optional waveform previews
+/doc/BLDC_docs.zip
+/verification/pwm_fixed10k/gtkwave_window.png
+/verification/pwm_fixed10k/pwm_alignment_preview.png
+/verification/pwm_fixed10k/pwm_deadtime_zoom.png
+/verification/pwm_fixed10k/pwm_handshake.gtkw
+/verification/pwm_fixed10k/pwm_handshake.vcd
+
+# Local E203 build outputs (keep the pin, resource and timing evidence)
+/soc/e203/verification/fpga/console.log
+/soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k.log
+/soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k_syn.rpt.html
+/soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k_syn_resource.html
+/soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k_syn_rsc.xml
+/soc/e203/verification/fpga/impl/pnr/device.cfg
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.fs
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.log
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.power.html
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.rpt.html
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.timing_paths
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.tr.html
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k_tr_cata.html

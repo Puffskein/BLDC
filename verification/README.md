@@ -1,6 +1,6 @@
 # BLDC 验证证据索引
 
-维护核验日期：2026-12-12。保留2026-12-10功能回归/综合证据、2026-12-11实际布局布线STA和Ubuntu实跑。上述十份含SHA-256的汇总及Ubuntu原始证据可用`python3 tools/check_project.py`核验。新增的 E203 CPU 副本证据单独位于 `soc/e203/verification/`，原版备份审计入口为 `python3 tools/check_soc_copy.py`。
+执行 `python3 tools/check_project.py` 可核验 11 份 BLDC 汇总、相关文件哈希和文档链接。E203 的验证记录单独保存在 `soc/e203/verification/`。原版备份审计脚本 `tools/check_soc_copy.py` 需要本地实验四压缩包。
 
 | 证据 | 入口 | 已证明的范围 |
 |---|---|---|
@@ -30,9 +30,16 @@
 - 独立回归summary内的`not_proven`描述**该份报告自身**的边界。后来的`integration_summary.json`补充局部CDC联动，不能改写旧报告让它声称做过原本没有的验证。
 - 综合summary的`build_directory`记录当时的ASCII临时工作目录，可能已不存在；归档入口是本目录保留的报告，相应源码在项目`rtl/sim/syn`中。临时路径不是必须保留的编译依赖。
 
+## 历史文件
+
+2026-12-13 从当前版本移出了 19 个文件。可在[清理前的提交 3d0f195](https://github.com/Puffskein/BLDC/tree/3d0f1954120d621f7939bf7743872579b5fac7b6) 按原路径查看。[发布清单](public_redactions.json) 的 `files` 列出当前脱敏文件，`archived.files` 列出历史文件及其 SHA-256。核对历史文件时使用 `published_sha256`。
+
+- 文档和波形包括旧版 `doc/BLDC_docs.zip`、3 张预览图、`pwm_handshake.vcd` 和配套 GTKWave 视图。当前回归所需的 `pwm_cfg_start.vcd` 与 `pwm_fixed10k.vcd` 仍在仓库中。
+- E203 归档包括 [CPU 位流](https://github.com/Puffskein/BLDC/blob/3d0f1954120d621f7939bf7743872579b5fac7b6/soc/e203/verification/fpga/impl/pnr/e203_primer25k.fs) 和 12 个 Gowin 输出文件。原构建和时序汇总保留了该位流的哈希。复核时请取回当时的位流。当前版本仍保留资源报告、管脚报告和时序正文。
+
 ## 证据保留规则
 
-保留所有summary、原始回归日志、错误注入日志、综合报告和上述历史失败记录。`sim/build_cdc`、`sim/build_timer`、旧`syn/build_timer`及`__pycache__`为可再生缓存；源码清单中不能引用它们作为唯一实现。
+保留各项汇总、回归和错误注入日志、校验所需的综合报告及上述历史失败记录。`sim/build_cdc`、`sim/build_timer`、旧`syn/build_timer`及`__pycache__`为可再生缓存，源码清单中不能引用它们作为唯一实现。
 
 pnr目录保留工具加密综合网表、实际布线SDF、约束和原始STA；没有交付可上板BLDC镜像。独立夹具100 MHz布局布线及Ubuntu实跑通过，不能替代完整core/SoC/PLL/CDC、死区/Break或电机实物证据。原170.831 MHz综合估计和新增121.719 MHz布线后值分别记录。
 

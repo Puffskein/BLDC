@@ -4,7 +4,9 @@
 > 本仓库包含 BLDC 源码、E203 基础工程、仿真、文档及验证记录。首次公开时，移除了实验四历史压缩包、重复的 Ubuntu 结果压缩包和部分可再生成的 Gowin 中间文件。原始备份审计 `tools/check_soc_copy.py` 需要本地实验四压缩包。  
 > 已隐去日志中的本机用户名、会话目录标识和虚拟机信息。公开副本按脱敏后的报告字节计算校验值，[对照清单](verification/public_redactions.json)保留了发布前后摘要。RTL、固件、测试和对应源码哈希不变。独立检查使用 `python3 tools/check_project.py`。
 
-维护日期：2026-12-12。当前为**V0.3总体方案＋V0.4独立CDC＋V0.5独立timer/PWM**，另有独立的 [E203 CPU 基础工程](soc/e203/README.md)；电机模块尚未接入 SoC，整体不是完整电机上板工程。阅读入口：[文档索引](doc/README.md)、[验证证据索引](verification/README.md)、[执行清单](doc/BLDC_基础版执行清单.md)。
+2026-12-13 将旧文档包、部分 PWM 截图和握手波形、E203 位流及部分 Gowin 输出移出当前版本。需要复核原件时可查阅[归档清单和获取方式](verification/README.md#历史文件)。
+
+当前为**V0.3总体方案＋V0.4独立CDC＋V0.5独立timer/PWM**，另有独立的 [E203 CPU 基础工程](soc/e203/README.md)。电机模块尚未接入 SoC。阅读入口包括[文档索引](doc/README.md)、[验证证据索引](verification/README.md)、[执行清单](doc/BLDC_基础版执行清单.md)。
 
 ## 1. 当前进度
 
@@ -43,7 +45,7 @@ exp/BLDC/
 │  └─ build_timer/               可再生编译产物/错误注入副本，忽略提交
 ├─ syn/                          独立综合、布局布线夹具/约束及STA自动检查
 ├─ constraints/                  CDC约束模板和接入说明
-├─ verification/                 原始验证证据，保留提交
+├─ verification/                 验证汇总、原始证据和历史归档索引
 │  ├─ README.md                  汇总、日志、失败记录和适用范围
 │  ├─ cdc/                      CDC报告
 │  └─ timer/                    独立回归和CDC局部联动
@@ -98,7 +100,7 @@ Ubuntu原始日志与版本单独保存在`verification/ubuntu/`；最终结果�
 - 新RTL放`rtl/`，TB/测试辅助模块和回归脚本放`sim/`；规格放`doc/`，原始证据放`verification/<模块>/`。
 - 复用的 E203 SoC 单独维护在 `soc/e203/`，它有自己的 `rtl/firmware/sim/gowin_prj` 和检查记录。新增电机模块仍只维护在顶层 `rtl/`；集成时统一引用，避免复制出两份电机 RTL。`archive/` 是不可覆盖的历史备份，不用于日常编译。
 - 编译副本和注入错误的RTL只放`build_*`；正式源文件只维护一份。`.gitignore`排除build目录及Python缓存。
-- 保存summary、原始日志、综合HTML和有意义的失败记录。不要为了目录整齐改名或搬动报告中的链接目标。
+- 保留汇总、校验所需的原件和有意义的失败记录。已归档的生成文件由 `.gitignore` 按路径排除。变更证据位置时同步更新索引和文档链接。
 - 修改源码后用`tools/check_project.py`检测证据是否过期；哈希不符时重跑受影响验证，不手动修改旧summary的哈希来“恢复PASS”。
 - 运行器会覆盖对应报告目录。要保留一个交付版本，应先将源码与报告一起归档或提交版本控制，再跑新版本。
 - 新对话先读本README、文档索引及当前模块规格。整体取舍、已实现模块和未完成任务分开记录，避免把独立模块PASS误当成整机完成。
