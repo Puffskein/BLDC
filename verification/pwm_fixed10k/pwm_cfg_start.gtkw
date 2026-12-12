@@ -1,0 +1,31 @@
+[*] Simultaneous configuration and START
+[dumpfile] "pwm_cfg_start.vcd"
+[savefile] "pwm_cfg_start.gtkw"
+[size] 1260 810
+[timestart] 55500
+*-14.2 -1 65000 100085000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[markername] AValid_CFG_START
+[markername] BRejected_CFG_START
+[sst_expanded] 0
+[signals_width] 280
+@28
+tb_pwm_config_commutation_limits.clk
+tb_pwm_config_commutation_limits.start
+tb_pwm_config_commutation_limits.stop
+tb_pwm_config_commutation_limits.valid
+tb_pwm_config_commutation_limits.ready
+tb_pwm_config_commutation_limits.applied
+tb_pwm_config_commutation_limits.rejected
+tb_pwm_config_commutation_limits.running
+tb_pwm_config_commutation_limits.trip
+@24
+tb_pwm_config_commutation_limits.k[12:0]
+tb_pwm_config_commutation_limits.dut.rate_q[12:0]
+tb_pwm_config_commutation_limits.ccr_u[16:0]
+tb_pwm_config_commutation_limits.dut.compare.ccr_u_q[16:0]
+tb_pwm_config_commutation_limits.count[15:0]
+@28
+tb_pwm_config_commutation_limits.frame
+tb_pwm_config_commutation_limits.raw[2:0]
+tb_pwm_config_commutation_limits.hi_drive[2:0]
+tb_pwm_config_commutation_limits.lo_drive[2:0]

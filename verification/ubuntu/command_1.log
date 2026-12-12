@@ -1,0 +1,8 @@
+18m_100m: PASS: tb_bldc_cdc groups=13 checks=1094 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12
+coincident_edges: PASS: tb_bldc_cdc groups=13 checks=1114 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12
+equal_clocks: PASS: tb_bldc_cdc groups=13 checks=1753 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12
+equal_shifted: PASS: tb_bldc_cdc groups=13 checks=1609 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12
+source_faster: PASS: tb_bldc_cdc groups=13 checks=4638 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12
+noninteger_ratio: PASS: tb_bldc_cdc groups=13 checks=1244 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12
+other_deadtime_width: PASS: tb_bldc_cdc groups=13 checks=1094 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=8
+CDC REGRESSION PASS: 8 runs; /tmp/bldc-validation.k4Mw2K9H/BLDC/verification/cdc/summary.json

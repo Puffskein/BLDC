@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "scope": "Gowin synthesis only, GW5A-LV25MG121NC1/I0, global synthesis frequency 100 MHz",
+  "build_directory": "C:\\Users\\local-user\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}\\Temp\\bldc_timer_syn_ufp4z1tv",
+  "post_route_timing": "NOT RUN",
+  "reports": [
+    "impl/gwsynthesis/timer.log",
+    "impl/gwsynthesis/timer_syn.rpt.html",
+    "impl/gwsynthesis/timer_syn_resource.html"
+  ],
+  "sha256": {
+    "rtl/bldc_timer.sv": "ccfab0732992b66036e99e5d9efd84455793148b261bc680becfd3d7e1bc3c93",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "sim/bldc_timer_pwm_harness.sv": "454d4daac617d38e5556405971f8cc80cfd13bf9e1af1fb4661ad4a1ddbb5b77",
+    "syn/timer.sdc": "b836890e79ee01bae2808bc5f88d7916a3ea760f693940fa3bb9444e9cdb2c1c",
+    "syn/run_timer_synth.py": "78e930901a4cb48251e1a84a2a213fd8284775c03b091d540e8ee1aa811c86b8"
+  }
+}

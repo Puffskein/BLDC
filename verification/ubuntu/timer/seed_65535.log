@@ -1,0 +1,7 @@
+CASE small values / full duty matrix
+CASE defaults / ARR max / PSC max / combined max finite prefix
+CASE live update / shorten / lengthen / ARR zero / PSC changes
+CASE all 64 phase commands / both rectification policies
+CASE deterministic random live updates / pauses / resets
+CASE config+START / reset+STOP+apply priority
+PASS: seed=65535 checked_clocks=1377569 steps=338549 periods=1341 applies=698

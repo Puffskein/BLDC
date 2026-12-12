@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "scope": "registered standalone timer/PWM characterization fixture",
+  "build_directory": "C:\\Users\\local-user\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{1b72a852-3c2d-4c8f-807b-d0d817977898}\\Temp\\bldc_timer_pnr_rm7nu_vu",
+  "clock_ns": 10,
+  "setup_uncertainty_ns": 0.2,
+  "hold_uncertainty_ns": 0.1,
+  "device": "GW5A-LV25MG121NC1/I0",
+  "sha256": {
+    "rtl/bldc_timer.sv": "ccfab0732992b66036e99e5d9efd84455793148b261bc680becfd3d7e1bc3c93",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "sim/bldc_timer_pwm_harness.sv": "454d4daac617d38e5556405971f8cc80cfd13bf9e1af1fb4661ad4a1ddbb5b77",
+    "syn/bldc_timer_timing_top.sv": "f05aa29314b49ec7acb09a2eaab246bf1983848d95a269e7a71355b92fc4ebc2",
+    "syn/timer_pnr.sdc": "f64ea77d28c6a379375342c95cbac88dff7bab058c3dacad8066ea19c4060618",
+    "syn/timer_pnr.cst": "a7fd155fbd6cd5f2e1b0e1c24b3d0afb49a8123d6776ccc34d037cbb6e26c721",
+    "syn/run_timer_pnr.py": "743d0a1b7f10827c3d645318fbc04e1443809dec29aef4844aa47017d06924c5",
+    "syn/check_timer_timing.py": "efabd17a048b95e5bc3e95c31dca3d7f4b8779ade7466b72db64d2b30c025f78"
+  },
+  "exit_code": 0,
+  "reports": [
+    "run.tcl",
+    "timer_pnr.cst",
+    "timer_pnr.sdc",
+    "impl/gwsynthesis/timer.log",
+    "impl/gwsynthesis/timer.vg",
+    "impl/gwsynthesis/timer_syn.rpt.html",
+    "impl/gwsynthesis/timer_syn_resource.html",
+    "impl/pnr/timer.log",
+    "impl/pnr/timer.pin.html",
+    "impl/pnr/timer.power.html",
+    "impl/pnr/timer.rpt.html",
+    "impl/pnr/timer.rpt.txt",
+    "impl/pnr/timer.sdf",
+    "impl/pnr/timer.tr",
+    "impl/pnr/timer.tr.html",
+    "impl/pnr/timer_tr_cata.html",
+    "impl/pnr/timer_tr_content.html"
+  ],
+  "timing_summary": "timing_summary.json"
+}

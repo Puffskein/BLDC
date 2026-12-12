@@ -1,0 +1,47 @@
+[*] BLDC fixed 10 kHz PWM
+[dumpfile] "pwm_fixed10k.vcd"
+[savefile] "pwm_fixed10k.gtkw"
+[timestart] 5180000000
+[size] 1280 820
+*-26.0 -1 5200595000 5300595000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[markername] AFrame_start
+[markername] BNext_frame
+[sst_width] 200
+[signals_width] 240
+[sst_expanded] 0
+@200
+-Configuration
+@24
+tb_pwm_fixed10k.rate[12:0]
+tb_pwm_fixed10k.mode[1:0]
+tb_pwm_fixed10k.dt[11:0]
+tb_pwm_fixed10k.u[16:0]
+tb_pwm_fixed10k.v[16:0]
+tb_pwm_fixed10k.w[16:0]
+@28
+tb_pwm_fixed10k.running
+tb_pwm_fixed10k.frame
+@200
+-PWM compare   U / V / W
+@28
+[color] 1
+(2)tb_pwm_fixed10k.raw[2:0]
+[color] 2
+(1)tb_pwm_fixed10k.raw[2:0]
+[color] 3
+(0)tb_pwm_fixed10k.raw[2:0]
+@200
+-U   bridge outputs
+@28
+(2)tb_pwm_fixed10k.hi_on[2:0]
+(2)tb_pwm_fixed10k.lo_on[2:0]
+@200
+-V   bridge outputs
+@28
+(1)tb_pwm_fixed10k.hi_on[2:0]
+(1)tb_pwm_fixed10k.lo_on[2:0]
+@200
+-W   bridge outputs
+@28
+(0)tb_pwm_fixed10k.hi_on[2:0]
+(0)tb_pwm_fixed10k.lo_on[2:0]

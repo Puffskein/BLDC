@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "scope": "isolated timer + PWM; core/CDC owner modeled by test driver",
+  "runs": [
+    {
+      "case": "seed_827765212",
+      "result": "PASS: seed=827765212 checked_clocks=1367292 steps=337707 periods=1357 applies=698",
+      "seconds": 110.649
+    },
+    {
+      "case": "seed_20261210",
+      "result": "PASS: seed=20261210 checked_clocks=1370041 steps=337807 periods=1363 applies=698",
+      "seconds": 109.3
+    },
+    {
+      "case": "seed_65535",
+      "result": "PASS: seed=65535 checked_clocks=1377569 steps=338549 periods=1341 applies=698",
+      "seconds": 117.485
+    },
+    {
+      "case": "psc_off_by_one",
+      "result": "PASS: intentional RTL defect detected",
+      "evidence": [
+        "FATAL: sim/tb_bldc_timer_pwm.sv:86: CHECK pre-edge cycle=7 age=0 step/slot=00 expected=11",
+        "       Time: 81000 Scope: tb_bldc_timer_pwm.tick"
+      ],
+      "seconds": 0.023
+    },
+    {
+      "case": "center_duplicate_zero",
+      "result": "PASS: intentional RTL defect detected",
+      "evidence": [
+        "FATAL: sim/tb_bldc_timer_pwm.sv:86: CHECK pre-edge cycle=5424 age=1 step/slot=10 expected=11",
+        "       Time: 54251000 Scope: tb_bldc_timer_pwm.tick"
+      ],
+      "seconds": 0.484
+    },
+    {
+      "case": "old_arr_reload",
+      "result": "PASS: intentional RTL defect detected",
+      "evidence": [
+        "FATAL: sim/tb_bldc_timer_pwm.sv:113: CHECK sample cycle=2677 mode=1 A=0 PSC=0 age=0 CNT=5/0 down=1/1 evt=0/0 raw=000/100 hi=000/000 lo=000/000 ARR=0/0 ALIGN=1/1",
+        "       Time: 26776000 Scope: tb_bldc_timer_pwm.tick"
+      ],
+      "seconds": 0.238
+    },
+    {
+      "case": "center_compare_equal",
+      "result": "PASS: intentional RTL defect detected",
+      "evidence": [
+        "FATAL: sim/tb_bldc_timer_pwm.sv:113: CHECK sample cycle=5432 mode=2 A=1 PSC=0 age=1 CNT=1/1 down=1/1 evt=0/0 raw=100/110 hi=100/110 lo=011/001 ARR=1/1 ALIGN=2/2",
+        "       Time: 54326000 Scope: tb_bldc_timer_pwm.tick"
+      ],
+      "seconds": 0.467
+    },
+    {
+      "case": "stop_applies_ccr",
+      "result": "PASS: intentional RTL defect detected",
+      "evidence": [
+        "FATAL: sim/tb_bldc_timer_pwm.sv:113: CHECK sample cycle=1314076 mode=0 A=4 PSC=1 age=0 CNT=0/0 down=0/0 evt=0/0 raw=011/110 hi=000/000 lo=000/000 ARR=4/4 ALIGN=0/0",
+        "       Time: 13140766000 Scope: tb_bldc_timer_pwm.tick"
+      ],
+      "seconds": 102.048
+    }
+  ],
+  "not_proven": [
+    "post-route 100 MHz timing",
+    "core validation/CDC integration",
+    "physical pulse integrity",
+    "power board",
+    "full period with both PSC and ARR at maximum"
+  ],
+  "sha256": {
+    "rtl/bldc_timer.sv": "ccfab0732992b66036e99e5d9efd84455793148b261bc680becfd3d7e1bc3c93",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "sim/bldc_timer_pwm_harness.sv": "454d4daac617d38e5556405971f8cc80cfd13bf9e1af1fb4661ad4a1ddbb5b77",
+    "sim/tb_bldc_timer_pwm.sv": "d2e2adc0a313db7e334932e76b255186ef87f4031c1f254d292e96d194c3289c",
+    "sim/run_timer_checks.py": "4323bf01413a07fd045d6d07f9b7a6f43dfadc680ab7557776255742de703678",
+    "doc/BLDC_timer逐拍规格.md": "b3e01201a809c6a62f69af17c3f461dc6e8e7f97eb36895856703ef999165c88"
+  }
+}

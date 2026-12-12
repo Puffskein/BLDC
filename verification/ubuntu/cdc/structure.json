@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "source guards and Icarus elaborated instance inventory",
+  "single_bit_sync_instances": [
+    "u_cfg/u_req_sync",
+    "u_cfg/u_ack_sync",
+    "u_cmd/u_req_sync",
+    "u_cmd/u_ack_sync",
+    "u_snap/u_req_sync",
+    "u_snap/u_ack_sync",
+    "u_motor_up",
+    "u_bus_up",
+    "u_stop_req",
+    "u_stop_ack"
+  ],
+  "reset_sync_instances": 2,
+  "manual_review": [
+    "first stage only feeds second stage",
+    "payload owners must hold until done",
+    "single-end reset escalates to both owners",
+    "STOP does not share mailbox"
+  ],
+  "pending": [
+    "Gowin netlist fanout/primitive checks",
+    "constraint binding",
+    "post-route setup/hold and MTBF"
+  ]
+}

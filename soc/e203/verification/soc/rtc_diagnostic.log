@@ -1,0 +1,10 @@
+loading firmware from simulator
+
+DEBUG t=           500000000 ext_rst=0 lfclk=0 aon_rst=1 watchdog=1 toggle=x stop=0 time=00000000:00000000 cmp=ffffffff:ffffffff irq=0
+DEBUG t=          1000000000 ext_rst=0 lfclk=0 aon_rst=1 watchdog=1 toggle=x stop=0 time=00000000:00000000 cmp=ffffffff:ffffffff irq=0
+DEBUG t=          1500000000 ext_rst=0 lfclk=0 aon_rst=1 watchdog=1 toggle=x stop=0 time=00000000:00000000 cmp=ffffffff:ffffffff irq=0
+DEBUG t=          2000000000 ext_rst=0 lfclk=0 aon_rst=1 watchdog=1 toggle=x stop=0 time=00000000:00000000 cmp=ffffffff:ffffffff irq=0
+DEBUG t=          2500000000 ext_rst=1 lfclk=1 aon_rst=0 watchdog=0 toggle=x stop=0 time=00000000:xxxxxxxx cmp=ffffffff:ffffffff irq=x
+DEBUG t=          3000000000 ext_rst=1 lfclk=0 aon_rst=0 watchdog=0 toggle=x stop=0 time=00000000:xxxxxxxx cmp=xxxxxxxx:xxxxxxxx irq=x
+sim/debug_boot.sv:68: $finish called at 3000000000 (1ps)
+BLDC_BASE_

@@ -1,0 +1,30 @@
+*** GOWIN Tcl Command Line Console  *** 
+Open project C:/Users/local-user/AppData/Local/Packages/openai.codex_2p2nqsd0c76g0/AC/#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}/Temp/bldc_timer_syn_ufp4z1tv/timer.gprj finished
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'C:\Users\local-user\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}\Temp\bldc_timer_syn_ufp4z1tv\bldc_timer.sv'
+Analyzing Verilog file 'C:\Users\local-user\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}\Temp\bldc_timer_syn_ufp4z1tv\bldc_pwm.sv'
+Analyzing Verilog file 'C:\Users\local-user\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}\Temp\bldc_timer_syn_ufp4z1tv\bldc_timer_pwm_harness.sv'
+Compiling module 'bldc_timer_pwm_harness'("C:\Users\local-user\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}\Temp\bldc_timer_syn_ufp4z1tv\bldc_timer_pwm_harness.sv":4)
+Compiling module 'bldc_timer'("C:\Users\local-user\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}\Temp\bldc_timer_syn_ufp4z1tv\bldc_timer.sv":4)
+Compiling module 'bldc_pwm'("C:\Users\local-user\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}\Temp\bldc_timer_syn_ufp4z1tv\bldc_pwm.sv":4)
+NOTE  (EX0101) : Current top module is "bldc_timer_pwm_harness"
+[5%] Running netlist conversion ...
+Running device independent optimization ...
+[10%] Optimizing Phase 0 completed
+[15%] Optimizing Phase 1 completed
+[25%] Optimizing Phase 2 completed
+Running inference ...
+[30%] Inferring Phase 0 completed
+[40%] Inferring Phase 1 completed
+[50%] Inferring Phase 2 completed
+[55%] Inferring Phase 3 completed
+Running technical mapping ...
+[60%] Tech-Mapping Phase 0 completed
+[65%] Tech-Mapping Phase 1 completed
+[75%] Tech-Mapping Phase 2 completed
+[80%] Tech-Mapping Phase 3 completed
+[90%] Tech-Mapping Phase 4 completed
+[95%] Generate netlist file "C:\Users\local-user\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}\Temp\bldc_timer_syn_ufp4z1tv\impl\gwsynthesis\timer.vg" completed
+[100%] Generate report file "C:\Users\local-user\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e6e3976c-0963-43f7-ac5c-d06749ae1a16}\Temp\bldc_timer_syn_ufp4z1tv\impl\gwsynthesis\timer_syn.rpt.html" completed
+GowinSynthesis finish

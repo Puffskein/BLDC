@@ -1,0 +1,3 @@
+PASS: project source selection and all 4 physical pins
+FAILED: iverilog returned 3221225477
+

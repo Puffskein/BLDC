@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "scope": "Ubuntu full RTL regression plus repaired optional Tcl check",
+  "original_run": "first_attempt.json",
+  "reused_successful_commands": [
+    {
+      "command": [
+        "bash",
+        "sim/run_timer_checks.sh"
+      ],
+      "exit_code": 0,
+      "log": "verification/ubuntu/command_0.log"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "sim/run_cdc_checks.py"
+      ],
+      "exit_code": 0,
+      "log": "verification/ubuntu/command_1.log"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "sim/check_cdc_structure.py"
+      ],
+      "exit_code": 0,
+      "log": "verification/ubuntu/command_2.log"
+    }
+  ],
+  "repaired_command": {
+    "command": [
+      "/usr/bin/python3",
+      "sim/check_cdc_constraints.py"
+    ],
+    "exit_code": 0
+  },
+  "dependency_method": "Ubuntu repository packages extracted in task-local /tmp; no system install",
+  "dependency_environment": {
+    "PYTHONPATH": "/tmp/bldc-validation.k4Mw2K9H/tk-dependency/root/usr/lib/python3.10:/tmp/bldc-validation.k4Mw2K9H/tk-dependency/root/usr/lib/python3.10/lib-dynload",
+    "LD_LIBRARY_PATH": "/tmp/bldc-validation.k4Mw2K9H/tk-dependency/root/usr/lib"
+  },
+  "dependency_packages": [
+    {
+      "name": "python3-tk_3.10.8-1~22.04_amd64.deb",
+      "metadata": "Package: python3-tk\nVersion: 3.10.8-1~22.04\n",
+      "sha256": "15c81265559a1e7c162f4422ce74ec2e2cfe170bedebae25764e859e5468c80a"
+    },
+    {
+      "name": "tk8.6-blt2.5_2.5.3+dfsg-4.1build2_amd64.deb",
+      "metadata": "Package: tk8.6-blt2.5\nVersion: 2.5.3+dfsg-4.1build2\n",
+      "sha256": "f1e9d9955fd9aa89bab2a58c1f9d7f482a1eb17585e47f94cf8e1080b255b2c8"
+    }
+  ],
+  "os_release": {
+    "PRETTY_NAME": "\"Ubuntu 22.04.5 LTS\"",
+    "NAME": "\"Ubuntu\"",
+    "VERSION_ID": "\"22.04\"",
+    "VERSION": "\"22.04.5 LTS (Jammy Jellyfish)\"",
+    "VERSION_CODENAME": "jammy",
+    "ID": "ubuntu",
+    "ID_LIKE": "debian",
+    "HOME_URL": "\"https://www.ubuntu.com/\"",
+    "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+    "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+    "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+    "UBUNTU_CODENAME": "jammy"
+  },
+  "tools": {
+    "iverilog": {
+      "path": "/usr/bin/iverilog",
+      "version": "Icarus Verilog version 11.0 (stable) ()"
+    },
+    "vvp": {
+      "path": "/usr/bin/vvp",
+      "version": "Icarus Verilog runtime version 11.0 (stable) ()"
+    },
+    "bash": {
+      "path": "/usr/bin/bash",
+      "version": "GNU bash, version 5.1.16(1)-release (x86_64-pc-linux-gnu)"
+    }
+  },
+  "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+  "uname": [
+    "Linux",
+    "ubuntu-vm",
+    "6.8.0-149-generic",
+    "#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC ",
+    "x86_64",
+    "x86_64"
+  ],
+  "sha256": {
+    "doc/BLDC_timer逐拍规格.md": "b3e01201a809c6a62f69af17c3f461dc6e8e7f97eb36895856703ef999165c88",
+    "rtl/bldc_cdc.sv": "b99da2b9589e0e8cb3352883e5de37861912c62a3afb170574350bc4106738ff",
+    "rtl/bldc_cdc_mailbox.sv": "6257961f94ef52ae66625f236b133653e4c98565d7c7c4c7555b0831855b7086",
+    "rtl/bldc_cdc_sync.sv": "a26d52120110e9358d23aeaaec0454310ace33cefa80faf2d1734598d205c47e",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_timer.sv": "ccfab0732992b66036e99e5d9efd84455793148b261bc680becfd3d7e1bc3c93",
+    "sim/bldc_timer_pwm_harness.sv": "454d4daac617d38e5556405971f8cc80cfd13bf9e1af1fb4661ad4a1ddbb5b77",
+    "sim/check_cdc_constraints.py": "24dee1fe14f5e3caa707581386e510b050361b2e1f963cf4422d3cd899d8e7ce",
+    "sim/check_cdc_structure.py": "92b7e608cf927d24b93bfc7878b214012ce61efb0be4e0eec3008a6381ee117e",
+    "sim/run_cdc_checks.py": "5b97f149b9e811dd5e4db8fcf0a49717946b02098d87e3c4f34c45d7c5f316ae",
+    "sim/run_timer_cdc_checks.py": "8d9623b146f0c117263b87b95e30d5344383e58e4f495339069abc12e57a98f3",
+    "sim/run_timer_checks.py": "4323bf01413a07fd045d6d07f9b7a6f43dfadc680ab7557776255742de703678",
+    "sim/run_timer_checks.sh": "46ec74dfac155623488c91f6e253cf41c106d82d91b0d882e38fe5d49b56750a",
+    "sim/run_ubuntu_validation.py": "2494d03fa232c188773ad398d5bb171ede04481db715e85cdd1a859a7fad2a50",
+    "sim/tb_bldc_cdc.sv": "0a771a1ceaaeba2ec670b7ea030a53f037c2cbf46a2a7187225c5f05d8afc091",
+    "sim/tb_bldc_timer_cdc.sv": "5eeafd609040fa1171ec24cbdc5817a161f6a3a0fd260aca9dd37ad0cb118eda",
+    "sim/tb_bldc_timer_pwm.sv": "d2e2adc0a313db7e334932e76b255186ef87f4031c1f254d292e96d194c3289c",
+    "sim/complete_ubuntu_validation.py": "c017023ad10bb6e0f4c69171ff75b615a14f05efb5eb61e4604374b4f9157fbb"
+  },
+  "evidence_sha256": {
+    "command_0.log": "cec68dc956e3e699b135650cce1b92e4513c0430f06b6dfd0a7ad04b22cea931",
+    "command_2.log": "5c210fc082234090647828766205e315c5e6a1325c37719cc1ffe65da467d78a",
+    "constraints_recheck.log": "34c03c504f4418062c689d846172ecf61a6f3fe221af3170291e5e7fee62ae97",
+    "first_attempt.json": "5a8f1992277c29cb654c9b38f0c2e389ab592a882efd1e3a2cfef7c260e8defc",
+    "command_3.log": "b79a75b3c6bc0b49f7f2279a57c370294b884e3cb66d3d223949d3321be73fea",
+    "command_1.log": "6696339fb3f59b5e2d9ece9afb57f4ae3c337f0a02b2e6a9fc56219fe1953892",
+    "summary.json": "5a8f1992277c29cb654c9b38f0c2e389ab592a882efd1e3a2cfef7c260e8defc",
+    "cdc/source_faster.log": "a04862c79d0ef1e07de29083dd7556136ea7f8dd6156c4369de49594174e1833",
+    "cdc/constraints_template.json": "8a52bc8e68ae153a7075a599c5c81430a835435c7e0c4db87d7dce086eb5d912",
+    "cdc/equal_clocks.log": "79a82aa66cd9f57acc2465488d1e047f7ffb60afe2d47161ce5735302a761dd2",
+    "cdc/compile_dt8.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cdc/noninteger_ratio.log": "855efebe1d2a0da9546fce438d5f0fc316d46094332016cde7c30314d6511ce8",
+    "cdc/coincident_edges.log": "17e2bdb298501a2b9b6667c7d6cb49ec5a2f6c9b55a3ee45c95fc907169423cb",
+    "cdc/compile_dt12.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cdc/other_deadtime_width.log": "49e69ddae66348a34d3b61d0c2b1d97cd6c9861f4b4f1d41c0b35ca5e9c30e7a",
+    "cdc/negative_source_mutation.log": "44ed3c414c12b34b8a379922066ebeac48ab82a55a54eba12fd22375db5148a9",
+    "cdc/18m_100m.log": "db3e6c244fa101187de38999b9acba7e7ca36e4d2d3dbf7bace4d103041b1c1b",
+    "cdc/equal_shifted.log": "d57cde233ff4f95f6331d96711db28bd445db860c049f4c4984675ead9dff8a5",
+    "cdc/summary.json": "4329032648bb129f05fe2fc89c465439f4f6c73dfc75cca4fcbe9010330e7ed8",
+    "cdc/structure.json": "859c930be5f6d11ec5b0cc09a02ff2675f486d314ea5f70a43787ef6a8dc0276",
+    "timer/seed_20261210.log": "5a5ff4a4ba639e0eddcaeb49af454ebed9c31f6d01330668c1f07a86d0e21d85",
+    "timer/center_duplicate_zero.log": "3d599b27887ae2bb17d047a2255336155ae93eee21a2e7c16db0821838311af4",
+    "timer/seed_65535.log": "f5bfca6ea01233cbf817cedaeb47fb9110b028746aa9632ffffa3e45224e89ae",
+    "timer/old_arr_reload.log": "a9eab6638d4af162c0034ad2dd348071617e2d1afba4b863a01a41e5b041ecf8",
+    "timer/psc_off_by_one.log": "3a4f9b45661d67ad092a455c34d71056ccbf33af03d83d3dc198b146dfbbbd87",
+    "timer/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timer/stop_applies_ccr.log": "207fd4eb2a48f4d61226c207d9eb8019fa32440d945496bfc14998fce7195c43",
+    "timer/integration.log": "b0f6e24103b1d9b470e627a0dd8b05f4e5132e376dbc02db5455f8a7da18d94c",
+    "timer/stop_applies_ccr_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timer/integration_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timer/center_compare_equal_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timer/center_duplicate_zero_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timer/integration_summary.json": "3117cbe3848534b153cb08c7233946f88abe99b5c46890af4b2e31d0500c9a2b",
+    "timer/center_compare_equal.log": "b8f970a011230d5a9916855b63e4dbac7471170c839d0dbb4a3dd2632edfa8f5",
+    "timer/psc_off_by_one_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timer/old_arr_reload_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timer/iverilog_version.log": "454cabf67591a005567fa498b7cfd2dcc82a63ca4908bcb232a3878aa41357ee",
+    "timer/seed_827765212.log": "a74b68a284a7cd6ccccfab64af7a7189c8f6ceb40344b5309acc8b05ab8fb79b",
+    "timer/summary.json": "404c101c56ada9f3b67a92c1f879a3d798d438e6a8a09e63d03acc4ad0b713f5"
+  }
+}

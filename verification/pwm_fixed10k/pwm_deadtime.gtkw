@@ -1,0 +1,21 @@
+[*] U phase 500 ns deadtime
+[dumpfile] "pwm_fixed10k.vcd"
+[savefile] "pwm_deadtime.gtkw"
+[timestart] 1600065000
+[size] 1280 740
+*-18.1 -1 1600245000 1600745000 1625245000 1625745000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[markername] ALo_off
+[markername] BHi_on
+[markername] CHi_off
+[markername] DLo_on
+[sst_expanded] 0
+[signals_width] 220
+@24
+tb_pwm_fixed10k.dt[11:0]
+@28
+[color] 1
+(2)tb_pwm_fixed10k.raw[2:0]
+[color] 2
+(2)tb_pwm_fixed10k.hi_on[2:0]
+[color] 3
+(2)tb_pwm_fixed10k.lo_on[2:0]

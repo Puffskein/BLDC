@@ -1,0 +1,22 @@
+[
+  {
+    "case": "hold_violation",
+    "status": "PASS",
+    "rejected": "Setup/hold violated endpoints are nonzero"
+  },
+  {
+    "case": "negative_setup",
+    "status": "PASS",
+    "rejected": "Negative worst path slack"
+  },
+  {
+    "case": "inactive_constraint",
+    "status": "PASS",
+    "rejected": "Missing or inactive timing constraints"
+  },
+  {
+    "case": "missing_constraint",
+    "status": "PASS",
+    "rejected": "Applied constraints do not match delivered SDC"
+  }
+]

@@ -1,0 +1,8 @@
+CASE small values / full duty matrix
+CASE defaults / ARR max / PSC max / combined max finite prefix
+CASE live update / shorten / lengthen / ARR zero / PSC changes
+CASE all 64 phase commands / both rectification policies
+CASE deterministic random live updates / pauses / resets
+CASE config+START / reset+STOP+apply priority
+PASS: seed=20261210 checked_clocks=1370041 steps=337807 periods=1363 applies=698
+sim/tb_bldc_timer_pwm.sv:248: $finish called at 13700416000 (1ps)

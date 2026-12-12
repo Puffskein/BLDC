@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "seconds": 0.133,
+  "scope": "real CDC + real timer/PWM, test-only core controller",
+  "result": "PASS: CDC + real timer/PWM checked=3010 applies=7 completions=10 (3 ABORTED)",
+  "sha256": {
+    "rtl/bldc_cdc_sync.sv": "a26d52120110e9358d23aeaaec0454310ace33cefa80faf2d1734598d205c47e",
+    "rtl/bldc_cdc_mailbox.sv": "6257961f94ef52ae66625f236b133653e4c98565d7c7c4c7555b0831855b7086",
+    "rtl/bldc_cdc.sv": "b99da2b9589e0e8cb3352883e5de37861912c62a3afb170574350bc4106738ff",
+    "rtl/bldc_timer.sv": "ccfab0732992b66036e99e5d9efd84455793148b261bc680becfd3d7e1bc3c93",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "sim/bldc_timer_pwm_harness.sv": "454d4daac617d38e5556405971f8cc80cfd13bf9e1af1fb4661ad4a1ddbb5b77",
+    "sim/tb_bldc_timer_cdc.sv": "5eeafd609040fa1171ec24cbdc5817a161f6a3a0fd260aca9dd37ad0cb118eda",
+    "sim/run_timer_cdc_checks.py": "8d9623b146f0c117263b87b95e30d5344383e58e4f495339069abc12e57a98f3",
+    "sim/run_timer_checks.py": "4323bf01413a07fd045d6d07f9b7a6f43dfadc680ab7557776255742de703678"
+  }
+}

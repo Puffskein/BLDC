@@ -1,0 +1,12 @@
+sim/tb_reserved.sv:15: warning: Port 20 (sysper_icb_rsp_rdata) of e203_subsys_perips expects 32 bits, got 1.
+sim/tb_reserved.sv:15:        : Padding 31 high bits of the port.
+sim/tb_reserved.sv:15: warning: Port 29 (aon_icb_rsp_rdata) of e203_subsys_perips expects 32 bits, got 1.
+sim/tb_reserved.sv:15:        : Padding 31 high bits of the port.
+sim/tb_reserved.sv:15: warning: Port 32 (qspi0_ro_icb_cmd_addr) of e203_subsys_perips expects 32 bits, got 1.
+sim/tb_reserved.sv:15:        : Padding 31 high bits of the port.
+sim/tb_reserved.sv:15: warning: Port 34 (qspi0_ro_icb_cmd_wdata) of e203_subsys_perips expects 32 bits, got 1.
+sim/tb_reserved.sv:15:        : Padding 31 high bits of the port.
+sim/tb_reserved.sv:15: warning: Port 40 (otp_ro_icb_cmd_addr) of e203_subsys_perips expects 32 bits, got 1.
+sim/tb_reserved.sv:15:        : Padding 31 high bits of the port.
+sim/tb_reserved.sv:15: warning: Port 42 (otp_ro_icb_cmd_wdata) of e203_subsys_perips expects 32 bits, got 1.
+sim/tb_reserved.sv:15:        : Padding 31 high bits of the port.

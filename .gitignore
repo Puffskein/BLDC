@@ -1,0 +1,16 @@
+sim/build_cdc/
+__pycache__/
+sim/build_timer/
+syn/build_timer/
+
+# Local historical backups and generated implementation files
+/archive/e203_wfi_original_20261212.tar.gz
+/soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k.prj
+/soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k.vg
+/soc/e203/verification/fpga/impl/pnr/cmd.do
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.bin
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.binx
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.db
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.p
+/soc/e203/verification/fpga/impl/pnr/e203_primer25k.pr
+/verification/ubuntu_results.tar.gz

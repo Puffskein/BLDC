@@ -1,0 +1,95 @@
+{
+  "status": "FAIL",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+  "os_release": {
+    "PRETTY_NAME": "\"Ubuntu 22.04.5 LTS\"",
+    "NAME": "\"Ubuntu\"",
+    "VERSION_ID": "\"22.04\"",
+    "VERSION": "\"22.04.5 LTS (Jammy Jellyfish)\"",
+    "VERSION_CODENAME": "jammy",
+    "ID": "ubuntu",
+    "ID_LIKE": "debian",
+    "HOME_URL": "\"https://www.ubuntu.com/\"",
+    "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+    "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+    "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+    "UBUNTU_CODENAME": "jammy"
+  },
+  "uname": [
+    "Linux",
+    "ubuntu-vm",
+    "6.8.0-149-generic",
+    "#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC ",
+    "x86_64",
+    "x86_64"
+  ],
+  "tools": {
+    "iverilog": {
+      "path": "/usr/bin/iverilog",
+      "version": "Icarus Verilog version 11.0 (stable) ()"
+    },
+    "vvp": {
+      "path": "/usr/bin/vvp",
+      "version": "Icarus Verilog runtime version 11.0 (stable) ()"
+    },
+    "bash": {
+      "path": "/usr/bin/bash",
+      "version": "GNU bash, version 5.1.16(1)-release (x86_64-pc-linux-gnu)"
+    }
+  },
+  "sha256": {
+    "doc/BLDC_timer逐拍规格.md": "b3e01201a809c6a62f69af17c3f461dc6e8e7f97eb36895856703ef999165c88",
+    "rtl/bldc_cdc.sv": "b99da2b9589e0e8cb3352883e5de37861912c62a3afb170574350bc4106738ff",
+    "rtl/bldc_cdc_mailbox.sv": "6257961f94ef52ae66625f236b133653e4c98565d7c7c4c7555b0831855b7086",
+    "rtl/bldc_cdc_sync.sv": "a26d52120110e9358d23aeaaec0454310ace33cefa80faf2d1734598d205c47e",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_timer.sv": "ccfab0732992b66036e99e5d9efd84455793148b261bc680becfd3d7e1bc3c93",
+    "sim/bldc_timer_pwm_harness.sv": "454d4daac617d38e5556405971f8cc80cfd13bf9e1af1fb4661ad4a1ddbb5b77",
+    "sim/check_cdc_constraints.py": "24dee1fe14f5e3caa707581386e510b050361b2e1f963cf4422d3cd899d8e7ce",
+    "sim/check_cdc_structure.py": "92b7e608cf927d24b93bfc7878b214012ce61efb0be4e0eec3008a6381ee117e",
+    "sim/run_cdc_checks.py": "5b97f149b9e811dd5e4db8fcf0a49717946b02098d87e3c4f34c45d7c5f316ae",
+    "sim/run_timer_cdc_checks.py": "8d9623b146f0c117263b87b95e30d5344383e58e4f495339069abc12e57a98f3",
+    "sim/run_timer_checks.py": "4323bf01413a07fd045d6d07f9b7a6f43dfadc680ab7557776255742de703678",
+    "sim/run_timer_checks.sh": "46ec74dfac155623488c91f6e253cf41c106d82d91b0d882e38fe5d49b56750a",
+    "sim/run_ubuntu_validation.py": "2494d03fa232c188773ad398d5bb171ede04481db715e85cdd1a859a7fad2a50",
+    "sim/tb_bldc_cdc.sv": "0a771a1ceaaeba2ec670b7ea030a53f037c2cbf46a2a7187225c5f05d8afc091",
+    "sim/tb_bldc_timer_cdc.sv": "5eeafd609040fa1171ec24cbdc5817a161f6a3a0fd260aca9dd37ad0cb118eda",
+    "sim/tb_bldc_timer_pwm.sv": "d2e2adc0a313db7e334932e76b255186ef87f4031c1f254d292e96d194c3289c"
+  },
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "sim/run_timer_checks.sh"
+      ],
+      "exit_code": 0,
+      "log": "verification/ubuntu/command_0.log"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "sim/run_cdc_checks.py"
+      ],
+      "exit_code": 0,
+      "log": "verification/ubuntu/command_1.log"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "sim/check_cdc_structure.py"
+      ],
+      "exit_code": 0,
+      "log": "verification/ubuntu/command_2.log"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "sim/check_cdc_constraints.py"
+      ],
+      "exit_code": 1,
+      "log": "verification/ubuntu/command_3.log"
+    }
+  ],
+  "error": "Regression command failed: ['/usr/bin/python3', 'sim/check_cdc_constraints.py']"
+}

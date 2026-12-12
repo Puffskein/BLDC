@@ -1,0 +1,5 @@
+loading firmware from simulator
+
+FATAL: sim/tb_base_boot.sv:55: CPU base boot timeout (20 ms simulated)
+       Time: 20000000000  Scope: tb_base_boot
+BLDC_BASE_READY

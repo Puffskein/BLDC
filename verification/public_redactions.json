@@ -1,0 +1,205 @@
+{
+  "purpose": "Publication only. Host identifiers removed, GTKWave paths made relative, and only references to changed report copies rehashed. No new simulation results or source digests.",
+  "files": {
+    "soc/e203/verification/firmware/build.log": {
+      "original_sha256": "73cc1b2bba7764aedb725be4799ebc5e43f62e3ede8883f694884a9fab4e1670",
+      "published_sha256": "7db003f25bb3a40a1b720ed0310ed9fea7aa9c9a34165ad891d2aa8513d15251"
+    },
+    "soc/e203/verification/fpga/console.log": {
+      "original_sha256": "a8e65a9c279dbcbe10fb4a0f66f013a4c20151e49ff595aae6b9c776e3d31071",
+      "published_sha256": "4d7eb9226ea6a16fd2bdd39800353ad8cc2a2fc299dcad9eb740c9ba936dd65c"
+    },
+    "soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k.log": {
+      "original_sha256": "0eb7a89daa0b2090e3716482b92e648025e7bc112383de8cc1793171b218ad77",
+      "published_sha256": "2a6d98e9dedafbe1398f73a3a8445eea06f9ab3c64933f7e50a077e0820ac386"
+    },
+    "soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k_syn.rpt.html": {
+      "original_sha256": "f2e1e44958cc1fec29a909245682a6c088199f241206c9f5e3a3116732213708",
+      "published_sha256": "cccbe5ee00511378c23910bb68ed8860a94ba7aa2a64684f015d3e78a768444d"
+    },
+    "soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k_syn_resource.html": {
+      "original_sha256": "4cc45677990fd1555f58b15635400d25cef40069720b38551c37fed954806609",
+      "published_sha256": "56c123f9fee448aaa709a9b86754729760215a38384c68a97b85b737a481a20d"
+    },
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.log": {
+      "original_sha256": "afb39391044dc87c9bc201ee0371907eb1a68d33e3ab598e64e922c9a032eb9f",
+      "published_sha256": "ac26466f54c29917202ff2f334c15dbc471515136e0ca157a22fd8cad7cbdb92"
+    },
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.pin.html": {
+      "original_sha256": "565c9ce8f946ddfc63e9a3cbb9cb45db197ac34778cdfcc0d49e7613a0447c21",
+      "published_sha256": "1f3b36e1d4165f0aae7d3e390d3168ac32294c2ec193ed5dfdcc42c0abb2fa4a"
+    },
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.power.html": {
+      "original_sha256": "61a050ded87323922bdf3407aef508335af8ce68ef40b682ecabea0c9b7e90b9",
+      "published_sha256": "7e2a2cac62c43dfa50a553b0da1759caf04acca7304f0cabd19634ada6e8539b"
+    },
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.rpt.html": {
+      "original_sha256": "590600d80a564dffe474299a929d42bc3c11b29227a60c7fd81eb88bee9c77ae",
+      "published_sha256": "0d5b626f70cd83ae694ab3c31cea4efb61a0c867d8044c5eef53f23a85fbbf8c"
+    },
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.rpt.txt": {
+      "original_sha256": "70f24c12b273d8263d2d62d8f10b34e610c84d2a53d4fa11da817730bc650df7",
+      "published_sha256": "32569949a3e0e346b2f16754ee706035135b1436bb53299967482c0501114782"
+    },
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k_tr_content.html": {
+      "original_sha256": "e2f86a2e876f43384f13dffe2b2f3f6a7a686944fbd2a438c5792ca79508971c",
+      "published_sha256": "dc7e0a7b51bd1f903aa581344233a87b0d7a9dcb3f883b2d3c1fc973bb4ea080"
+    },
+    "soc/e203/verification/fpga/summary.json": {
+      "original_sha256": "8185bb749f5bc96a0f462e83806ff29e8bd091bfff7bb3c383b96c68bce48b1f",
+      "published_sha256": "892eed76ca9f89f04e2a3f9ef5b1d78a5131b21a7a3c4fe7ba1bb4d8cfae1834"
+    },
+    "soc/e203/verification/fpga/timing_review.json": {
+      "original_sha256": "2b8bf0b1140b89a0f2a488d53094419654477a4daac5042697eda50fb3ecb26e",
+      "published_sha256": "7bd80632e25573b4ddfed745beb3bb30ccc2d3ea417ab4cb89964ab0baea83ac"
+    },
+    "soc/e203/verification/rtl/summary.json": {
+      "original_sha256": "cc92b66485fbee93289b5c3ef9390c6c41083fc15e48edef0aada88224b3a4aa",
+      "published_sha256": "f672c58325ddc764b2dc65131ecd5eb608affb64022c58047494516149eb8cab"
+    },
+    "soc/e203/verification/soc/summary.json": {
+      "original_sha256": "478a29304f663fe83160094f8e99dc0a35eb2f8899d70f8e2b593aa6cf57d8ee",
+      "published_sha256": "75d5d93dd2ba39ff1730d5d0da30e902ab0b65f04c57b7f70acb2027cbe51872"
+    },
+    "verification/pwm_fixed10k/gowin.log": {
+      "original_sha256": "2cde3a5fea7cdab96e62325d5bde63f748aa0147cdc079ed3754a182b2453fbc",
+      "published_sha256": "a8552432de7e51136b95836ca1e5988bdb1d1671ea275b509c9805c78d0b0ded"
+    },
+    "verification/pwm_fixed10k/pwm_10khz.rpt.txt": {
+      "original_sha256": "d7561e2a644cd74792edda4b2dc9d7a35213f99aab4f4481920393a8ca11d08f",
+      "published_sha256": "4081cf4559b7d09f739c02719a0c589ea0c0134d806f4c3bc99a1c1e43a2d763"
+    },
+    "verification/pwm_fixed10k/pwm_10khz.tr": {
+      "original_sha256": "53a6efb1d47c8fb695c3be503d82738f85e790c0fc4173bc6d515819d0d3c081",
+      "published_sha256": "7cf8831292a52d045b7bb9b7dbfe490622b1b1c4477b46ee29721ba555bebc43"
+    },
+    "verification/pwm_fixed10k/pwm_cfg_start.gtkw": {
+      "original_sha256": "671870fa2629445bd02e889b15a674c00ccfa1530d1cc515c1d6db4d2092d8f0",
+      "published_sha256": "6975425e2f528496e82af4186241c4808ff8d5563b03123769bd719e1c9917cc"
+    },
+    "verification/pwm_fixed10k/pwm_deadtime.gtkw": {
+      "original_sha256": "2692a534f21d5e4df0505d4261305741e96c98aeb5e42d9b79cb5fd09523e205",
+      "published_sha256": "33a19e0c615e1996a32dd4258dea89888944594fc35d85270f5b2a7b4859bf74"
+    },
+    "verification/pwm_fixed10k/pwm_fixed10k.gtkw": {
+      "original_sha256": "da56cb76348dc5b346965f5d4d0bb6d390009aa1685c8c3c0e62703449d95e0f",
+      "published_sha256": "42af5df8669b1b3a3e8e6fde015bc6431d2c27f8ecab26eea944ba2eb2a3e005"
+    },
+    "verification/pwm_fixed10k/pwm_handshake.gtkw": {
+      "original_sha256": "38af4241969fb63f2f16d8de6f76eab8e949b7284d48eb66e6edd8322f19c820",
+      "published_sha256": "db2c6dbc43754cbb846a0c44cac0e993b48d02ab7610dca5b2cc2a75e3615598"
+    },
+    "verification/pwm_fixed10k/summary.json": {
+      "original_sha256": "40ccbc18775b3045485b60fd1a31db76896216fd5270773f196b2d7f23d2b08d",
+      "published_sha256": "1c63c10bf27efe5c959c146220fda441a850381b491028b583687b76c2d9846d"
+    },
+    "verification/timer/pnr/console.log": {
+      "original_sha256": "6d0760b1d7d2645e95e211a95481e24cbcf8588ed7b29b6a679636f64dc78929",
+      "published_sha256": "97c330fdc617770a8b5657a893e47eaa3a8ccd531d68f4f36466c226f5db2971"
+    },
+    "verification/timer/pnr/impl/gwsynthesis/timer.log": {
+      "original_sha256": "00530eafb7f7323cce25a7cd429bcc7cdd19db4bbff75fff7e9273d93222d0c2",
+      "published_sha256": "187bc20512e2b229c7d9044797269601acce47702a2bf1fb12bf8a83d790803f"
+    },
+    "verification/timer/pnr/impl/gwsynthesis/timer.vg": {
+      "original_sha256": "dc1252d9fe843e73cad0f4639e06c228e66ae99e3945144810f43f88de42fdbb",
+      "published_sha256": "5d17dd748070f4604ce039a03ac4c46ab324c03c71a26b82a62478db56c3dd68"
+    },
+    "verification/timer/pnr/impl/gwsynthesis/timer_syn.rpt.html": {
+      "original_sha256": "442ecbc2d1a7009a5346aef35ed4ea91646284b34782c649b477bf24918edce2",
+      "published_sha256": "a2142c5f8293bba99ab6ccf247101da62d4ae4da2949c0afe1682ee9a921b92d"
+    },
+    "verification/timer/pnr/impl/gwsynthesis/timer_syn_resource.html": {
+      "original_sha256": "23db4883ff6c8ecdb2560e6368dbf2e777af1eb1b11badd0405d6eff22e586c5",
+      "published_sha256": "6a602aba296f3d99c6ecb9671ee6888010f568b6fa2061a8e5984570a807f6de"
+    },
+    "verification/timer/pnr/impl/pnr/timer.log": {
+      "original_sha256": "e391af28c20afecd535a0e1aac8bc9ae34b2688120b0c8a7bf3ef7be301e8c3d",
+      "published_sha256": "a7d777b9f68600d15eb603b7c8818aefa5f65e963c9297439aba7b2257178114"
+    },
+    "verification/timer/pnr/impl/pnr/timer.pin.html": {
+      "original_sha256": "ea116a6eb9340175fddd47b7e0342a9d4748d3f1b11435bae0fdcd62a31627c8",
+      "published_sha256": "bcfdcc87b7487da057320605d6ef2aaa1d31d8498f074dae444a0c0d4e09e76c"
+    },
+    "verification/timer/pnr/impl/pnr/timer.power.html": {
+      "original_sha256": "a74623eb2252cb66a2ee14d047a6560d4835159ff0ea9dcd1757f003f5810907",
+      "published_sha256": "af04598df6c0124ac7df73a6ec0cad47da160e9f315fe3a51711326bec1b9671"
+    },
+    "verification/timer/pnr/impl/pnr/timer.rpt.html": {
+      "original_sha256": "0987411457235f5e68badf901b9b5082bbbef238753488d631dea1e1ddeb1e41",
+      "published_sha256": "7d63f06d0576c9cb2e71ee4f74a31e257b14fb2dff3aae2958ba2a81d79aaaa6"
+    },
+    "verification/timer/pnr/impl/pnr/timer.rpt.txt": {
+      "original_sha256": "006abdedff396d25a7fc27c7ade991369fed9b2afd5af022e6c70b27c6184b76",
+      "published_sha256": "0c5282dcd979b176e6c2c10d19fc4da07b0d5dbc545c4d1dcba04c3bce3e1174"
+    },
+    "verification/timer/pnr/impl/pnr/timer.tr": {
+      "original_sha256": "d0f1cd182b0d8b1f572da069b22a5e0fc9f00f094db94869846b31d0c9c9b436",
+      "published_sha256": "a9a2e14c5c056fcb91b55d7a5f4cacb53cc36cd44cf056e99774994938071754"
+    },
+    "verification/timer/pnr/impl/pnr/timer_tr_content.html": {
+      "original_sha256": "65f19f9f5cf3cefc486a0ffdbe6f1c28e38a429ae7f4eb97a15982bf751298f2",
+      "published_sha256": "2581a211bae78bbbfa573b5dac831d150012d15c7aab8da82b71beda85d60ab3"
+    },
+    "verification/timer/pnr/summary.json": {
+      "original_sha256": "f3e68dc3027ae462a8901e53bd2a60dd7ce32da54f5b3f9410032754f90135e7",
+      "published_sha256": "98ad08f2290c69a77ba0bb42596b650087146added0f8b6613acb4d96e2fb96e"
+    },
+    "verification/timer/pnr/timing_summary.json": {
+      "original_sha256": "c2599523d04ff14e3ab5da7cd4b1acd0fafed9d1388f0b73711678dd6db4f18e",
+      "published_sha256": "a56b622a1c46cced6e9eb88263dcc799f8d9329291701191a8deb8144682e5b4"
+    },
+    "verification/timer/synthesis/console.log": {
+      "original_sha256": "42080c8d7b43a832a953d28f1f55dab0c704bccb61c0f9ba3cd23177f8a5d654",
+      "published_sha256": "9ac4860ebe4a01097e549a9e5b5898054d7329a6c3a72f69bc1488012daafac0"
+    },
+    "verification/timer/synthesis/impl/gwsynthesis/timer.log": {
+      "original_sha256": "2684498264ee97c0cfab5530bce20e1aaae0bec6c230540a0f89bfb4d4ee4908",
+      "published_sha256": "779dee0b46431b2f7fa8e005970cae33196236c536eb37580c3a14158d7b447d"
+    },
+    "verification/timer/synthesis/impl/gwsynthesis/timer_syn.rpt.html": {
+      "original_sha256": "9b0654d164dc450fd6923999ba76a4ab6d4a1ba1427ccbd25b34a6623f4fcc33",
+      "published_sha256": "56c4a0a9f49aa09600b73dcb69a7f47d08b1bcd93ef32cd334cb825daaf0f46b"
+    },
+    "verification/timer/synthesis/impl/gwsynthesis/timer_syn_resource.html": {
+      "original_sha256": "559182ac6315fae68ae700ae6c17ffc6090799df93f93523aa9a73d26c80741e",
+      "published_sha256": "fde7a645d335c974361f73d3bc5ab45430e2923989ec5c1f25e51abd42c915ce"
+    },
+    "verification/timer/synthesis/initial_unicode_path_failure.log": {
+      "original_sha256": "fcd2c748a425ed4d343560c5edbd7aeca3a53a49baaeb6407b5a8f9aa46894cf",
+      "published_sha256": "be58087200749e838f651f0c9f636919bf7f5967380946992646c1718e941492"
+    },
+    "verification/timer/synthesis/summary.json": {
+      "original_sha256": "1d73374d3ecd1ba5c9ff28d9137d83306a8f46c0e219b969c83f4eb5a2a8ce03",
+      "published_sha256": "40e654510f913d46c074cad8490c6702fa58d9f31d27c8e5dc7565a610adabf9"
+    },
+    "verification/ubuntu/access_cleanup.json": {
+      "original_sha256": "fd79128970e163b138056ca203b81ed2c94739f12d7a2a90966fd42b4897367f",
+      "published_sha256": "f335a6b786268c390f2fa131c88c563c91c45107fc973b4ab8c25d662ad6b198"
+    },
+    "verification/ubuntu/completion.json": {
+      "original_sha256": "0d53caaa7e34e33b85c88646c6a02869cc781e6730e7151495f5478744282f4d",
+      "published_sha256": "224417b0e108e2958f044b82b1ef24f39d755e9cf3d9ed10274a320b955b1513"
+    },
+    "verification/ubuntu/first_attempt.json": {
+      "original_sha256": "3fcf2bce5b76bd578ce418843bf5daf3fe4699ff479deb13bc106645f0315eb3",
+      "published_sha256": "5a8f1992277c29cb654c9b38f0c2e389ab592a882efd1e3a2cfef7c260e8defc"
+    },
+    "verification/ubuntu/summary.json": {
+      "original_sha256": "3fcf2bce5b76bd578ce418843bf5daf3fe4699ff479deb13bc106645f0315eb3",
+      "published_sha256": "5a8f1992277c29cb654c9b38f0c2e389ab592a882efd1e3a2cfef7c260e8defc"
+    }
+  },
+  "omitted": [
+    "archive/e203_wfi_original_20261212.tar.gz",
+    "soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k.prj",
+    "soc/e203/verification/fpga/impl/gwsynthesis/e203_primer25k.vg",
+    "soc/e203/verification/fpga/impl/pnr/cmd.do",
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.bin",
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.binx",
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.db",
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.p",
+    "soc/e203/verification/fpga/impl/pnr/e203_primer25k.pr",
+    "verification/ubuntu_results.tar.gz"
+  ]
+}

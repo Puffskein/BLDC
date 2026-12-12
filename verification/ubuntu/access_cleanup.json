@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "temporary_public_key_entries_removed": 1,
+  "login_with_removed_key_exit_code": 255,
+  "login_output": "[redacted]: Permission denied (publickey,password)."
+}

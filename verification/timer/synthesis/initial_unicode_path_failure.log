@@ -1,0 +1,7 @@
+*** GOWIN Tcl Command Line Console  *** 
+Open project D:/Users/local-user/Desktop/????/exp/BLDC/syn/build_timer/timer.gprj finished
+ERROR (SP0002) : Corrupted project file: "D:/Users/local-user/Desktop/????/exp/BLDC/syn/build_timer/impl/gwsynthesis/timer.prj"
+
+    while executing
+"run syn"
+    (file "run.tcl" line 5)

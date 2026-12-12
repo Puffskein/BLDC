@@ -1,0 +1,15 @@
+TEST 1: reset startup and link qualification
+TEST 2: destination backpressure, busy source and editable shadow
+TEST 3: consecutive ordered submissions and delayed completion
+TEST 4: repeated identical clear commands are distinct transactions
+TEST 5: concurrent config, command, coherent snapshot and two software reads
+TEST 6: STOP independent of blocked config/command; drain ABORTED before release
+TEST 7: single-end reset before destination accepts
+TEST 8: single-end reset during destination execution
+TEST 9: reset during completion crossing and handshake cleanup
+TEST 10: stopped motor clock, asynchronous safety reset and restart qualification
+TEST 11: stopped source clock retains return result until it resumes
+TEST 12: fresh requests after resets, no stale completions, idle stability
+TEST 13: destination completes on acceptance; idle done cannot create a reply
+PASS: tb_bldc_cdc groups=13 checks=1609 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12
+sim\tb_bldc_cdc.sv:311: $finish called at 7955000 (1ps)

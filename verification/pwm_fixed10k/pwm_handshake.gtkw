@@ -1,0 +1,28 @@
+[*] PWM configuration handshake
+[dumpfile] "pwm_handshake.vcd"
+[savefile] "pwm_handshake.gtkw"
+[timestart] 0
+[size] 1280 740
+*-26.4 -1 30076000 100075000 130076000 200075000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[markername] ARequest_5000
+[markername] BApplied
+[markername] CRequest_5001
+[markername] DRejected
+[sst_expanded] 0
+[signals_width] 235
+@28
+handshake.running
+handshake.cfg_valid_i
+handshake.cfg_ready_o
+handshake.cfg_applied_o
+handshake.cfg_rejected_o
+handshake.period_evt_o
+@24
+handshake.rate_code_i[12:0]
+handshake.active_k[12:0]
+handshake.ccr_u_i[16:0]
+handshake.active_ccr_u[16:0]
+handshake.active_arr[15:0]
+@28
+handshake.clk
+handshake.count_step_o

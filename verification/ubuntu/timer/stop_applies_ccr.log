@@ -1,0 +1,5 @@
+CASE small values / full duty matrix
+CASE defaults / ARR max / PSC max / combined max finite prefix
+CASE live update / shorten / lengthen / ARR zero / PSC changes
+FATAL: sim/tb_bldc_timer_pwm.sv:113: CHECK sample cycle=1314076 mode=0 A=4 PSC=1 age=0 CNT=0/0 down=0/0 evt=0/0 raw=011/110 hi=000/000 lo=000/000 ARR=4/4 ALIGN=0/0
+       Time: 13140766000 Scope: tb_bldc_timer_pwm.tick

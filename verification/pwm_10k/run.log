@@ -1,0 +1,15 @@
+VCD info: dumpfile pwm_10khz.vcd opened for output.
+mode=0 PSC=0 ARR=9999 frame=1 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=0 PSC=0 ARR=9999 frame=2 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=0 PSC=0 ARR=9999 frame=3 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=1 PSC=0 ARR=9999 frame=1 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=1 PSC=0 ARR=9999 frame=2 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=1 PSC=0 ARR=9999 frame=3 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=2 PSC=0 ARR=5000 frame=1 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=2 PSC=0 ARR=5000 frame=2 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=2 PSC=0 ARR=5000 frame=3 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=0 PSC=1 ARR=4999 frame=1 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=0 PSC=1 ARR=4999 frame=2 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+mode=0 PSC=1 ARR=4999 frame=3 period_ticks=10000 high_ticks_UVW=2500,5000,7500
+PASS: 10 kHz profiles, 12 complete PWM frames
+tb_pwm_10khz.sv:68: $finish called at 1200120000 (1ps)

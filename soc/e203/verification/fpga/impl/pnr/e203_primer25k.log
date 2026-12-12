@@ -1,0 +1,29 @@
+Reading netlist file: "C:\Users\local-user\.codex\visualizations\2026\12\06\local-session\ec_fpga_j02eme7c\gowin_prj\impl\gwsynthesis\e203_primer25k.vg"
+Parsing netlist file "C:\Users\local-user\.codex\visualizations\2026\12\06\local-session\ec_fpga_j02eme7c\gowin_prj\impl\gwsynthesis\e203_primer25k.vg" completed
+Processing netlist completed
+Reading constraint file: "C:\Users\local-user\.codex\visualizations\2026\12\06\local-session\ec_fpga_j02eme7c\gowin_prj\primer25k.cst"
+Physical Constraint parsed completed
+Running placement......
+[10%] Placement Phase 0 completed
+[20%] Placement Phase 1 completed
+[30%] Placement Phase 2 completed
+[50%] Placement Phase 3 completed
+Running routing......
+[60%] Routing Phase 0 completed
+[70%] Routing Phase 1 completed
+[80%] Routing Phase 2 completed
+[90%] Routing Phase 3 completed
+Running timing analysis......
+[95%] Timing analysis completed
+Placement and routing completed
+Bitstream generation in progress......
+Bitstream generation completed
+Running power analysis......
+[100%] Power analysis completed
+Generate file "C:\Users\local-user\.codex\visualizations\2026\12\06\local-session\ec_fpga_j02eme7c\gowin_prj\impl\pnr\e203_primer25k.power.html" completed
+Generate file "C:\Users\local-user\.codex\visualizations\2026\12\06\local-session\ec_fpga_j02eme7c\gowin_prj\impl\pnr\e203_primer25k.pin.html" completed
+Generate file "C:\Users\local-user\.codex\visualizations\2026\12\06\local-session\ec_fpga_j02eme7c\gowin_prj\impl\pnr\e203_primer25k.rpt.html" completed
+Generate file "C:\Users\local-user\.codex\visualizations\2026\12\06\local-session\ec_fpga_j02eme7c\gowin_prj\impl\pnr\e203_primer25k.rpt.txt" completed
+Generate file "C:\Users\local-user\.codex\visualizations\2026\12\06\local-session\ec_fpga_j02eme7c\gowin_prj\impl\pnr\e203_primer25k.tr.html" completed
+Sat Dec 12 21:13:15 2026
+

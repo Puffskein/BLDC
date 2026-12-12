@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "scope": "isolated CDC RTL; stub register/core owners",
+  "not_proven": [
+    "metastability/MTBF",
+    "post-route timing",
+    "full BLDC/SoC",
+    "physical Break"
+  ],
+  "runs": [
+    {
+      "case": "18m_100m",
+      "seconds": 0.087,
+      "result": "PASS: tb_bldc_cdc groups=13 checks=1094 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12"
+    },
+    {
+      "case": "coincident_edges",
+      "seconds": 0.1,
+      "result": "PASS: tb_bldc_cdc groups=13 checks=1114 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12"
+    },
+    {
+      "case": "equal_clocks",
+      "seconds": 0.08,
+      "result": "PASS: tb_bldc_cdc groups=13 checks=1753 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12"
+    },
+    {
+      "case": "equal_shifted",
+      "seconds": 0.075,
+      "result": "PASS: tb_bldc_cdc groups=13 checks=1609 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12"
+    },
+    {
+      "case": "source_faster",
+      "seconds": 0.098,
+      "result": "PASS: tb_bldc_cdc groups=13 checks=4638 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12"
+    },
+    {
+      "case": "noninteger_ratio",
+      "seconds": 0.073,
+      "result": "PASS: tb_bldc_cdc groups=13 checks=1244 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=12"
+    },
+    {
+      "case": "other_deadtime_width",
+      "seconds": 0.091,
+      "result": "PASS: tb_bldc_cdc groups=13 checks=1094 accepted=44 completed=38 cancelled=6 delivered=41 DT_W=8"
+    },
+    {
+      "case": "negative_source_mutation",
+      "seconds": 0.029,
+      "result": "PASS: illegal source mutation detected (expected simulation failure)"
+    }
+  ],
+  "sha256": {
+    "rtl/bldc_cdc_sync.sv": "a26d52120110e9358d23aeaaec0454310ace33cefa80faf2d1734598d205c47e",
+    "rtl/bldc_cdc_mailbox.sv": "6257961f94ef52ae66625f236b133653e4c98565d7c7c4c7555b0831855b7086",
+    "rtl/bldc_cdc.sv": "b99da2b9589e0e8cb3352883e5de37861912c62a3afb170574350bc4106738ff",
+    "sim/tb_bldc_cdc.sv": "0a771a1ceaaeba2ec670b7ea030a53f037c2cbf46a2a7187225c5f05d8afc091",
+    "sim/run_cdc_checks.py": "5b97f149b9e811dd5e4db8fcf0a49717946b02098d87e3c4f34c45d7c5f316ae"
+  }
+}

@@ -1,0 +1,10 @@
+PASS: seed=827765212 checked_clocks=1367292 steps=337707 periods=1357 applies=698
+PASS: seed=20261210 checked_clocks=1370041 steps=337807 periods=1363 applies=698
+PASS: seed=65535 checked_clocks=1377569 steps=338549 periods=1341 applies=698
+PASS: mutation psc_off_by_one detected
+PASS: mutation center_duplicate_zero detected
+PASS: mutation old_arr_reload detected
+PASS: mutation center_compare_equal detected
+PASS: mutation stop_applies_ccr detected
+TIMER/PWM REGRESSION PASS
+PASS: CDC + real timer/PWM checked=3010 applies=7 completions=10 (3 ABORTED)

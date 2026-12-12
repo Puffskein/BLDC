@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "standalone RTL simulation and 100 MHz registered fixture on GW5A-LV25MG121NC1/I0",
+  "sim": {
+    "tested_rates": [
+      2500,
+      2501,
+      3656,
+      3750,
+      4999,
+      5000
+    ],
+    "alignments": 3,
+    "checked_complete_frames": 58,
+    "measured_final_output_periods": 108,
+    "system_clocks_per_period": 10000,
+    "simultaneous_start": {
+      "first_valid_config": "started with new configuration",
+      "invalid_config_after_stop": "rejected, stayed stopped with all six outputs off"
+    }
+  },
+  "timing": {
+    "clock_ns": 10,
+    "worst_slack_ns": {
+      "Setup": 0.388,
+      "Hold": 0.178,
+      "Recovery": 7.759,
+      "Removal": 0.181
+    },
+    "violated_endpoints": {
+      "Setup": 0,
+      "Hold": 0
+    },
+    "constraints_active": 8
+  },
+  "sha256": {
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "rtl/bldc_pwm_10khz.sv": "d07467b397cfad5c624b3755fb63a535a31ba1bb262a01a5f6820d6f5559fad3",
+    "syn/bldc_pwm_10khz_timing_top.sv": "aea4dedadb2158e8a1d6554d46ac604b541f52c79417c9620f83f9f6de50ccd7",
+    "syn/timer_pnr.sdc": "f64ea77d28c6a379375342c95cbac88dff7bab058c3dacad8066ea19c4060618",
+    "syn/timer_pnr.cst": "a7fd155fbd6cd5f2e1b0e1c24b3d0afb49a8123d6776ccc34d037cbb6e26c721",
+    "syn/pwm_10khz.gprj": "64b5008ec582e9a8d03ae863c79597684d01c771f4c07871448df518d5083261",
+    "syn/pwm_10khz.tcl": "cda8d45f4bd965debe1d55f322c891997e2f19eb314690e58645f6170fd94dd1",
+    "sim/tb_pwm_fixed10k.sv": "369f6b6861440c2b311b8372da7fbe6d3aa7bbcec282c2210d854fb88c3d510d",
+    "sim/tb_pwm_config_commutation_limits.sv": "6f7515d3b46b235135b4b4e6dd6f11166e5f9ea9174c8030ad43f3cf4da866cd"
+  },
+  "evidence_sha256": {
+    "run.log": "b48a27bcba1300f23172d8f75d30cc75d2d1b1e5dca96e83df71b4a56ad3b7e4",
+    "pwm_fixed10k.vcd": "8b25285d7d408e098a0b4b25c1703c185e35b65e74a73ee33013dd1caf0a343b",
+    "gowin.log": "a8552432de7e51136b95836ca1e5988bdb1d1671ea275b509c9805c78d0b0ded",
+    "pwm_10khz.rpt.txt": "4081cf4559b7d09f739c02719a0c589ea0c0134d806f4c3bc99a1c1e43a2d763",
+    "pwm_10khz.tr": "7cf8831292a52d045b7bb9b7dbfe490622b1b1c4477b46ee29721ba555bebc43",
+    "config_commutation_limits.log": "bd33615d0316acee402824f1ed776a17685be7676089e7165d3f1eaaf5751b0b",
+    "pwm_cfg_start.vcd": "c0c13bb61afe227cea1b315e78a77696c8c45d42cea9f709a28bfeb6947af11f"
+  },
+  "not_verified": [
+    "SoC/PLL/ICB integration",
+    "board-level polarity and deadtime minimum",
+    "physical asynchronous shutdown latency"
+  ]
+}

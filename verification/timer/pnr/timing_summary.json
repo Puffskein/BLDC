@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "setup": {
+    "slack_ns": 1.784,
+    "source": "dut/timer/count_o_2_s1/Q",
+    "destination": "dut/pwm/sync_rect_q_s0/CE"
+  },
+  "hold": {
+    "slack_ns": 0.175,
+    "source": "source_q_80_s1/Q",
+    "destination": "source_q_80_s1/D"
+  },
+  "routed_fmax_mhz": 121.719,
+  "analyzed_paths": 904,
+  "analyzed_endpoints": 793,
+  "setup_violated_endpoints": 0,
+  "hold_violated_endpoints": 0,
+  "active_constraints": 8,
+  "resources": {
+    "Logic": 418,
+    "Register": 264,
+    "CLS": 306,
+    "I/O Port": 5
+  },
+  "clock_pulse_slack_ns": 3.488,
+  "setup_corner": "Slow 0.855V 0C C1/I0",
+  "hold_corner": "Fast 0.945V 85C C1/I0",
+  "not_proven": [
+    "full BLDC/PLL/CDC/board timing",
+    "asynchronous reset recovery/removal",
+    "physical output pulse integrity",
+    "hardware operation"
+  ],
+  "sha256": {
+    "verification\\timer\\pnr\\impl\\pnr\\timer.tr": "a9a2e14c5c056fcb91b55d7a5f4cacb53cc36cd44cf056e99774994938071754",
+    "verification\\timer\\pnr\\impl\\pnr\\timer.rpt.txt": "0c5282dcd979b176e6c2c10d19fc4da07b0d5dbc545c4d1dcba04c3bce3e1174",
+    "syn\\timer_pnr.sdc": "f64ea77d28c6a379375342c95cbac88dff7bab058c3dacad8066ea19c4060618",
+    "syn\\check_timer_timing.py": "efabd17a048b95e5bc3e95c31dca3d7f4b8779ade7466b72db64d2b30c025f78"
+  }
+}

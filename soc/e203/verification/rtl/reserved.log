@@ -1,0 +1,2 @@
+PASS: reserved window accepted=31 responded=30 cancelled=1
+sim/tb_reserved.sv:94: $finish called at 1170000 (1ps)

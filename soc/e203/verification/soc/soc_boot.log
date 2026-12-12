@@ -1,0 +1,6 @@
+loading firmware from simulator
+
+PASS: CPU base boot UART_bytes=36 timer_traps=2 sleep_cycles=90767
+sim/tb_base_boot.sv:64: $finish called at 8826709502 (1ps)
+BLDC_BASE_READY
+BASE_TIMER_WFI_OK

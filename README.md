@@ -1,0 +1,104 @@
+# BLDC 实验工程
+
+> **公开版说明**  
+> 本仓库包含 BLDC 源码、E203 基础工程、仿真、文档及验证记录。首次公开时，移除了实验四历史压缩包、重复的 Ubuntu 结果压缩包和部分可再生成的 Gowin 中间文件。原始备份审计 `tools/check_soc_copy.py` 需要本地实验四压缩包。  
+> 已隐去日志中的本机用户名、会话目录标识和虚拟机信息。公开副本按脱敏后的报告字节计算校验值，[对照清单](verification/public_redactions.json)保留了发布前后摘要。RTL、固件、测试和对应源码哈希不变。独立检查使用 `python3 tools/check_project.py`。
+
+维护日期：2026-12-12。当前为**V0.3总体方案＋V0.4独立CDC＋V0.5独立timer/PWM**，另有独立的 [E203 CPU 基础工程](soc/e203/README.md)；电机模块尚未接入 SoC，整体不是完整电机上板工程。阅读入口：[文档索引](doc/README.md)、[验证证据索引](verification/README.md)、[执行清单](doc/BLDC_基础版执行清单.md)。
+
+## 1. 当前进度
+
+| 部分 | 已有交付和证据 | 尚未覆盖 |
+|---|---|---|
+| E203 CPU 基础工程 | 从最终 WFI 上板源码独立复制；原版完整压缩备份；移除实验四显示/按键应用，具体检查见 [CPU 工程](soc/e203/README.md) | 未接入 BLDC 外设、100 MHz 电机域和电机引脚；旧版上板结论不自动继承 |
+| CDC | 通信RTL、13类场景×7组配置及负例、源码/展开结构审查 | 完整SoC、物理CDC/MTBF及布局后约束验证 |
+| 固定 10 kHz PWM | [RTL 与复现命令](doc/BLDC_100MHz与10kHz_PWM及采样计划.md)，六路死区后边沿、配置与 START 同拍、运行中配置切换及停钟 Break 仿真通过。独立夹具 100 MHz 布线后 setup/hold +0.388/+0.178 ns | 板级 PLL、外设集成与实物输出 |
+| timer/PWM | 独立RTL、逐拍规格、3个种子共4,114,902拍、5类错误注入 | 真正core的非法配置检查、功率输出完整性 |
+| CDC＋timer/PWM | 真实消费者联动，3,010拍检查、7次应用、10次完成（含3次ABORTED） | core仍是测试控制模型 |
+| 独立综合 | Gowin：283 Logic、121 FF、BSRAM/DSP均0；估计Fmax 170.831 MHz | 综合估计与实际布线结果分列 |
+| 独立布局布线 | 注册边界夹具100 MHz STA通过，setup/hold +1.784/+0.175 ns，0违例 | 完整BLDC/PLL/CDC和板级集成时序另验 |
+| Ubuntu实跑 | Ubuntu 22.04.5、Icarus 11.0，完整411万拍/错误注入/CDC联动与回归通过 | 首次可选Tcl检查缺依赖，补齐后单独重跑通过，失败记录保留 |
+
+原有功能/综合、布局布线与 Ubuntu 证据，加上固定 10 kHz 配置的独立验证，共十一份带哈希汇总，可用快速检查入口核对。具体覆盖范围见各报告。
+
+## 2. 目录与文件职责
+
+```text
+exp/BLDC/
+├─ README.md                     本入口：进度、目录、命令、维护规则
+├─ doc/                          任务书/原理图、总体设计、模块规格和文字报告
+│  └─ README.md                  阅读顺序和规格优先关系
+├─ archive/                      实验四 WFI 原始压缩备份及逐文件哈希
+├─ soc/e203/                     独立维护的 CPU 基础工程、固件、板级工程和检查
+├─ rtl/                          自设计电机模块 RTL
+│  ├─ bldc_cdc.sv                CDC通道顶层
+│  ├─ bldc_cdc_mailbox.sv        单在途邮箱
+│  ├─ bldc_cdc_sync.sv           电平/复位同步器
+│  ├─ bldc_timer.sv              共享计数、分频、更新时隙/周期事件
+│  ├─ bldc_pwm.sv                三相比较及动作请求选择
+│  ├─ bldc_pwm_10khz.sv          固定载波顶层、分数使能、帧提交与关断
+│  └─ bldc_deadtime.sv           单桥臂死区，顶层实例化三次
+├─ sim/                          TB、测试连接顶层和运行脚本
+│  ├─ build_cdc/                 可再生编译产物，忽略提交
+│  └─ build_timer/               可再生编译产物/错误注入副本，忽略提交
+├─ syn/                          独立综合、布局布线夹具/约束及STA自动检查
+├─ constraints/                  CDC约束模板和接入说明
+├─ verification/                 原始验证证据，保留提交
+│  ├─ README.md                  汇总、日志、失败记录和适用范围
+│  ├─ cdc/                      CDC报告
+│  └─ timer/                    独立回归和CDC局部联动
+│     ├─ synthesis/             Gowin原始综合报告及首次失败记录
+│     └─ pnr/                   实际布局布线STA、SDF及自动判定
+└─ tools/
+   └─ check_project.py          快速核对文件/文档链接/已有报告的源码哈希
+```
+
+`sim/bldc_timer_pwm_harness.sv`只是连线测试顶层，同时供综合使用，不是正式SoC或core。`syn/timer.sdc`是独立timer的10 ns时钟意图；`constraints/bldc_cdc_constraints.tcl`是跨域模板，两者用途不同。现有源码、测试和报告路径保持稳定。
+
+## 3. 编译与检查入口
+
+以下命令在`exp/BLDC`目录执行；Ubuntu用`python3`，Windows用`python`。仿真需要Icarus的`iverilog/vvp`，已有工具不必重复安装。
+
+```bash
+# 只核验目录、链接和已有证据是否匹配当前源码，不跑仿真
+python3 tools/check_project.py
+
+# CDC回归及源码/展开检查，通常秒级；第二步依赖第一步生成的vvp
+python3 sim/run_cdc_checks.py
+python3 sim/check_cdc_structure.py
+
+# timer/PWM完整回归＋CDC局部联动，已有Windows记录约9.5分钟
+bash sim/run_timer_checks.sh
+# Windows分别运行：
+# python sim/run_timer_checks.py
+# python sim/run_timer_cdc_checks.py
+```
+
+可选CDC约束模板语法检查：`python3 sim/check_cdc_constraints.py`，需要tkinter（Ubuntu为`python3-tk`）。它不执行真实网表STA。独立Gowin综合入口：
+
+```bash
+python3 syn/run_timer_synth.py --gw-sh /path/to/Gowin/IDE/bin/gw_sh
+```
+
+综合脚本在ASCII临时目录运行，报告回存`verification/timer/synthesis/`。注册边界夹具布局布线与自动STA入口：
+
+```bash
+python3 syn/run_timer_pnr.py --gw-sh /path/to/Gowin/IDE/bin/gw_sh
+python3 syn/test_timing_checker.py
+# 在实际Ubuntu环境运行，记录系统/工具版本和全部回归结果
+python3 sim/run_ubuntu_validation.py
+```
+
+布线报告在`verification/timer/pnr/`，夹具含额外143个源/目的及观测FF，总资源418 Logic、264 FF。结论限定独立顶层和交付约束，不代表完整板级工程通过。
+
+Ubuntu原始日志与版本单独保存在`verification/ubuntu/`；最终结果读[completion.json](verification/ubuntu/completion.json)。`first_attempt.json`保留首次缺少python3-tk的失败，成功RTL结果经哈希复核复用，只补跑失败的Tcl检查。新环境先安装`python3 iverilog python3-tk`再运行Ubuntu入口。临时SSH公钥已移除并验证不能登录，见[清理记录](verification/ubuntu/access_cleanup.json)。
+
+## 4. 后续维护约定
+
+- 新RTL放`rtl/`，TB/测试辅助模块和回归脚本放`sim/`；规格放`doc/`，原始证据放`verification/<模块>/`。
+- 复用的 E203 SoC 单独维护在 `soc/e203/`，它有自己的 `rtl/firmware/sim/gowin_prj` 和检查记录。新增电机模块仍只维护在顶层 `rtl/`；集成时统一引用，避免复制出两份电机 RTL。`archive/` 是不可覆盖的历史备份，不用于日常编译。
+- 编译副本和注入错误的RTL只放`build_*`；正式源文件只维护一份。`.gitignore`排除build目录及Python缓存。
+- 保存summary、原始日志、综合HTML和有意义的失败记录。不要为了目录整齐改名或搬动报告中的链接目标。
+- 修改源码后用`tools/check_project.py`检测证据是否过期；哈希不符时重跑受影响验证，不手动修改旧summary的哈希来“恢复PASS”。
+- 运行器会覆盖对应报告目录。要保留一个交付版本，应先将源码与报告一起归档或提交版本控制，再跑新版本。
+- 新对话先读本README、文档索引及当前模块规格。整体取舍、已实现模块和未完成任务分开记录，避免把独立模块PASS误当成整机完成。

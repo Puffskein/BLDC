@@ -1,0 +1,5 @@
+loading firmware from simulator
+
+FATAL: sim/tb_base_boot.sv:41: UART byte 15 got=0d expected=72
+       Time: 3583333566  Scope: tb_base_boot
+BLDC_BASE_READY

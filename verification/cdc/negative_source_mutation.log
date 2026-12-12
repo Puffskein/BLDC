@@ -1,0 +1,4 @@
+TEST 1: reset startup and link qualification
+TEST 2: destination backpressure, busy source and editable shadow
+FATAL: sim\tb_bldc_cdc.sv:60: FAIL group=2: all config bits coherent t=1117000
+       Time: 1116700  Scope: tb_bldc_cdc.check

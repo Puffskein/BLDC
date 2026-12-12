@@ -1,0 +1,15 @@
+VCD info: dumpfile pwm_19khz.vcd opened for output.
+mode=0 PSC=0 ARR=5262 frame=1 period_ticks=5263 high_ticks_UVW=1316,2632,3947
+mode=0 PSC=0 ARR=5262 frame=2 period_ticks=5263 high_ticks_UVW=1316,2632,3947
+mode=0 PSC=0 ARR=5262 frame=3 period_ticks=5263 high_ticks_UVW=1316,2632,3947
+mode=1 PSC=0 ARR=5262 frame=1 period_ticks=5263 high_ticks_UVW=1316,2632,3947
+mode=1 PSC=0 ARR=5262 frame=2 period_ticks=5263 high_ticks_UVW=1316,2632,3947
+mode=1 PSC=0 ARR=5262 frame=3 period_ticks=5263 high_ticks_UVW=1316,2632,3947
+mode=2 PSC=0 ARR=2632 frame=1 period_ticks=5264 high_ticks_UVW=1316,2632,3948
+mode=2 PSC=0 ARR=2632 frame=2 period_ticks=5264 high_ticks_UVW=1316,2632,3948
+mode=2 PSC=0 ARR=2632 frame=3 period_ticks=5264 high_ticks_UVW=1316,2632,3948
+mode=0 PSC=1 ARR=2631 frame=1 period_ticks=5264 high_ticks_UVW=1316,2632,3948
+mode=0 PSC=1 ARR=2631 frame=2 period_ticks=5264 high_ticks_UVW=1316,2632,3948
+mode=0 PSC=1 ARR=2631 frame=3 period_ticks=5264 high_ticks_UVW=1316,2632,3948
+PASS: 19 kHz profiles, 12 complete PWM frames
+tb_pwm_19khz.sv:68: $finish called at 631740000 (1ps)

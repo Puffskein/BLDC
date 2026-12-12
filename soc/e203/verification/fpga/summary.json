@@ -1,0 +1,8 @@
+{
+  "status": "BUILT",
+  "scope": "CPU base only; no motor peripheral or motor pins",
+  "stage": "C:\\Users\\local-user\\.codex\\visualizations\\2026\\12\\06\\local-session\\ec_fpga_j02eme7c",
+  "exit_code": 0,
+  "timing_review": "REQUIRED: inspect setup/hold and pin reports before programming",
+  "bitstream_sha256": "939f0827957d4fc885fce3934026b88b780372580e706d2224f60e75cfe0735b"
+}
