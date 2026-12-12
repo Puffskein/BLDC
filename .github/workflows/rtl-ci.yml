@@ -1,0 +1,65 @@
+name: BLDC CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rtl-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Icarus Verilog and Tcl bindings
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iverilog python3-tk
+
+      - name: CDC regression, structure and constraints
+        run: |
+          /usr/bin/python3 sim/run_cdc_checks.py
+          /usr/bin/python3 sim/check_cdc_structure.py
+          /usr/bin/python3 sim/check_cdc_constraints.py
+
+      - name: Timer and CDC integration
+        run: /usr/bin/python3 sim/run_timer_cdc_checks.py
+
+      - name: Fixed 10 kHz PWM, dead time and commutation
+        run: |
+          for tb in tb_pwm_fixed10k tb_pwm_config_commutation_limits; do
+            iverilog -g2012 -Wall -s "$tb" -o "$RUNNER_TEMP/$tb.vvp" \
+              rtl/bldc_pwm.sv rtl/bldc_deadtime.sv rtl/bldc_pwm_10khz.sv "sim/$tb.sv"
+            vvp "$RUNNER_TEMP/$tb.vvp" | tee "$RUNNER_TEMP/$tb.log"
+          done
+          grep -q '^PASS: 10 kHz frames=' "$RUNNER_TEMP/tb_pwm_fixed10k.log"
+          grep -q '^PASS all steady bridge pulse widths' "$RUNNER_TEMP/tb_pwm_config_commutation_limits.log"
+
+      - name: E203 RTL and board elaboration
+        run: /usr/bin/python3 soc/e203/sim/run_checks.py
+
+      - name: Full timer regression and fault injection on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: /usr/bin/python3 sim/run_timer_checks.py
+
+  # Check the published files in a fresh checkout, before any test rewrites logs.
+  evidence-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate archived reports, hashes and documentation links
+        run: /usr/bin/python3 tools/check_project.py
