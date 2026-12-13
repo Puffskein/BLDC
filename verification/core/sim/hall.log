@@ -1,0 +1,2 @@
+PASS Hall: single-cycle sample, mask, illegal code, streaming and 16-bit sequence wrap
+tb_bldc_hall.sv:58: $finish called at 655676000 (1ps)

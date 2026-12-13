@@ -1,0 +1,2050 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false" type="device">
+  <diagram name="目标 · 例化树" id="tree_target">
+    <mxGraphModel dx="2820" dy="2268" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2820" pageHeight="2268" background="#F5F8FB" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#102E46;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="2820" height="116" />
+        </mxCell>
+        <mxCell id="3" value="BLDC     /     RTL HIERARCHY      •      01   TARGET" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#8EDAC7;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="24.5" width="482" height="27" />
+        </mxCell>
+        <mxCell id="4" value="目标例化树   /   把外设挂到 E203" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#FFFFFF;fontSize=36;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="46" y="56.0" width="549" height="50" />
+        </mxCell>
+        <mxCell id="5" value="左侧是父模块，右侧是子模块。虚线为规划。方框下行列出实例名或功能。" style="text;html=0;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#D8E6F1;fontSize=22;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2038" y="41.5" width="734" height="31" />
+        </mxCell>
+        <mxCell id="6" value="A    /    板级顶层至 ICB 入口" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="136.0" width="396" height="42" />
+        </mxCell>
+        <object id="7" label="当前工程使用 boards / primer25k / clk_unit.v。厂商 PLLA 只核对端口与参数。" link="../../soc/e203/rtl/boards/primer25k/clk_unit.v" tooltip="soc\e203\rtl\boards\primer25k\clk_unit.v" source="soc/e203/rtl/boards/primer25k/clk_unit.v">
+          <mxCell vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=22;fontStyle=0;">
+            <mxGeometry as="geometry" x="1974" y="141.5" width="798" height="31" />
+          </mxCell>
+        </object>
+        <mxCell id="8" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#C8D8E1;strokeWidth=2;dashed=0;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="190" width="2724" height="365" />
+        </mxCell>
+        <mxCell id="9" value="L1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="78" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="10" value="L2" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="554" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="11" value="L3" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="994" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="12" value="L4" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1434" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="13" value="L5" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1854" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="14" value="L6" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2274" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="group_15" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="78" y="338.0" width="416" height="88" />
+        </mxCell>
+        <object id="16" label="" link="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" tooltip="soc\e203\rtl\boards\primer25k\e203_primer25k_top.v" source="soc/e203/rtl/boards/primer25k/e203_primer25k_top.v">
+          <mxCell vertex="1" parent="group_15" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="416" height="88" />
+          </mxCell>
+        </object>
+        <object id="17" label="e203_primer25k_top" link="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" tooltip="soc\e203\rtl\boards\primer25k\e203_primer25k_top.v" source="soc/e203/rtl/boards/primer25k/e203_primer25k_top.v">
+          <mxCell vertex="1" parent="group_15" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="49.5" y="4.5" width="317" height="42" />
+          </mxCell>
+        </object>
+        <object id="18" label="板级顶层" link="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" tooltip="soc\e203\rtl\boards\primer25k\e203_primer25k_top.v" source="soc/e203/rtl/boards/primer25k/e203_primer25k_top.v">
+          <mxCell vertex="1" parent="group_15" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="144.0" y="41.5" width="128" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="19" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="494" y="382" as="sourcePoint" />
+            <mxPoint x="524" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="524" y="382" as="sourcePoint" />
+            <mxPoint x="554" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_21" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="554" y="338.0" width="380" height="88" />
+        </mxCell>
+        <object id="22" label="" link="../../soc/e203/rtl/core/e203_soc_demo.v" tooltip="soc\e203\rtl\core\e203_soc_demo.v" source="soc/e203/rtl/core/e203_soc_demo.v">
+          <mxCell vertex="1" parent="group_21" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="380" height="88" />
+          </mxCell>
+        </object>
+        <object id="23" label="e203_soc_demo" link="../../soc/e203/rtl/core/e203_soc_demo.v" tooltip="soc\e203\rtl\core\e203_soc_demo.v" source="soc/e203/rtl/core/e203_soc_demo.v">
+          <mxCell vertex="1" parent="group_21" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="67.5" y="4.5" width="245" height="42" />
+          </mxCell>
+        </object>
+        <object id="24" label="u_soc" link="../../soc/e203/rtl/core/e203_soc_demo.v" tooltip="soc\e203\rtl\core\e203_soc_demo.v" source="soc/e203/rtl/core/e203_soc_demo.v">
+          <mxCell vertex="1" parent="group_21" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="146.5" y="41.5" width="87" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="25" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="934" y="382" as="sourcePoint" />
+            <mxPoint x="964" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="964" y="270" as="sourcePoint" />
+            <mxPoint x="964" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="964" y="270" as="sourcePoint" />
+            <mxPoint x="994" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="964" y="382" as="sourcePoint" />
+            <mxPoint x="994" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_29" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="994" y="338.0" width="380" height="88" />
+        </mxCell>
+        <object id="30" label="" link="../../soc/e203/rtl/core/e203_soc_top.v" tooltip="soc\e203\rtl\core\e203_soc_top.v" source="soc/e203/rtl/core/e203_soc_top.v">
+          <mxCell vertex="1" parent="group_29" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="380" height="88" />
+          </mxCell>
+        </object>
+        <object id="31" label="e203_soc_top" link="../../soc/e203/rtl/core/e203_soc_top.v" tooltip="soc\e203\rtl\core\e203_soc_top.v" source="soc/e203/rtl/core/e203_soc_top.v">
+          <mxCell vertex="1" parent="group_29" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="84.5" y="4.5" width="211" height="42" />
+          </mxCell>
+        </object>
+        <object id="32" label="e203_soc_ins" link="../../soc/e203/rtl/core/e203_soc_top.v" tooltip="soc\e203\rtl\core\e203_soc_top.v" source="soc/e203/rtl/core/e203_soc_top.v">
+          <mxCell vertex="1" parent="group_29" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="93.5" y="41.5" width="193" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="33" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1374" y="382" as="sourcePoint" />
+            <mxPoint x="1404" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1404" y="382" as="sourcePoint" />
+            <mxPoint x="1434" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_35" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1434" y="338.0" width="360" height="88" />
+        </mxCell>
+        <object id="36" label="" link="../../soc/e203/rtl/core/e203_subsys_top.v" tooltip="soc\e203\rtl\core\e203_subsys_top.v" source="soc/e203/rtl/core/e203_subsys_top.v">
+          <mxCell vertex="1" parent="group_35" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="360" height="88" />
+          </mxCell>
+        </object>
+        <object id="37" label="e203_subsys_top" link="../../soc/e203/rtl/core/e203_subsys_top.v" tooltip="soc\e203\rtl\core\e203_subsys_top.v" source="soc/e203/rtl/core/e203_subsys_top.v">
+          <mxCell vertex="1" parent="group_35" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="72.0" y="11.5" width="216" height="35" />
+          </mxCell>
+        </object>
+        <object id="38" label="u_e203_subsys_top" link="../../soc/e203/rtl/core/e203_subsys_top.v" tooltip="soc\e203\rtl\core\e203_subsys_top.v" source="soc/e203/rtl/core/e203_subsys_top.v">
+          <mxCell vertex="1" parent="group_35" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=25;fontStyle=0;">
+            <mxGeometry as="geometry" x="62.0" y="41.5" width="236" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="39" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1794" y="382" as="sourcePoint" />
+            <mxPoint x="1824" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="40" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1824" y="382" as="sourcePoint" />
+            <mxPoint x="1854" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_41" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1854" y="338.0" width="360" height="88" />
+        </mxCell>
+        <object id="42" label="" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_41" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="360" height="88" />
+          </mxCell>
+        </object>
+        <object id="43" label="e203_subsys_main" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_41" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=20;fontStyle=1;">
+            <mxGeometry as="geometry" x="84.0" y="18.0" width="192" height="28" />
+          </mxCell>
+        </object>
+        <object id="44" label="u_e203_subsys_main" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_41" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=0;">
+            <mxGeometry as="geometry" x="78.0" y="42.0" width="204" height="28" />
+          </mxCell>
+        </object>
+        <mxCell id="45" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2214" y="382" as="sourcePoint" />
+            <mxPoint x="2244" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2244" y="272" as="sourcePoint" />
+            <mxPoint x="2244" y="492" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="47" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2244" y="272" as="sourcePoint" />
+            <mxPoint x="2274" y="272" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="48" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2244" y="382" as="sourcePoint" />
+            <mxPoint x="2274" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="49" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2244" y="492" as="sourcePoint" />
+            <mxPoint x="2274" y="492" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_50" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="2274" y="338.0" width="468" height="88" />
+        </mxCell>
+        <object id="51" label="" link="../../soc/e203/rtl/core/e203_subsys_perips.v" tooltip="soc\e203\rtl\core\e203_subsys_perips.v" source="soc/e203/rtl/core/e203_subsys_perips.v">
+          <mxCell vertex="1" parent="group_50" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="468" height="88" />
+          </mxCell>
+        </object>
+        <object id="52" label="e203_subsys_perips" link="../../soc/e203/rtl/core/e203_subsys_perips.v" tooltip="soc\e203\rtl\core\e203_subsys_perips.v" source="soc/e203/rtl/core/e203_subsys_perips.v">
+          <mxCell vertex="1" parent="group_50" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=15;fontStyle=1;">
+            <mxGeometry as="geometry" x="157.0" y="24.5" width="154" height="21" />
+          </mxCell>
+        </object>
+        <object id="53" label="u_e203_subsys_perips" link="../../soc/e203/rtl/core/e203_subsys_perips.v" tooltip="soc\e203\rtl\core\e203_subsys_perips.v" source="soc/e203/rtl/core/e203_subsys_perips.v">
+          <mxCell vertex="1" parent="group_50" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=15;fontStyle=0;">
+            <mxGeometry as="geometry" x="150.0" y="42.5" width="168" height="21" />
+          </mxCell>
+        </object>
+        <mxCell id="group_54" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="994" y="240.0" width="380" height="60" />
+        </mxCell>
+        <object id="55" label="" link="../../soc/e203/rtl/boards/primer25k/clk_unit.v" tooltip="soc\e203\rtl\boards\primer25k\clk_unit.v" source="soc/e203/rtl/boards/primer25k/clk_unit.v">
+          <mxCell vertex="1" parent="group_54" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="380" height="60" />
+          </mxCell>
+        </object>
+        <object id="56" label="clk_unit  ·  PLL" link="../../soc/e203/rtl/boards/primer25k/clk_unit.v" tooltip="soc\e203\rtl\boards\primer25k\clk_unit.v" source="soc/e203/rtl/boards/primer25k/clk_unit.v">
+          <mxCell vertex="1" parent="group_54" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="78.0" y="9.0" width="224" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_57" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="2274" y="239.0" width="468" height="66" />
+        </mxCell>
+        <object id="58" label="" link="../../soc/e203/rtl/core/e203_cpu_top.v" tooltip="soc\e203\rtl\core\e203_cpu_top.v" source="soc/e203/rtl/core/e203_cpu_top.v">
+          <mxCell vertex="1" parent="group_57" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="468" height="66" />
+          </mxCell>
+        </object>
+        <object id="59" label="e203_cpu_top" link="../../soc/e203/rtl/core/e203_cpu_top.v" tooltip="soc\e203\rtl\core\e203_cpu_top.v" source="soc/e203/rtl/core/e203_cpu_top.v">
+          <mxCell vertex="1" parent="group_57" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=15;fontStyle=1;">
+            <mxGeometry as="geometry" x="178.0" y="13.5" width="112" height="21" />
+          </mxCell>
+        </object>
+        <object id="60" label="u_e203_cpu_top" link="../../soc/e203/rtl/core/e203_cpu_top.v" tooltip="soc\e203\rtl\core\e203_cpu_top.v" source="soc/e203/rtl/core/e203_cpu_top.v">
+          <mxCell vertex="1" parent="group_57" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=15;fontStyle=0;">
+            <mxGeometry as="geometry" x="170.5" y="31.5" width="127" height="21" />
+          </mxCell>
+        </object>
+        <mxCell id="group_61" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="2274" y="459.0" width="468" height="66" />
+        </mxCell>
+        <object id="62" label="" link="../../soc/e203/rtl/core/e203_subsys_plic.v" tooltip="soc\e203\rtl\core\e203_subsys_plic.v" source="soc/e203/rtl/core/e203_subsys_plic.v">
+          <mxCell vertex="1" parent="group_61" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="468" height="66" />
+          </mxCell>
+        </object>
+        <object id="63" label="e203_subsys_plic" link="../../soc/e203/rtl/core/e203_subsys_plic.v" tooltip="soc\e203\rtl\core\e203_subsys_plic.v" source="soc/e203/rtl/core/e203_subsys_plic.v">
+          <mxCell vertex="1" parent="group_61" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=15;fontStyle=1;">
+            <mxGeometry as="geometry" x="167.0" y="13.5" width="134" height="21" />
+          </mxCell>
+        </object>
+        <object id="64" label="u_e203_subsys_plic" link="../../soc/e203/rtl/core/e203_subsys_plic.v" tooltip="soc\e203\rtl\core\e203_subsys_plic.v" source="soc/e203/rtl/core/e203_subsys_plic.v">
+          <mxCell vertex="1" parent="group_61" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=15;fontStyle=0;">
+            <mxGeometry as="geometry" x="160.0" y="31.5" width="148" height="21" />
+          </mxCell>
+        </object>
+        <object id="65" label="L6 的 perips 下计划引出 ICB 从端口，外设子树从 B 区重新计层。" link="../../soc/e203/rtl/core/e203_subsys_perips.v" tooltip="soc\e203\rtl\core\e203_subsys_perips.v" source="soc/e203/rtl/core/e203_subsys_perips.v">
+          <mxCell vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=24;fontStyle=1;">
+            <mxGeometry as="geometry" x="78" y="478.0" width="720" height="34" />
+          </mxCell>
+        </object>
+        <object id="66" label="PLIC 与 perips 同级，IRQ 需独立回传。" link="../../soc/e203/rtl/core/e203_subsys_plic.v" tooltip="soc\e203\rtl\core\e203_subsys_plic.v" source="soc/e203/rtl/core/e203_subsys_plic.v">
+          <mxCell vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=23;fontStyle=0;">
+            <mxGeometry as="geometry" x="1780" y="479.0" width="424" height="32" />
+          </mxCell>
+        </object>
+        <mxCell id="67" value="B    /    电机外设子树" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="583.0" width="295" height="42" />
+        </mxCell>
+        <mxCell id="68" value="# 为同模块不同实例的图内编号。蓝紫色为 CDC，绿色为 100 MHz 逻辑。" style="text;html=0;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=22;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2029" y="588.5" width="743" height="31" />
+        </mxCell>
+        <mxCell id="69" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#C8D8E1;strokeWidth=2;dashed=0;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="642" width="2724" height="1456" />
+        </mxCell>
+        <mxCell id="70" value="L1  ·  规划入口" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="78" y="661.0" width="144" height="28" />
+        </mxCell>
+        <mxCell id="71" value="L2" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="516" y="661.0" width="31" height="28" />
+        </mxCell>
+        <mxCell id="72" value="L3" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1022" y="661.0" width="31" height="28" />
+        </mxCell>
+        <mxCell id="73" value="L4" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1840" y="661.0" width="31" height="28" />
+        </mxCell>
+        <mxCell id="group_74" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="78" y="1206.0" width="376" height="108" />
+        </mxCell>
+        <object id="75" label="" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#FFF5E5;strokeColor=#C78836;strokeWidth=2;dashed=1;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="376" height="108" />
+          </mxCell>
+        </object>
+        <object id="76" label="bldc_icb" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#9A5009;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="122.5" y="14.5" width="131" height="42" />
+          </mxCell>
+        </object>
+        <object id="77" label="ICB 外设顶层" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="95.5" y="51.5" width="185" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="78" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=1;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="454" y="1260" as="sourcePoint" />
+            <mxPoint x="485" y="1260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="79" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=1;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="760" as="sourcePoint" />
+            <mxPoint x="485" y="1870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="80" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=1;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="760" as="sourcePoint" />
+            <mxPoint x="516" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="81" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=1;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="1210" as="sourcePoint" />
+            <mxPoint x="516" y="1210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="82" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=1;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="1630" as="sourcePoint" />
+            <mxPoint x="516" y="1630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="83" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=1;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="1870" as="sourcePoint" />
+            <mxPoint x="516" y="1870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_84" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="516" y="712.0" width="444" height="96" />
+        </mxCell>
+        <object id="85" label="" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_84" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#FFF5E5;strokeColor=#C78836;strokeWidth=2;dashed=1;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="444" height="96" />
+          </mxCell>
+        </object>
+        <object id="86" label="bldc_regs" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_84" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#9A5009;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="146.5" y="8.5" width="151" height="42" />
+          </mxCell>
+        </object>
+        <object id="87" label="影子与冻结配置" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_84" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="113.0" y="45.5" width="218" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_88" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="516" y="1582.0" width="444" height="96" />
+        </mxCell>
+        <object id="89" label="" link="../../doc/BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" tooltip="doc\BLDC_信号与时钟域表.md" source="doc/BLDC_信号与时钟域表.md">
+          <mxCell vertex="1" parent="group_88" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#FFF5E5;strokeColor=#C78836;strokeWidth=2;dashed=1;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="444" height="96" />
+          </mxCell>
+        </object>
+        <object id="90" label="IRQ 回传通路" link="../../doc/BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" tooltip="doc\BLDC_信号与时钟域表.md" source="doc/BLDC_信号与时钟域表.md">
+          <mxCell vertex="1" parent="group_88" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#9A5009;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="125.5" y="8.5" width="193" height="42" />
+          </mxCell>
+        </object>
+        <object id="91" label="接入 PLIC" link="../../doc/BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" tooltip="doc\BLDC_信号与时钟域表.md" source="doc/BLDC_信号与时钟域表.md">
+          <mxCell vertex="1" parent="group_88" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="152.5" y="45.5" width="139" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_92" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="78" y="748" width="376" height="218" />
+        </mxCell>
+        <object id="93" label="" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_92" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#FBFDFF;strokeColor=#C0D0DA;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="376" height="218" />
+          </mxCell>
+        </object>
+        <object id="94" label="设计边界" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_92" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#112F43;fontSize=24;fontStyle=1;">
+            <mxGeometry as="geometry" x="136.0" y="35.0" width="104" height="34" />
+          </mxCell>
+        </object>
+        <object id="95" label="从 perips 继续向下" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_92" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="102.5" y="76.5" width="171" height="27" />
+          </mxCell>
+        </object>
+        <object id="96" label="此处层号重新开始" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_92" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="108.0" y="114.5" width="160" height="27" />
+          </mxCell>
+        </object>
+        <object id="97" label="虚线指向计划中的子模块" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_92" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="79.5" y="152.5" width="217" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_98" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="78" y="1794" width="376" height="228" />
+        </mxCell>
+        <object id="99" label="" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_98" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#FFF5E5;strokeColor=#C78836;strokeWidth=2;dashed=1;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="376" height="228" />
+          </mxCell>
+        </object>
+        <object id="100" label="bldc_board_io" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_98" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#9A5009;fontSize=28;fontStyle=1;">
+            <mxGeometry as="geometry" x="86.0" y="34.5" width="204" height="39" />
+          </mxCell>
+        </object>
+        <object id="101" label="独立的板级适配层" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_98" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="108.0" y="80.5" width="160" height="27" />
+          </mxCell>
+        </object>
+        <object id="102" label="计划放在板级边界" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_98" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="108.0" y="120.5" width="160" height="27" />
+          </mxCell>
+        </object>
+        <object id="103" label="不属于 bldc_core" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_98" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="108.5" y="160.5" width="159" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_104" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="516" y="1158.0" width="444" height="104" />
+        </mxCell>
+        <object id="105" label="" link="../../rtl/bldc_cdc.sv" tooltip="rtl\bldc_cdc.sv" source="rtl/bldc_cdc.sv">
+          <mxCell vertex="1" parent="group_104" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="444" height="104" />
+          </mxCell>
+        </object>
+        <object id="106" label="bldc_cdc" link="../../rtl/bldc_cdc.sv" tooltip="rtl\bldc_cdc.sv" source="rtl/bldc_cdc.sv">
+          <mxCell vertex="1" parent="group_104" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="153.0" y="12.5" width="138" height="42" />
+          </mxCell>
+        </object>
+        <object id="107" label="配置、命令、快照、STOP" link="../../rtl/bldc_cdc.sv" tooltip="rtl\bldc_cdc.sv" source="rtl/bldc_cdc.sv">
+          <mxCell vertex="1" parent="group_104" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="45.0" y="49.5" width="354" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_108" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="516" y="1818.0" width="444" height="104" />
+        </mxCell>
+        <object id="109" label="" link="../../rtl/bldc_core.sv" tooltip="rtl\bldc_core.sv" source="rtl/bldc_core.sv">
+          <mxCell vertex="1" parent="group_108" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#E5F6F1;strokeColor=#61AD9D;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="444" height="104" />
+          </mxCell>
+        </object>
+        <object id="110" label="bldc_core" link="../../rtl/bldc_core.sv" tooltip="rtl\bldc_core.sv" source="rtl/bldc_core.sv">
+          <mxCell vertex="1" parent="group_108" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="146.0" y="12.5" width="152" height="42" />
+          </mxCell>
+        </object>
+        <object id="111" label="100 MHz 电机控制核" link="../../rtl/bldc_core.sv" tooltip="rtl\bldc_core.sv" source="rtl/bldc_core.sv">
+          <mxCell vertex="1" parent="group_108" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="73.5" y="49.5" width="297" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_112" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="714.0" width="756" height="92" />
+        </mxCell>
+        <object id="113" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_112" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="92" />
+          </mxCell>
+        </object>
+        <object id="114" label="bldc_cdc_reset_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_112" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="225.5" y="6.5" width="305" height="42" />
+          </mxCell>
+        </object>
+        <object id="115" label="#1  u_bus_reset     /     #2  u_motor_reset" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_112" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="84.0" y="43.5" width="588" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_116" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="836.0" width="756" height="92" />
+        </mxCell>
+        <object id="117" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_116" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="92" />
+          </mxCell>
+        </object>
+        <object id="118" label="bldc_cdc_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_116" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="269.0" y="6.5" width="218" height="42" />
+          </mxCell>
+        </object>
+        <object id="119" label="#1  u_motor_up     /     #2  u_bus_up" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_116" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="117.0" y="43.5" width="522" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_120" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="958.0" width="756" height="92" />
+        </mxCell>
+        <object id="121" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_120" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="92" />
+          </mxCell>
+        </object>
+        <object id="122" label="bldc_cdc_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_120" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="269.0" y="6.5" width="218" height="42" />
+          </mxCell>
+        </object>
+        <object id="123" label="#3  u_stop_req     /     #4  u_stop_ack" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_120" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="113.0" y="43.5" width="530" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="124" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="1210" as="sourcePoint" />
+            <mxPoint x="991" y="1210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="125" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="760" as="sourcePoint" />
+            <mxPoint x="991" y="1579" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="126" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="760" as="sourcePoint" />
+            <mxPoint x="1022" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="127" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="882" as="sourcePoint" />
+            <mxPoint x="1022" y="882" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="128" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1004" as="sourcePoint" />
+            <mxPoint x="1022" y="1004" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="129" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1171" as="sourcePoint" />
+            <mxPoint x="1022" y="1171" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="130" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1375" as="sourcePoint" />
+            <mxPoint x="1022" y="1375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="131" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1579" as="sourcePoint" />
+            <mxPoint x="1022" y="1579" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_132" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="714" width="902" height="336" />
+        </mxCell>
+        <object id="133" label="" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_132" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#FBFDFF;strokeColor=#C0D0DA;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="336" />
+          </mxCell>
+        </object>
+        <object id="134" label="CDC 的数据所有权" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_132" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=28;fontStyle=1;">
+            <mxGeometry as="geometry" x="329.0" y="33.5" width="244" height="39" />
+          </mxCell>
+        </object>
+        <object id="135" label="配置 103 bit · 命令 35 bit · 快照 48 bit" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_132" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#112F43;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="222.5" y="81.5" width="457" height="35" />
+          </mxCell>
+        </object>
+        <object id="136" label="源端冻结数据，直到四相握手回收完成。" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_132" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="276.0" y="131.5" width="350" height="27" />
+          </mxCell>
+        </object>
+        <object id="137" label="三个邮箱各允许一笔在途操作，没有 FIFO。" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_132" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="262.0" y="177.5" width="378" height="27" />
+          </mxCell>
+        </object>
+        <object id="138" label="STOP 由独立的请求与应答同步器传递。" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_132" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="277.0" y="223.5" width="348" height="27" />
+          </mxCell>
+        </object>
+        <object id="139" label="IRQ 需要额外的电平同步通路。" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_132" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="313.5" y="269.5" width="275" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_140" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1120.0" width="756" height="102" />
+        </mxCell>
+        <object id="141" label="" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_140" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="102" />
+          </mxCell>
+        </object>
+        <object id="142" label="bldc_cdc_mailbox   #1" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_140" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="209.0" y="11.5" width="338" height="42" />
+          </mxCell>
+        </object>
+        <object id="143" label="u_cfg    /    配置" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_140" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="264.0" y="48.5" width="228" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="144" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1778" y="1171" as="sourcePoint" />
+            <mxPoint x="1809" y="1171" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="145" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1120" as="sourcePoint" />
+            <mxPoint x="1809" y="1222" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="146" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1120" as="sourcePoint" />
+            <mxPoint x="1840" y="1120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="147" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1222" as="sourcePoint" />
+            <mxPoint x="1840" y="1222" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_148" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1084.0" width="902" height="72" />
+        </mxCell>
+        <object id="149" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_148" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="150" label="bldc_cdc_sync   #5      u_cfg.u_req_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_148" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="208.0" y="18.5" width="486" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="group_151" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1186.0" width="902" height="72" />
+        </mxCell>
+        <object id="152" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_151" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="153" label="bldc_cdc_sync   #6      u_cfg.u_ack_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_151" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="208.5" y="18.5" width="485" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="group_154" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1324.0" width="756" height="102" />
+        </mxCell>
+        <object id="155" label="" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_154" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="102" />
+          </mxCell>
+        </object>
+        <object id="156" label="bldc_cdc_mailbox   #2" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_154" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="209.0" y="11.5" width="338" height="42" />
+          </mxCell>
+        </object>
+        <object id="157" label="u_cmd    /    命令" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_154" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="255.0" y="48.5" width="246" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="158" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1778" y="1375" as="sourcePoint" />
+            <mxPoint x="1809" y="1375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="159" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1324" as="sourcePoint" />
+            <mxPoint x="1809" y="1426" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="160" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1324" as="sourcePoint" />
+            <mxPoint x="1840" y="1324" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="161" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1426" as="sourcePoint" />
+            <mxPoint x="1840" y="1426" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_162" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1288.0" width="902" height="72" />
+        </mxCell>
+        <object id="163" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_162" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="164" label="bldc_cdc_sync   #7      u_cmd.u_req_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_162" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="200.5" y="18.5" width="501" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="group_165" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1390.0" width="902" height="72" />
+        </mxCell>
+        <object id="166" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_165" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="167" label="bldc_cdc_sync   #8      u_cmd.u_ack_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_165" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="201.0" y="18.5" width="500" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="group_168" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1528.0" width="756" height="102" />
+        </mxCell>
+        <object id="169" label="" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_168" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="102" />
+          </mxCell>
+        </object>
+        <object id="170" label="bldc_cdc_mailbox   #3" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_168" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="209.0" y="11.5" width="338" height="42" />
+          </mxCell>
+        </object>
+        <object id="171" label="u_snap    /    快照" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_168" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="252.0" y="48.5" width="252" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="172" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1778" y="1579" as="sourcePoint" />
+            <mxPoint x="1809" y="1579" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="173" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1528" as="sourcePoint" />
+            <mxPoint x="1809" y="1630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="174" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1528" as="sourcePoint" />
+            <mxPoint x="1840" y="1528" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="175" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1630" as="sourcePoint" />
+            <mxPoint x="1840" y="1630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_176" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1492.0" width="902" height="72" />
+        </mxCell>
+        <object id="177" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_176" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="178" label="bldc_cdc_sync   #9      u_snap.u_req_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_176" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="198.5" y="18.5" width="505" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="group_179" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1594.0" width="902" height="72" />
+        </mxCell>
+        <object id="180" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_179" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="181" label="bldc_cdc_sync   #10      u_snap.u_ack_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_179" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="191.5" y="18.5" width="519" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="182" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="1870" as="sourcePoint" />
+            <mxPoint x="991" y="1870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="183" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1787" as="sourcePoint" />
+            <mxPoint x="991" y="1940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="184" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1787" as="sourcePoint" />
+            <mxPoint x="1022" y="1787" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="185" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1940" as="sourcePoint" />
+            <mxPoint x="1022" y="1940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_186" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1734.0" width="756" height="106" />
+        </mxCell>
+        <object id="187" label="" link="../../rtl/bldc_hall.sv" tooltip="rtl\bldc_hall.sv" source="rtl/bldc_hall.sv">
+          <mxCell vertex="1" parent="group_186" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#E5F6F1;strokeColor=#61AD9D;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="106" />
+          </mxCell>
+        </object>
+        <object id="188" label="bldc_hall    /    u_hall" link="../../rtl/bldc_hall.sv" tooltip="rtl\bldc_hall.sv" source="rtl/bldc_hall.sv">
+          <mxCell vertex="1" parent="group_186" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="222.0" y="13.5" width="312" height="42" />
+          </mxCell>
+        </object>
+        <object id="189" label="同步、合法码和序号，无滤波" link="../../rtl/bldc_hall.sv" tooltip="rtl\bldc_hall.sv" source="rtl/bldc_hall.sv">
+          <mxCell vertex="1" parent="group_186" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="179.0" y="50.5" width="398" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_190" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1887.0" width="756" height="106" />
+        </mxCell>
+        <object id="191" label="" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_190" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#E5F6F1;strokeColor=#61AD9D;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="106" />
+          </mxCell>
+        </object>
+        <object id="192" label="bldc_pwm_10khz    /    u_pwm" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_190" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="149.5" y="13.5" width="457" height="42" />
+          </mxCell>
+        </object>
+        <object id="193" label="内置计数、帧提交和输出许可" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_190" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="179.0" y="50.5" width="398" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="194" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1778" y="1940" as="sourcePoint" />
+            <mxPoint x="1809" y="1940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="195" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1760" as="sourcePoint" />
+            <mxPoint x="1809" y="2054" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="196" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1760" as="sourcePoint" />
+            <mxPoint x="1840" y="1760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="197" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1858" as="sourcePoint" />
+            <mxPoint x="1840" y="1858" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="198" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1956" as="sourcePoint" />
+            <mxPoint x="1840" y="1956" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="199" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="2054" as="sourcePoint" />
+            <mxPoint x="1840" y="2054" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_200" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1726.0" width="902" height="68" />
+        </mxCell>
+        <object id="201" label="" link="../../rtl/bldc_pwm.sv" tooltip="rtl\bldc_pwm.sv" source="rtl/bldc_pwm.sv">
+          <mxCell vertex="1" parent="group_200" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#E5F6F1;strokeColor=#61AD9D;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="68" />
+          </mxCell>
+        </object>
+        <object id="202" label="bldc_pwm    /    compare    ·    比较与相位动作" link="../../rtl/bldc_pwm.sv" tooltip="rtl\bldc_pwm.sv" source="rtl/bldc_pwm.sv">
+          <mxCell vertex="1" parent="group_200" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="172.5" y="16.5" width="557" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="group_203" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1824.0" width="902" height="68" />
+        </mxCell>
+        <object id="204" label="" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_203" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#D0EEE5;strokeColor=#4D9C8E;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="68" />
+          </mxCell>
+        </object>
+        <object id="205" label="bldc_deadtime   #1       g_bridge[0].dt    ·    U 相" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_203" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="154.5" y="16.5" width="593" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="group_206" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1922.0" width="902" height="68" />
+        </mxCell>
+        <object id="207" label="" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_206" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#D0EEE5;strokeColor=#4D9C8E;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="68" />
+          </mxCell>
+        </object>
+        <object id="208" label="bldc_deadtime   #2       g_bridge[1].dt    ·    V 相" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_206" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="155.0" y="16.5" width="592" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="group_209" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="2020.0" width="902" height="68" />
+        </mxCell>
+        <object id="210" label="" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_209" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#D0EEE5;strokeColor=#4D9C8E;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="68" />
+          </mxCell>
+        </object>
+        <object id="211" label="bldc_deadtime   #3       g_bridge[2].dt    ·    W 相" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_209" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="150.5" y="16.5" width="601" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="212" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#102E46;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="2126" width="2724" height="104" />
+        </mxCell>
+        <mxCell id="213" value="阅读方法" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#8EDAC7;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="78" y="2141.5" width="96" height="31" />
+        </mxCell>
+        <mxCell id="214" value="点击名称跳转到源码或设计依据。仅展开相关 RTL 层次，省略寄存器、DFF、gnrl 原语和无关外设。树枝表示父子例化关系，信号方向见嵌套框图。" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#FFFFFF;fontSize=24;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="78" y="2182.0" width="1576" height="34" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="当前 · 例化树" id="tree_current">
+    <mxGraphModel dx="2820" dy="2268" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2820" pageHeight="2268" background="#F5F8FB" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#102E46;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="2820" height="116" />
+        </mxCell>
+        <mxCell id="3" value="BLDC     /     RTL HIERARCHY      •      02   CURRENT" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#8EDAC7;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="24.5" width="498" height="27" />
+        </mxCell>
+        <mxCell id="4" value="当前例化树   /   三个独立入口" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#FFFFFF;fontSize=36;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="46" y="56.0" width="487" height="50" />
+        </mxCell>
+        <mxCell id="5" value="只画与电机外设有关的分支。每个入口单独计层，最多六层。" style="text;html=0;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#D8E6F1;fontSize=22;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2170" y="41.5" width="602" height="31" />
+        </mxCell>
+        <mxCell id="6" value="A    /    板级顶层至 ICB 入口" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="136.0" width="396" height="42" />
+        </mxCell>
+        <object id="7" label="当前工程使用 boards / primer25k / clk_unit.v。厂商 PLLA 只核对端口与参数。" link="../../soc/e203/rtl/boards/primer25k/clk_unit.v" tooltip="soc\e203\rtl\boards\primer25k\clk_unit.v" source="soc/e203/rtl/boards/primer25k/clk_unit.v">
+          <mxCell vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=22;fontStyle=0;">
+            <mxGeometry as="geometry" x="1974" y="141.5" width="798" height="31" />
+          </mxCell>
+        </object>
+        <mxCell id="8" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#C8D8E1;strokeWidth=2;dashed=0;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="190" width="2724" height="365" />
+        </mxCell>
+        <mxCell id="9" value="L1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="78" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="10" value="L2" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="554" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="11" value="L3" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="994" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="12" value="L4" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1434" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="13" value="L5" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1854" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="14" value="L6" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2274" y="204.5" width="30" height="27" />
+        </mxCell>
+        <mxCell id="group_15" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="78" y="338.0" width="416" height="88" />
+        </mxCell>
+        <object id="16" label="" link="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" tooltip="soc\e203\rtl\boards\primer25k\e203_primer25k_top.v" source="soc/e203/rtl/boards/primer25k/e203_primer25k_top.v">
+          <mxCell vertex="1" parent="group_15" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="416" height="88" />
+          </mxCell>
+        </object>
+        <object id="17" label="e203_primer25k_top" link="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" tooltip="soc\e203\rtl\boards\primer25k\e203_primer25k_top.v" source="soc/e203/rtl/boards/primer25k/e203_primer25k_top.v">
+          <mxCell vertex="1" parent="group_15" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="49.5" y="4.5" width="317" height="42" />
+          </mxCell>
+        </object>
+        <object id="18" label="板级顶层" link="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" tooltip="soc\e203\rtl\boards\primer25k\e203_primer25k_top.v" source="soc/e203/rtl/boards/primer25k/e203_primer25k_top.v">
+          <mxCell vertex="1" parent="group_15" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="144.0" y="41.5" width="128" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="19" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="494" y="382" as="sourcePoint" />
+            <mxPoint x="524" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="524" y="382" as="sourcePoint" />
+            <mxPoint x="554" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_21" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="554" y="338.0" width="380" height="88" />
+        </mxCell>
+        <object id="22" label="" link="../../soc/e203/rtl/core/e203_soc_demo.v" tooltip="soc\e203\rtl\core\e203_soc_demo.v" source="soc/e203/rtl/core/e203_soc_demo.v">
+          <mxCell vertex="1" parent="group_21" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="380" height="88" />
+          </mxCell>
+        </object>
+        <object id="23" label="e203_soc_demo" link="../../soc/e203/rtl/core/e203_soc_demo.v" tooltip="soc\e203\rtl\core\e203_soc_demo.v" source="soc/e203/rtl/core/e203_soc_demo.v">
+          <mxCell vertex="1" parent="group_21" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="67.5" y="4.5" width="245" height="42" />
+          </mxCell>
+        </object>
+        <object id="24" label="u_soc" link="../../soc/e203/rtl/core/e203_soc_demo.v" tooltip="soc\e203\rtl\core\e203_soc_demo.v" source="soc/e203/rtl/core/e203_soc_demo.v">
+          <mxCell vertex="1" parent="group_21" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="146.5" y="41.5" width="87" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="25" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="934" y="382" as="sourcePoint" />
+            <mxPoint x="964" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="964" y="270" as="sourcePoint" />
+            <mxPoint x="964" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="964" y="270" as="sourcePoint" />
+            <mxPoint x="994" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="964" y="382" as="sourcePoint" />
+            <mxPoint x="994" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_29" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="994" y="338.0" width="380" height="88" />
+        </mxCell>
+        <object id="30" label="" link="../../soc/e203/rtl/core/e203_soc_top.v" tooltip="soc\e203\rtl\core\e203_soc_top.v" source="soc/e203/rtl/core/e203_soc_top.v">
+          <mxCell vertex="1" parent="group_29" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="380" height="88" />
+          </mxCell>
+        </object>
+        <object id="31" label="e203_soc_top" link="../../soc/e203/rtl/core/e203_soc_top.v" tooltip="soc\e203\rtl\core\e203_soc_top.v" source="soc/e203/rtl/core/e203_soc_top.v">
+          <mxCell vertex="1" parent="group_29" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="84.5" y="4.5" width="211" height="42" />
+          </mxCell>
+        </object>
+        <object id="32" label="e203_soc_ins" link="../../soc/e203/rtl/core/e203_soc_top.v" tooltip="soc\e203\rtl\core\e203_soc_top.v" source="soc/e203/rtl/core/e203_soc_top.v">
+          <mxCell vertex="1" parent="group_29" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="93.5" y="41.5" width="193" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="33" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1374" y="382" as="sourcePoint" />
+            <mxPoint x="1404" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1404" y="382" as="sourcePoint" />
+            <mxPoint x="1434" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_35" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1434" y="338.0" width="360" height="88" />
+        </mxCell>
+        <object id="36" label="" link="../../soc/e203/rtl/core/e203_subsys_top.v" tooltip="soc\e203\rtl\core\e203_subsys_top.v" source="soc/e203/rtl/core/e203_subsys_top.v">
+          <mxCell vertex="1" parent="group_35" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="360" height="88" />
+          </mxCell>
+        </object>
+        <object id="37" label="e203_subsys_top" link="../../soc/e203/rtl/core/e203_subsys_top.v" tooltip="soc\e203\rtl\core\e203_subsys_top.v" source="soc/e203/rtl/core/e203_subsys_top.v">
+          <mxCell vertex="1" parent="group_35" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="72.0" y="11.5" width="216" height="35" />
+          </mxCell>
+        </object>
+        <object id="38" label="u_e203_subsys_top" link="../../soc/e203/rtl/core/e203_subsys_top.v" tooltip="soc\e203\rtl\core\e203_subsys_top.v" source="soc/e203/rtl/core/e203_subsys_top.v">
+          <mxCell vertex="1" parent="group_35" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=25;fontStyle=0;">
+            <mxGeometry as="geometry" x="62.0" y="41.5" width="236" height="35" />
+          </mxCell>
+        </object>
+        <mxCell id="39" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1794" y="382" as="sourcePoint" />
+            <mxPoint x="1824" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="40" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1824" y="382" as="sourcePoint" />
+            <mxPoint x="1854" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_41" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1854" y="338.0" width="360" height="88" />
+        </mxCell>
+        <object id="42" label="" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_41" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="360" height="88" />
+          </mxCell>
+        </object>
+        <object id="43" label="e203_subsys_main" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_41" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=20;fontStyle=1;">
+            <mxGeometry as="geometry" x="84.0" y="18.0" width="192" height="28" />
+          </mxCell>
+        </object>
+        <object id="44" label="u_e203_subsys_main" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_41" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=0;">
+            <mxGeometry as="geometry" x="78.0" y="42.0" width="204" height="28" />
+          </mxCell>
+        </object>
+        <mxCell id="45" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2214" y="382" as="sourcePoint" />
+            <mxPoint x="2244" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2244" y="272" as="sourcePoint" />
+            <mxPoint x="2244" y="492" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="47" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2244" y="272" as="sourcePoint" />
+            <mxPoint x="2274" y="272" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="48" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2244" y="382" as="sourcePoint" />
+            <mxPoint x="2274" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="49" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2244" y="492" as="sourcePoint" />
+            <mxPoint x="2274" y="492" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_50" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="2274" y="338.0" width="468" height="88" />
+        </mxCell>
+        <object id="51" label="" link="../../soc/e203/rtl/core/e203_subsys_perips.v" tooltip="soc\e203\rtl\core\e203_subsys_perips.v" source="soc/e203/rtl/core/e203_subsys_perips.v">
+          <mxCell vertex="1" parent="group_50" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="468" height="88" />
+          </mxCell>
+        </object>
+        <object id="52" label="e203_subsys_perips" link="../../soc/e203/rtl/core/e203_subsys_perips.v" tooltip="soc\e203\rtl\core\e203_subsys_perips.v" source="soc/e203/rtl/core/e203_subsys_perips.v">
+          <mxCell vertex="1" parent="group_50" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=15;fontStyle=1;">
+            <mxGeometry as="geometry" x="157.0" y="24.5" width="154" height="21" />
+          </mxCell>
+        </object>
+        <object id="53" label="u_e203_subsys_perips" link="../../soc/e203/rtl/core/e203_subsys_perips.v" tooltip="soc\e203\rtl\core\e203_subsys_perips.v" source="soc/e203/rtl/core/e203_subsys_perips.v">
+          <mxCell vertex="1" parent="group_50" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=15;fontStyle=0;">
+            <mxGeometry as="geometry" x="150.0" y="42.5" width="168" height="21" />
+          </mxCell>
+        </object>
+        <mxCell id="group_54" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="994" y="240.0" width="380" height="60" />
+        </mxCell>
+        <object id="55" label="" link="../../soc/e203/rtl/boards/primer25k/clk_unit.v" tooltip="soc\e203\rtl\boards\primer25k\clk_unit.v" source="soc/e203/rtl/boards/primer25k/clk_unit.v">
+          <mxCell vertex="1" parent="group_54" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="380" height="60" />
+          </mxCell>
+        </object>
+        <object id="56" label="clk_unit  ·  PLL" link="../../soc/e203/rtl/boards/primer25k/clk_unit.v" tooltip="soc\e203\rtl\boards\primer25k\clk_unit.v" source="soc/e203/rtl/boards/primer25k/clk_unit.v">
+          <mxCell vertex="1" parent="group_54" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="78.0" y="9.0" width="224" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_57" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="2274" y="239.0" width="468" height="66" />
+        </mxCell>
+        <object id="58" label="" link="../../soc/e203/rtl/core/e203_cpu_top.v" tooltip="soc\e203\rtl\core\e203_cpu_top.v" source="soc/e203/rtl/core/e203_cpu_top.v">
+          <mxCell vertex="1" parent="group_57" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="468" height="66" />
+          </mxCell>
+        </object>
+        <object id="59" label="e203_cpu_top" link="../../soc/e203/rtl/core/e203_cpu_top.v" tooltip="soc\e203\rtl\core\e203_cpu_top.v" source="soc/e203/rtl/core/e203_cpu_top.v">
+          <mxCell vertex="1" parent="group_57" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=15;fontStyle=1;">
+            <mxGeometry as="geometry" x="178.0" y="13.5" width="112" height="21" />
+          </mxCell>
+        </object>
+        <object id="60" label="u_e203_cpu_top" link="../../soc/e203/rtl/core/e203_cpu_top.v" tooltip="soc\e203\rtl\core\e203_cpu_top.v" source="soc/e203/rtl/core/e203_cpu_top.v">
+          <mxCell vertex="1" parent="group_57" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=15;fontStyle=0;">
+            <mxGeometry as="geometry" x="170.5" y="31.5" width="127" height="21" />
+          </mxCell>
+        </object>
+        <mxCell id="group_61" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="2274" y="459.0" width="468" height="66" />
+        </mxCell>
+        <object id="62" label="" link="../../soc/e203/rtl/core/e203_subsys_plic.v" tooltip="soc\e203\rtl\core\e203_subsys_plic.v" source="soc/e203/rtl/core/e203_subsys_plic.v">
+          <mxCell vertex="1" parent="group_61" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#EAF3FF;strokeColor=#7BA9D6;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="468" height="66" />
+          </mxCell>
+        </object>
+        <object id="63" label="e203_subsys_plic" link="../../soc/e203/rtl/core/e203_subsys_plic.v" tooltip="soc\e203\rtl\core\e203_subsys_plic.v" source="soc/e203/rtl/core/e203_subsys_plic.v">
+          <mxCell vertex="1" parent="group_61" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=15;fontStyle=1;">
+            <mxGeometry as="geometry" x="167.0" y="13.5" width="134" height="21" />
+          </mxCell>
+        </object>
+        <object id="64" label="u_e203_subsys_plic" link="../../soc/e203/rtl/core/e203_subsys_plic.v" tooltip="soc\e203\rtl\core\e203_subsys_plic.v" source="soc/e203/rtl/core/e203_subsys_plic.v">
+          <mxCell vertex="1" parent="group_61" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=15;fontStyle=0;">
+            <mxGeometry as="geometry" x="160.0" y="31.5" width="148" height="21" />
+          </mxCell>
+        </object>
+        <object id="65" label="L6 的 perips 目前对 O13 返回错误，没有实例化电机外设。" link="../../soc/e203/rtl/core/e203_subsys_perips.v" tooltip="soc\e203\rtl\core\e203_subsys_perips.v" source="soc/e203/rtl/core/e203_subsys_perips.v">
+          <mxCell vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=24;fontStyle=1;">
+            <mxGeometry as="geometry" x="78" y="478.0" width="652" height="34" />
+          </mxCell>
+        </object>
+        <object id="66" label="PLIC 与 perips 同级，IRQ 需独立回传。" link="../../soc/e203/rtl/core/e203_subsys_plic.v" tooltip="soc\e203\rtl\core\e203_subsys_plic.v" source="soc/e203/rtl/core/e203_subsys_plic.v">
+          <mxCell vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=23;fontStyle=0;">
+            <mxGeometry as="geometry" x="1780" y="479.0" width="424" height="32" />
+          </mxCell>
+        </object>
+        <mxCell id="67" value="B    /    跨域模块与电机控制核" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="583.0" width="415" height="42" />
+        </mxCell>
+        <mxCell id="68" value="# 为同模块不同实例的图内编号。蓝紫色为 CDC，绿色为 100 MHz 逻辑。" style="text;html=0;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=22;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2029" y="588.5" width="743" height="31" />
+        </mxCell>
+        <mxCell id="69" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#C8D8E1;strokeWidth=2;dashed=0;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="642" width="2724" height="1456" />
+        </mxCell>
+        <mxCell id="70" value="缺少公共父模块" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="78" y="661.0" width="148" height="28" />
+        </mxCell>
+        <mxCell id="71" value="L1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="516" y="661.0" width="31" height="28" />
+        </mxCell>
+        <mxCell id="72" value="L2" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1022" y="661.0" width="31" height="28" />
+        </mxCell>
+        <mxCell id="73" value="L3" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1840" y="661.0" width="31" height="28" />
+        </mxCell>
+        <mxCell id="group_74" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="78" y="716" width="376" height="366" />
+        </mxCell>
+        <object id="75" label="" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#F2F5F7;strokeColor=#A2B1BD;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="376" height="366" />
+          </mxCell>
+        </object>
+        <object id="76" label="尚未形成的层次" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#112F43;fontSize=26;fontStyle=1;">
+            <mxGeometry as="geometry" x="93.0" y="42.5" width="190" height="36" />
+          </mxCell>
+        </object>
+        <object id="77" label="bldc_icb 顶层" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="124.5" y="96.0" width="127" height="27" />
+          </mxCell>
+        </object>
+        <object id="78" label="bldc_regs 寄存器" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="109.0" y="145.0" width="158" height="27" />
+          </mxCell>
+        </object>
+        <object id="79" label="IRQ 电平同步与接线" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="98.0" y="194.0" width="180" height="27" />
+          </mxCell>
+        </object>
+        <object id="80" label="bldc_board_io 板级适配" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="79.0" y="243.0" width="218" height="27" />
+          </mxCell>
+        </object>
+        <object id="81" label="此列不代表 RTL 实例" link="../../doc/BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" tooltip="doc\BLDC_模块接口表.md" source="doc/BLDC_模块接口表.md">
+          <mxCell vertex="1" parent="group_74" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="95.0" y="292.0" width="186" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_82" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="78" y="1130" width="376" height="270" />
+        </mxCell>
+        <object id="83" label="" link="../../sim/tb_bldc_timer_cdc.sv" tooltip="sim\tb_bldc_timer_cdc.sv" source="sim/tb_bldc_timer_cdc.sv">
+          <mxCell vertex="1" parent="group_82" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#FBFDFF;strokeColor=#C0D0DA;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="376" height="270" />
+          </mxCell>
+        </object>
+        <object id="84" label="已做的局部联调" link="../../sim/tb_bldc_timer_cdc.sv" tooltip="sim\tb_bldc_timer_cdc.sv" source="sim/tb_bldc_timer_cdc.sv">
+          <mxCell vertex="1" parent="group_82" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=24;fontStyle=1;">
+            <mxGeometry as="geometry" x="100.0" y="49.0" width="176" height="34" />
+          </mxCell>
+        </object>
+        <object id="85" label="tb_bldc_timer_cdc" link="../../sim/tb_bldc_timer_cdc.sv" tooltip="sim\tb_bldc_timer_cdc.sv" source="sim/tb_bldc_timer_cdc.sv">
+          <mxCell vertex="1" parent="group_82" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="101.5" y="98.5" width="173" height="27" />
+          </mxCell>
+        </object>
+        <object id="86" label="连接旧版 PSC / ARR 定时器" link="../../sim/tb_bldc_timer_cdc.sv" tooltip="sim\tb_bldc_timer_cdc.sv" source="sim/tb_bldc_timer_cdc.sv">
+          <mxCell vertex="1" parent="group_82" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="65.0" y="144.5" width="246" height="27" />
+          </mxCell>
+        </object>
+        <object id="87" label="不含右侧的 bldc_core" link="../../sim/tb_bldc_timer_cdc.sv" tooltip="sim\tb_bldc_timer_cdc.sv" source="sim/tb_bldc_timer_cdc.sv">
+          <mxCell vertex="1" parent="group_82" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="89.5" y="190.5" width="197" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_88" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="78" y="1448" width="376" height="240" />
+        </mxCell>
+        <object id="89" label="" link="../../sim/tb_bldc_core.sv" tooltip="sim\tb_bldc_core.sv" source="sim/tb_bldc_core.sv">
+          <mxCell vertex="1" parent="group_88" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#FBFDFF;strokeColor=#C0D0DA;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="376" height="240" />
+          </mxCell>
+        </object>
+        <object id="90" label="独立功能仿真" link="../../sim/tb_bldc_core.sv" tooltip="sim\tb_bldc_core.sv" source="sim/tb_bldc_core.sv">
+          <mxCell vertex="1" parent="group_88" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=24;fontStyle=1;">
+            <mxGeometry as="geometry" x="112.0" y="40.0" width="152" height="34" />
+          </mxCell>
+        </object>
+        <object id="91" label="tb_bldc_core" link="../../sim/tb_bldc_core.sv" tooltip="sim\tb_bldc_core.sv" source="sim/tb_bldc_core.sv">
+          <mxCell vertex="1" parent="group_88" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="126.0" y="85.5" width="124" height="27" />
+          </mxCell>
+        </object>
+        <object id="92" label="直接驱动右侧电机控制核" link="../../sim/tb_bldc_core.sv" tooltip="sim\tb_bldc_core.sv" source="sim/tb_bldc_core.sv">
+          <mxCell vertex="1" parent="group_88" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="79.5" y="127.5" width="217" height="27" />
+          </mxCell>
+        </object>
+        <object id="93" label="没有经过 ICB 或 CDC" link="../../sim/tb_bldc_core.sv" tooltip="sim\tb_bldc_core.sv" source="sim/tb_bldc_core.sv">
+          <mxCell vertex="1" parent="group_88" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="92.0" y="169.5" width="192" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_94" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="78" y="1736" width="376" height="286" />
+        </mxCell>
+        <object id="95" label="" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_94" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#FBFDFF;strokeColor=#C0D0DA;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="376" height="286" />
+          </mxCell>
+        </object>
+        <object id="96" label="计数器在哪里？" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_94" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=24;fontStyle=1;">
+            <mxGeometry as="geometry" x="100.0" y="40.0" width="176" height="34" />
+          </mxCell>
+        </object>
+        <object id="97" label="新版使用 K 分数使能" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_94" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="96.0" y="86.5" width="184" height="27" />
+          </mxCell>
+        </object>
+        <object id="98" label="计数逻辑在 u_pwm 内" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_94" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="88.0" y="129.5" width="200" height="27" />
+          </mxCell>
+        </object>
+        <object id="99" label="未例化 bldc_timer" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_94" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="104.5" y="172.5" width="167" height="27" />
+          </mxCell>
+        </object>
+        <object id="100" label="通用模块仍单独保留" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_94" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="98.5" y="215.5" width="179" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_101" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="516" y="718" width="444" height="184" />
+        </mxCell>
+        <object id="102" label="" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_101" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#FBFDFF;strokeColor=#C0D0DA;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="444" height="184" />
+          </mxCell>
+        </object>
+        <object id="103" label="18 MHz 侧" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_101" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#155896;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="153.5" y="35.5" width="137" height="35" />
+          </mxCell>
+        </object>
+        <object id="104" label="芯片内有 ICB、CPU 和 PLIC" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_101" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="96.5" y="78.5" width="251" height="27" />
+          </mxCell>
+        </object>
+        <object id="105" label="尚缺寄存器与跨域源端接线" link="../../soc/e203/rtl/core/e203_subsys_main.v" tooltip="soc\e203\rtl\core\e203_subsys_main.v" source="soc/e203/rtl/core/e203_subsys_main.v">
+          <mxCell vertex="1" parent="group_101" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="104.0" y="117.5" width="236" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_106" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="516" y="1454" width="444" height="170" />
+        </mxCell>
+        <object id="107" label="" link="../../rtl/bldc_defs.svh" tooltip="rtl\bldc_defs.svh" source="rtl/bldc_defs.svh">
+          <mxCell vertex="1" parent="group_106" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#FBFDFF;strokeColor=#C0D0DA;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="444" height="170" />
+          </mxCell>
+        </object>
+        <object id="108" label="100 MHz 侧" link="../../rtl/bldc_defs.svh" tooltip="rtl\bldc_defs.svh" source="rtl/bldc_defs.svh">
+          <mxCell vertex="1" parent="group_106" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="146.0" y="28.5" width="152" height="35" />
+          </mxCell>
+        </object>
+        <object id="109" label="Core 的 CFG 为 103 bit" link="../../rtl/bldc_defs.svh" tooltip="rtl\bldc_defs.svh" source="rtl/bldc_defs.svh">
+          <mxCell vertex="1" parent="group_106" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="115.5" y="71.5" width="213" height="27" />
+          </mxCell>
+        </object>
+        <object id="110" label="当前未接到上方 CDC" link="../../rtl/bldc_defs.svh" tooltip="rtl\bldc_defs.svh" source="rtl/bldc_defs.svh">
+          <mxCell vertex="1" parent="group_106" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="128.5" y="110.5" width="187" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_111" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="516" y="1158.0" width="444" height="104" />
+        </mxCell>
+        <object id="112" label="" link="../../rtl/bldc_cdc.sv" tooltip="rtl\bldc_cdc.sv" source="rtl/bldc_cdc.sv">
+          <mxCell vertex="1" parent="group_111" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="444" height="104" />
+          </mxCell>
+        </object>
+        <object id="113" label="bldc_cdc" link="../../rtl/bldc_cdc.sv" tooltip="rtl\bldc_cdc.sv" source="rtl/bldc_cdc.sv">
+          <mxCell vertex="1" parent="group_111" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="153.0" y="12.5" width="138" height="42" />
+          </mxCell>
+        </object>
+        <object id="114" label="配置、命令、快照、STOP" link="../../rtl/bldc_cdc.sv" tooltip="rtl\bldc_cdc.sv" source="rtl/bldc_cdc.sv">
+          <mxCell vertex="1" parent="group_111" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="45.0" y="49.5" width="354" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_115" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="516" y="1818.0" width="444" height="104" />
+        </mxCell>
+        <object id="116" label="" link="../../rtl/bldc_core.sv" tooltip="rtl\bldc_core.sv" source="rtl/bldc_core.sv">
+          <mxCell vertex="1" parent="group_115" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#E5F6F1;strokeColor=#61AD9D;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="444" height="104" />
+          </mxCell>
+        </object>
+        <object id="117" label="bldc_core" link="../../rtl/bldc_core.sv" tooltip="rtl\bldc_core.sv" source="rtl/bldc_core.sv">
+          <mxCell vertex="1" parent="group_115" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="146.0" y="12.5" width="152" height="42" />
+          </mxCell>
+        </object>
+        <object id="118" label="100 MHz 电机控制核" link="../../rtl/bldc_core.sv" tooltip="rtl\bldc_core.sv" source="rtl/bldc_core.sv">
+          <mxCell vertex="1" parent="group_115" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="73.5" y="49.5" width="297" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_119" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="714.0" width="756" height="92" />
+        </mxCell>
+        <object id="120" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_119" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="92" />
+          </mxCell>
+        </object>
+        <object id="121" label="bldc_cdc_reset_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_119" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="225.5" y="6.5" width="305" height="42" />
+          </mxCell>
+        </object>
+        <object id="122" label="#1  u_bus_reset     /     #2  u_motor_reset" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_119" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="84.0" y="43.5" width="588" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_123" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="836.0" width="756" height="92" />
+        </mxCell>
+        <object id="124" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_123" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="92" />
+          </mxCell>
+        </object>
+        <object id="125" label="bldc_cdc_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_123" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="269.0" y="6.5" width="218" height="42" />
+          </mxCell>
+        </object>
+        <object id="126" label="#1  u_motor_up     /     #2  u_bus_up" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_123" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="117.0" y="43.5" width="522" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_127" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="958.0" width="756" height="92" />
+        </mxCell>
+        <object id="128" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_127" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="92" />
+          </mxCell>
+        </object>
+        <object id="129" label="bldc_cdc_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_127" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="269.0" y="6.5" width="218" height="42" />
+          </mxCell>
+        </object>
+        <object id="130" label="#3  u_stop_req     /     #4  u_stop_ack" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_127" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="113.0" y="43.5" width="530" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="131" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="1210" as="sourcePoint" />
+            <mxPoint x="991" y="1210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="132" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="760" as="sourcePoint" />
+            <mxPoint x="991" y="1579" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="133" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="760" as="sourcePoint" />
+            <mxPoint x="1022" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="134" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="882" as="sourcePoint" />
+            <mxPoint x="1022" y="882" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="135" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1004" as="sourcePoint" />
+            <mxPoint x="1022" y="1004" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="136" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1171" as="sourcePoint" />
+            <mxPoint x="1022" y="1171" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="137" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1375" as="sourcePoint" />
+            <mxPoint x="1022" y="1375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="138" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1579" as="sourcePoint" />
+            <mxPoint x="1022" y="1579" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_139" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="714" width="902" height="336" />
+        </mxCell>
+        <object id="140" label="" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_139" style="rounded=1;absoluteArcSize=1;arcSize=26;whiteSpace=wrap;html=0;fillColor=#FBFDFF;strokeColor=#C0D0DA;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="336" />
+          </mxCell>
+        </object>
+        <object id="141" label="CDC 的数据所有权" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_139" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=28;fontStyle=1;">
+            <mxGeometry as="geometry" x="329.0" y="33.5" width="244" height="39" />
+          </mxCell>
+        </object>
+        <object id="142" label="默认配置 122 bit · 命令 35 bit · 快照 48 bit" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_139" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#112F43;fontSize=25;fontStyle=1;">
+            <mxGeometry as="geometry" x="197.5" y="81.5" width="507" height="35" />
+          </mxCell>
+        </object>
+        <object id="143" label="源端冻结数据，直到四相握手回收完成。" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_139" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="276.0" y="131.5" width="350" height="27" />
+          </mxCell>
+        </object>
+        <object id="144" label="三个邮箱各允许一笔在途操作，没有 FIFO。" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_139" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="262.0" y="177.5" width="378" height="27" />
+          </mxCell>
+        </object>
+        <object id="145" label="STOP 由独立的请求与应答同步器传递。" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_139" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="277.0" y="223.5" width="348" height="27" />
+          </mxCell>
+        </object>
+        <object id="146" label="IRQ 需要额外的电平同步通路。" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_139" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=19;fontStyle=0;">
+            <mxGeometry as="geometry" x="313.5" y="269.5" width="275" height="27" />
+          </mxCell>
+        </object>
+        <mxCell id="group_147" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1120.0" width="756" height="102" />
+        </mxCell>
+        <object id="148" label="" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_147" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="102" />
+          </mxCell>
+        </object>
+        <object id="149" label="bldc_cdc_mailbox   #1" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_147" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="209.0" y="11.5" width="338" height="42" />
+          </mxCell>
+        </object>
+        <object id="150" label="u_cfg    /    配置" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_147" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="264.0" y="48.5" width="228" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="151" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1778" y="1171" as="sourcePoint" />
+            <mxPoint x="1809" y="1171" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="152" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1120" as="sourcePoint" />
+            <mxPoint x="1809" y="1222" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="153" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1120" as="sourcePoint" />
+            <mxPoint x="1840" y="1120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="154" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1222" as="sourcePoint" />
+            <mxPoint x="1840" y="1222" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_155" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1084.0" width="902" height="72" />
+        </mxCell>
+        <object id="156" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_155" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="157" label="bldc_cdc_sync   #5      u_cfg.u_req_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_155" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="157.0" y="15.0" width="588" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_158" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1186.0" width="902" height="72" />
+        </mxCell>
+        <object id="159" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_158" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="160" label="bldc_cdc_sync   #6      u_cfg.u_ack_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_158" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="156.5" y="15.0" width="589" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_161" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1324.0" width="756" height="102" />
+        </mxCell>
+        <object id="162" label="" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_161" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="102" />
+          </mxCell>
+        </object>
+        <object id="163" label="bldc_cdc_mailbox   #2" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_161" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="209.0" y="11.5" width="338" height="42" />
+          </mxCell>
+        </object>
+        <object id="164" label="u_cmd    /    命令" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_161" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="255.0" y="48.5" width="246" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="165" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1778" y="1375" as="sourcePoint" />
+            <mxPoint x="1809" y="1375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="166" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1324" as="sourcePoint" />
+            <mxPoint x="1809" y="1426" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="167" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1324" as="sourcePoint" />
+            <mxPoint x="1840" y="1324" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="168" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1426" as="sourcePoint" />
+            <mxPoint x="1840" y="1426" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_169" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1288.0" width="902" height="72" />
+        </mxCell>
+        <object id="170" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_169" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="171" label="bldc_cdc_sync   #7      u_cmd.u_req_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_169" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="148.5" y="15.0" width="605" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_172" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1390.0" width="902" height="72" />
+        </mxCell>
+        <object id="173" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_172" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="174" label="bldc_cdc_sync   #8      u_cmd.u_ack_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_172" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="148.0" y="15.0" width="606" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_175" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1528.0" width="756" height="102" />
+        </mxCell>
+        <object id="176" label="" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_175" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="102" />
+          </mxCell>
+        </object>
+        <object id="177" label="bldc_cdc_mailbox   #3" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_175" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="209.0" y="11.5" width="338" height="42" />
+          </mxCell>
+        </object>
+        <object id="178" label="u_snap    /    快照" link="../../rtl/bldc_cdc_mailbox.sv" tooltip="rtl\bldc_cdc_mailbox.sv" source="rtl/bldc_cdc_mailbox.sv">
+          <mxCell vertex="1" parent="group_175" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="252.0" y="48.5" width="252" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="179" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1778" y="1579" as="sourcePoint" />
+            <mxPoint x="1809" y="1579" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="180" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1528" as="sourcePoint" />
+            <mxPoint x="1809" y="1630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="181" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1528" as="sourcePoint" />
+            <mxPoint x="1840" y="1528" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="182" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1630" as="sourcePoint" />
+            <mxPoint x="1840" y="1630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_183" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1492.0" width="902" height="72" />
+        </mxCell>
+        <object id="184" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_183" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="185" label="bldc_cdc_sync   #9      u_snap.u_req_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_183" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="145.5" y="15.0" width="611" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_186" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1594.0" width="902" height="72" />
+        </mxCell>
+        <object id="187" label="" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_186" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F3F0FF;strokeColor=#A79AD9;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="72" />
+          </mxCell>
+        </object>
+        <object id="188" label="bldc_cdc_sync   #10      u_snap.u_ack_sync" link="../../rtl/bldc_cdc_sync.sv" tooltip="rtl\bldc_cdc_sync.sv" source="rtl/bldc_cdc_sync.sv">
+          <mxCell vertex="1" parent="group_186" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#5944A1;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="135.5" y="15.0" width="631" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="189" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="1870" as="sourcePoint" />
+            <mxPoint x="991" y="1870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="190" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1787" as="sourcePoint" />
+            <mxPoint x="991" y="1940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="191" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1787" as="sourcePoint" />
+            <mxPoint x="1022" y="1787" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="192" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="991" y="1940" as="sourcePoint" />
+            <mxPoint x="1022" y="1940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_193" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1734.0" width="756" height="106" />
+        </mxCell>
+        <object id="194" label="" link="../../rtl/bldc_hall.sv" tooltip="rtl\bldc_hall.sv" source="rtl/bldc_hall.sv">
+          <mxCell vertex="1" parent="group_193" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#E5F6F1;strokeColor=#61AD9D;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="106" />
+          </mxCell>
+        </object>
+        <object id="195" label="bldc_hall    /    u_hall" link="../../rtl/bldc_hall.sv" tooltip="rtl\bldc_hall.sv" source="rtl/bldc_hall.sv">
+          <mxCell vertex="1" parent="group_193" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="222.0" y="13.5" width="312" height="42" />
+          </mxCell>
+        </object>
+        <object id="196" label="同步、合法码和序号，无滤波" link="../../rtl/bldc_hall.sv" tooltip="rtl\bldc_hall.sv" source="rtl/bldc_hall.sv">
+          <mxCell vertex="1" parent="group_193" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="179.0" y="50.5" width="398" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_197" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1022" y="1887.0" width="756" height="106" />
+        </mxCell>
+        <object id="198" label="" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_197" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#E5F6F1;strokeColor=#61AD9D;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="756" height="106" />
+          </mxCell>
+        </object>
+        <object id="199" label="bldc_pwm_10khz    /    u_pwm" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_197" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="149.5" y="13.5" width="457" height="42" />
+          </mxCell>
+        </object>
+        <object id="200" label="内置计数、帧提交和输出许可" link="../../rtl/bldc_pwm_10khz.sv" tooltip="rtl\bldc_pwm_10khz.sv" source="rtl/bldc_pwm_10khz.sv">
+          <mxCell vertex="1" parent="group_197" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#456074;fontSize=30;fontStyle=0;">
+            <mxGeometry as="geometry" x="179.0" y="50.5" width="398" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="201" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1778" y="1940" as="sourcePoint" />
+            <mxPoint x="1809" y="1940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="202" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=none;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1760" as="sourcePoint" />
+            <mxPoint x="1809" y="2054" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="203" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1760" as="sourcePoint" />
+            <mxPoint x="1840" y="1760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="204" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1858" as="sourcePoint" />
+            <mxPoint x="1840" y="1858" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="205" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="1956" as="sourcePoint" />
+            <mxPoint x="1840" y="1956" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="206" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#6B8494;strokeWidth=2.7;dashed=0;dashPattern=4 3;endArrow=block;startArrow=none;endFill=1;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1809" y="2054" as="sourcePoint" />
+            <mxPoint x="1840" y="2054" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="group_207" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1726.0" width="902" height="68" />
+        </mxCell>
+        <object id="208" label="" link="../../rtl/bldc_pwm.sv" tooltip="rtl\bldc_pwm.sv" source="rtl/bldc_pwm.sv">
+          <mxCell vertex="1" parent="group_207" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#E5F6F1;strokeColor=#61AD9D;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="68" />
+          </mxCell>
+        </object>
+        <object id="209" label="bldc_pwm    /    compare    ·    比较与相位动作" link="../../rtl/bldc_pwm.sv" tooltip="rtl\bldc_pwm.sv" source="rtl/bldc_pwm.sv">
+          <mxCell vertex="1" parent="group_207" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="114.0" y="13.0" width="674" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_210" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1824.0" width="902" height="68" />
+        </mxCell>
+        <object id="211" label="" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_210" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#D0EEE5;strokeColor=#4D9C8E;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="68" />
+          </mxCell>
+        </object>
+        <object id="212" label="bldc_deadtime   #1       g_bridge[0].dt    ·    U 相" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_210" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="92.0" y="13.0" width="718" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_213" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="1922.0" width="902" height="68" />
+        </mxCell>
+        <object id="214" label="" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_213" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#D0EEE5;strokeColor=#4D9C8E;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="68" />
+          </mxCell>
+        </object>
+        <object id="215" label="bldc_deadtime   #2       g_bridge[1].dt    ·    V 相" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_213" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="93.0" y="13.0" width="716" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="group_216" parent="1" vertex="1" style="group;html=0;">
+          <mxGeometry as="geometry" x="1840" y="2020.0" width="902" height="68" />
+        </mxCell>
+        <object id="217" label="" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_216" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#D0EEE5;strokeColor=#4D9C8E;strokeWidth=2;dashed=0;dashPattern=6 4;">
+            <mxGeometry as="geometry" x="0.0" y="0.0" width="902" height="68" />
+          </mxCell>
+        </object>
+        <object id="218" label="bldc_deadtime   #3       g_bridge[2].dt    ·    W 相" link="../../rtl/bldc_deadtime.sv" tooltip="rtl\bldc_deadtime.sv" source="rtl/bldc_deadtime.sv">
+          <mxCell vertex="1" parent="group_216" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#006B63;fontSize=30;fontStyle=1;">
+            <mxGeometry as="geometry" x="87.5" y="13.0" width="727" height="42" />
+          </mxCell>
+        </object>
+        <mxCell id="219" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#102E46;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="2126" width="2724" height="104" />
+        </mxCell>
+        <mxCell id="220" value="阅读方法" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#8EDAC7;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="78" y="2141.5" width="96" height="31" />
+        </mxCell>
+        <mxCell id="221" value="点击名称跳转到源码或设计依据。仅展开相关 RTL 层次，省略寄存器、DFF、gnrl 原语和无关外设。树枝表示父子例化关系，信号方向见嵌套框图。" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;resizable=1;rotatable=0;fontFamily=Microsoft YaHei;fontColor=#FFFFFF;fontSize=24;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="78" y="2182.0" width="1576" height="34" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

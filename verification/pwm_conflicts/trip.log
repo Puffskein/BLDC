@@ -1,0 +1,2 @@
+PASS trip: stale CLEAR R1..R4, first fresh recovery, final dead tick and Break +/-1ps
+tb_pwm_trip_conflicts.sv:84: $finish called at 577000 (1ps)

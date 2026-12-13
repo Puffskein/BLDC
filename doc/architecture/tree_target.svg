@@ -1,0 +1,504 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2820" height="2268" viewBox="0 0 2820 2268" role="img">
+  <title>目标 · 例化树</title>
+  <style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}a:hover text{text-decoration:underline}a{cursor:pointer}</style>
+  <defs>
+    <marker id="head0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 L 2.2 5 Z" fill="#6B8494" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="2820" height="2268" fill="#F5F8FB" />
+  <rect x="0" y="0" width="2820" height="116" rx="0" fill="#102E46" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="48" y="44.57" fill="#8EDAC7" text-anchor="start" font-size="19" font-weight="700">BLDC     /     RTL HIERARCHY      •      01   TARGET</text>
+  <text x="46" y="93.46" fill="#FFFFFF" text-anchor="start" font-size="36" font-weight="700">目标例化树   /   把外设挂到 E203</text>
+  <text x="2772" y="64.61" fill="#D8E6F1" text-anchor="end" font-size="22" font-weight="400">左侧是父模块，右侧是子模块。虚线为规划。方框下行列出实例名或功能。</text>
+  <text x="48" y="167.38" fill="#155896" text-anchor="start" font-size="30" font-weight="700">A    /    板级顶层至 ICB 入口</text>
+  <a href="../../soc/e203/rtl/boards/primer25k/clk_unit.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\clk_unit.v</title>
+    <text x="2772" y="164.61" fill="#456074" text-anchor="end" font-size="22" font-weight="400">当前工程使用 boards / primer25k / clk_unit.v。厂商 PLLA 只核对端口与参数。</text>
+  </a>
+  <rect x="48" y="190" width="2724" height="365" rx="14" fill="#FFFFFF" stroke="#C8D8E1" stroke-width="2" stroke-dasharray="none" />
+  <text x="78" y="224.57" fill="#456074" text-anchor="start" font-size="19" font-weight="700">L1</text>
+  <text x="554" y="224.57" fill="#456074" text-anchor="start" font-size="19" font-weight="700">L2</text>
+  <text x="994" y="224.57" fill="#456074" text-anchor="start" font-size="19" font-weight="700">L3</text>
+  <text x="1434" y="224.57" fill="#456074" text-anchor="start" font-size="19" font-weight="700">L4</text>
+  <text x="1854" y="224.57" fill="#456074" text-anchor="start" font-size="19" font-weight="700">L5</text>
+  <text x="2274" y="224.57" fill="#456074" text-anchor="start" font-size="19" font-weight="700">L6</text>
+  <a href="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\e203_primer25k_top.v</title>
+    <rect x="78" y="338.0" width="416" height="88" rx="12" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\e203_primer25k_top.v</title>
+    <text x="286.0" y="373.88" fill="#155896" text-anchor="middle" font-size="30" font-weight="700">e203_primer25k_top</text>
+  </a>
+  <a href="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\e203_primer25k_top.v</title>
+    <text x="286.0" y="410.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">板级顶层</text>
+  </a>
+  <polyline points="494,382 524,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="524,382 554,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../soc/e203/rtl/core/e203_soc_demo.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_soc_demo.v</title>
+    <rect x="554" y="338.0" width="380" height="88" rx="12" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_soc_demo.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_soc_demo.v</title>
+    <text x="744.0" y="373.88" fill="#155896" text-anchor="middle" font-size="30" font-weight="700">e203_soc_demo</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_soc_demo.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_soc_demo.v</title>
+    <text x="744.0" y="410.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">u_soc</text>
+  </a>
+  <polyline points="934,382 964,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="964,270 964,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="964,270 994,270" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="964,382 994,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../soc/e203/rtl/core/e203_soc_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_soc_top.v</title>
+    <rect x="994" y="338.0" width="380" height="88" rx="12" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_soc_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_soc_top.v</title>
+    <text x="1184.0" y="373.88" fill="#155896" text-anchor="middle" font-size="30" font-weight="700">e203_soc_top</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_soc_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_soc_top.v</title>
+    <text x="1184.0" y="410.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">e203_soc_ins</text>
+  </a>
+  <polyline points="1374,382 1404,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1404,382 1434,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../soc/e203/rtl/core/e203_subsys_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_top.v</title>
+    <rect x="1434" y="338.0" width="360" height="88" rx="12" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_top.v</title>
+    <text x="1614.0" y="375.65" fill="#155896" text-anchor="middle" font-size="25" font-weight="700">e203_subsys_top</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_top.v</title>
+    <text x="1614.0" y="405.65" fill="#456074" text-anchor="middle" font-size="25" font-weight="400">u_e203_subsys_top</text>
+  </a>
+  <polyline points="1794,382 1824,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1824,382 1854,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../soc/e203/rtl/core/e203_subsys_main.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_main.v</title>
+    <rect x="1854" y="338.0" width="360" height="88" rx="12" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_main.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_main.v</title>
+    <text x="2034.0" y="376.92" fill="#155896" text-anchor="middle" font-size="20" font-weight="700">e203_subsys_main</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_main.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_main.v</title>
+    <text x="2034.0" y="400.92" fill="#456074" text-anchor="middle" font-size="20" font-weight="400">u_e203_subsys_main</text>
+  </a>
+  <polyline points="2214,382 2244,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="2244,272 2244,492" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="2244,272 2274,272" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="2244,382 2274,382" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="2244,492 2274,492" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <rect x="2274" y="338.0" width="468" height="88" rx="12" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="2508.0" y="378.19" fill="#155896" text-anchor="middle" font-size="15" font-weight="700">e203_subsys_perips</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="2508.0" y="396.19" fill="#456074" text-anchor="middle" font-size="15" font-weight="400">u_e203_subsys_perips</text>
+  </a>
+  <a href="../../soc/e203/rtl/boards/primer25k/clk_unit.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\clk_unit.v</title>
+    <rect x="994" y="240.0" width="380" height="60" rx="12" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/boards/primer25k/clk_unit.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\clk_unit.v</title>
+    <text x="1184.0" y="280.38" fill="#155896" text-anchor="middle" font-size="30" font-weight="700">clk_unit  ·  PLL</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_cpu_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_cpu_top.v</title>
+    <rect x="2274" y="239.0" width="468" height="66" rx="12" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_cpu_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_cpu_top.v</title>
+    <text x="2508.0" y="268.19" fill="#155896" text-anchor="middle" font-size="15" font-weight="700">e203_cpu_top</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_cpu_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_cpu_top.v</title>
+    <text x="2508.0" y="286.19" fill="#456074" text-anchor="middle" font-size="15" font-weight="400">u_e203_cpu_top</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_plic.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_plic.v</title>
+    <rect x="2274" y="459.0" width="468" height="66" rx="12" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_plic.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_plic.v</title>
+    <text x="2508.0" y="488.19" fill="#155896" text-anchor="middle" font-size="15" font-weight="700">e203_subsys_plic</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_plic.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_plic.v</title>
+    <text x="2508.0" y="506.19" fill="#456074" text-anchor="middle" font-size="15" font-weight="400">u_e203_subsys_plic</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="78" y="503.3" fill="#155896" text-anchor="start" font-size="24" font-weight="700">L6 的 perips 下计划引出 ICB 从端口，外设子树从 B 区重新计层。</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_plic.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_plic.v</title>
+    <text x="2204" y="502.96" fill="#456074" text-anchor="end" font-size="23" font-weight="400">PLIC 与 perips 同级，IRQ 需独立回传。</text>
+  </a>
+  <text x="48" y="614.38" fill="#006B63" text-anchor="start" font-size="30" font-weight="700">B    /    电机外设子树</text>
+  <text x="2772" y="611.61" fill="#456074" text-anchor="end" font-size="22" font-weight="400"># 为同模块不同实例的图内编号。蓝紫色为 CDC，绿色为 100 MHz 逻辑。</text>
+  <rect x="48" y="642" width="2724" height="1456" rx="14" fill="#FFFFFF" stroke="#C8D8E1" stroke-width="2" stroke-dasharray="none" />
+  <text x="78" y="681.92" fill="#456074" text-anchor="start" font-size="20" font-weight="700">L1  ·  规划入口</text>
+  <text x="516" y="681.92" fill="#456074" text-anchor="start" font-size="20" font-weight="700">L2</text>
+  <text x="1022" y="681.92" fill="#456074" text-anchor="start" font-size="20" font-weight="700">L3</text>
+  <text x="1840" y="681.92" fill="#456074" text-anchor="start" font-size="20" font-weight="700">L4</text>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="78" y="1206.0" width="376" height="108" rx="12" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="1251.88" fill="#9A5009" text-anchor="middle" font-size="30" font-weight="700">bldc_icb</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="1288.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">ICB 外设顶层</text>
+  </a>
+  <polyline points="454,1260 485,1260" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="none" marker-start="none" />
+  <polyline points="485,760 485,1870" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="none" marker-start="none" />
+  <polyline points="485,760 516,760" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="485,1210 516,1210" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="485,1630 516,1630" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="485,1870 516,1870" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#head0)" marker-start="none" />
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="516" y="712.0" width="444" height="96" rx="12" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="738.0" y="751.88" fill="#9A5009" text-anchor="middle" font-size="30" font-weight="700">bldc_regs</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="738.0" y="788.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">影子与冻结配置</text>
+  </a>
+  <a href="../BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_信号与时钟域表.md</title>
+    <rect x="516" y="1582.0" width="444" height="96" rx="12" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_信号与时钟域表.md</title>
+    <text x="738.0" y="1621.88" fill="#9A5009" text-anchor="middle" font-size="30" font-weight="700">IRQ 回传通路</text>
+  </a>
+  <a href="../BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_信号与时钟域表.md</title>
+    <text x="738.0" y="1658.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">接入 PLIC</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="78" y="748" width="376" height="218" rx="13" fill="#FBFDFF" stroke="#C0D0DA" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="808.3" fill="#112F43" text-anchor="middle" font-size="24" font-weight="700">设计边界</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="844.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">从 perips 继续向下</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="882.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">此处层号重新开始</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="920.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">虚线指向计划中的子模块</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="78" y="1794" width="376" height="228" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="1857.69" fill="#9A5009" text-anchor="middle" font-size="28" font-weight="700">bldc_board_io</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="1894.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">独立的板级适配层</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="1934.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">计划放在板级边界</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="266.0" y="1974.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">不属于 bldc_core</text>
+  </a>
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <rect x="516" y="1158.0" width="444" height="104" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <text x="738.0" y="1201.88" fill="#5944A1" text-anchor="middle" font-size="30" font-weight="700">bldc_cdc</text>
+  </a>
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <text x="738.0" y="1238.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">配置、命令、快照、STOP</text>
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <rect x="516" y="1818.0" width="444" height="104" rx="12" fill="#E5F6F1" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="738.0" y="1861.88" fill="#006B63" text-anchor="middle" font-size="30" font-weight="700">bldc_core</text>
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="738.0" y="1898.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">100 MHz 电机控制核</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="1022" y="714.0" width="756" height="92" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="1400.0" y="751.88" fill="#5944A1" text-anchor="middle" font-size="30" font-weight="700">bldc_cdc_reset_sync</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="1400.0" y="788.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">#1  u_bus_reset     /     #2  u_motor_reset</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="1022" y="836.0" width="756" height="92" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="1400.0" y="873.88" fill="#5944A1" text-anchor="middle" font-size="30" font-weight="700">bldc_cdc_sync</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="1400.0" y="910.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">#1  u_motor_up     /     #2  u_bus_up</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="1022" y="958.0" width="756" height="92" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="1400.0" y="995.88" fill="#5944A1" text-anchor="middle" font-size="30" font-weight="700">bldc_cdc_sync</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="1400.0" y="1032.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">#3  u_stop_req     /     #4  u_stop_ack</text>
+  </a>
+  <polyline points="960,1210 991,1210" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="991,760 991,1579" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="991,760 1022,760" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="991,882 1022,882" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="991,1004 1022,1004" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="991,1171 1022,1171" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="991,1375 1022,1375" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="991,1579 1022,1579" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <rect x="1840" y="714" width="902" height="336" rx="13" fill="#FBFDFF" stroke="#C0D0DA" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="2291.0" y="776.69" fill="#5944A1" text-anchor="middle" font-size="28" font-weight="700">CDC 的数据所有权</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="2291.0" y="821.65" fill="#112F43" text-anchor="middle" font-size="25" font-weight="700">配置 103 bit · 命令 35 bit · 快照 48 bit</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="2291.0" y="865.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">源端冻结数据，直到四相握手回收完成。</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="2291.0" y="911.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">三个邮箱各允许一笔在途操作，没有 FIFO。</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="2291.0" y="957.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">STOP 由独立的请求与应答同步器传递。</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="2291.0" y="1003.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">IRQ 需要额外的电平同步通路。</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <rect x="1022" y="1120.0" width="756" height="102" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="1400.0" y="1162.88" fill="#5944A1" text-anchor="middle" font-size="30" font-weight="700">bldc_cdc_mailbox   #1</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="1400.0" y="1199.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">u_cfg    /    配置</text>
+  </a>
+  <polyline points="1778,1171 1809,1171" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1809,1120 1809,1222" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1809,1120 1840,1120" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="1809,1222 1840,1222" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="1840" y="1084.0" width="902" height="72" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="2291.0" y="1128.65" fill="#5944A1" text-anchor="middle" font-size="25" font-weight="700">bldc_cdc_sync   #5      u_cfg.u_req_sync</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="1840" y="1186.0" width="902" height="72" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="2291.0" y="1230.65" fill="#5944A1" text-anchor="middle" font-size="25" font-weight="700">bldc_cdc_sync   #6      u_cfg.u_ack_sync</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <rect x="1022" y="1324.0" width="756" height="102" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="1400.0" y="1366.88" fill="#5944A1" text-anchor="middle" font-size="30" font-weight="700">bldc_cdc_mailbox   #2</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="1400.0" y="1403.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">u_cmd    /    命令</text>
+  </a>
+  <polyline points="1778,1375 1809,1375" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1809,1324 1809,1426" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1809,1324 1840,1324" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="1809,1426 1840,1426" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="1840" y="1288.0" width="902" height="72" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="2291.0" y="1332.65" fill="#5944A1" text-anchor="middle" font-size="25" font-weight="700">bldc_cdc_sync   #7      u_cmd.u_req_sync</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="1840" y="1390.0" width="902" height="72" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="2291.0" y="1434.65" fill="#5944A1" text-anchor="middle" font-size="25" font-weight="700">bldc_cdc_sync   #8      u_cmd.u_ack_sync</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <rect x="1022" y="1528.0" width="756" height="102" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="1400.0" y="1570.88" fill="#5944A1" text-anchor="middle" font-size="30" font-weight="700">bldc_cdc_mailbox   #3</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="1400.0" y="1607.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">u_snap    /    快照</text>
+  </a>
+  <polyline points="1778,1579 1809,1579" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1809,1528 1809,1630" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1809,1528 1840,1528" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="1809,1630 1840,1630" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="1840" y="1492.0" width="902" height="72" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="2291.0" y="1536.65" fill="#5944A1" text-anchor="middle" font-size="25" font-weight="700">bldc_cdc_sync   #9      u_snap.u_req_sync</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="1840" y="1594.0" width="902" height="72" rx="12" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="2291.0" y="1638.65" fill="#5944A1" text-anchor="middle" font-size="25" font-weight="700">bldc_cdc_sync   #10      u_snap.u_ack_sync</text>
+  </a>
+  <polyline points="960,1870 991,1870" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="991,1787 991,1940" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="991,1787 1022,1787" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="991,1940 1022,1940" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../rtl/bldc_hall.sv" target="_blank">
+    <title>rtl\bldc_hall.sv</title>
+    <rect x="1022" y="1734.0" width="756" height="106" rx="12" fill="#E5F6F1" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_hall.sv" target="_blank">
+    <title>rtl\bldc_hall.sv</title>
+    <text x="1400.0" y="1778.88" fill="#006B63" text-anchor="middle" font-size="30" font-weight="700">bldc_hall    /    u_hall</text>
+  </a>
+  <a href="../../rtl/bldc_hall.sv" target="_blank">
+    <title>rtl\bldc_hall.sv</title>
+    <text x="1400.0" y="1815.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">同步、合法码和序号，无滤波</text>
+  </a>
+  <a href="../../rtl/bldc_pwm_10khz.sv" target="_blank">
+    <title>rtl\bldc_pwm_10khz.sv</title>
+    <rect x="1022" y="1887.0" width="756" height="106" rx="12" fill="#E5F6F1" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_pwm_10khz.sv" target="_blank">
+    <title>rtl\bldc_pwm_10khz.sv</title>
+    <text x="1400.0" y="1931.88" fill="#006B63" text-anchor="middle" font-size="30" font-weight="700">bldc_pwm_10khz    /    u_pwm</text>
+  </a>
+  <a href="../../rtl/bldc_pwm_10khz.sv" target="_blank">
+    <title>rtl\bldc_pwm_10khz.sv</title>
+    <text x="1400.0" y="1968.88" fill="#456074" text-anchor="middle" font-size="30" font-weight="400">内置计数、帧提交和输出许可</text>
+  </a>
+  <polyline points="1778,1940 1809,1940" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1809,1760 1809,2054" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <polyline points="1809,1760 1840,1760" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="1809,1858 1840,1858" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="1809,1956 1840,1956" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="1809,2054 1840,2054" fill="none" stroke="#6B8494" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../rtl/bldc_pwm.sv" target="_blank">
+    <title>rtl\bldc_pwm.sv</title>
+    <rect x="1840" y="1726.0" width="902" height="68" rx="12" fill="#E5F6F1" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_pwm.sv" target="_blank">
+    <title>rtl\bldc_pwm.sv</title>
+    <text x="2291.0" y="1768.65" fill="#006B63" text-anchor="middle" font-size="25" font-weight="700">bldc_pwm    /    compare    ·    比较与相位动作</text>
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <rect x="1840" y="1824.0" width="902" height="68" rx="12" fill="#D0EEE5" stroke="#4D9C8E" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <text x="2291.0" y="1866.65" fill="#006B63" text-anchor="middle" font-size="25" font-weight="700">bldc_deadtime   #1       g_bridge[0].dt    ·    U 相</text>
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <rect x="1840" y="1922.0" width="902" height="68" rx="12" fill="#D0EEE5" stroke="#4D9C8E" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <text x="2291.0" y="1964.65" fill="#006B63" text-anchor="middle" font-size="25" font-weight="700">bldc_deadtime   #2       g_bridge[1].dt    ·    V 相</text>
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <rect x="1840" y="2020.0" width="902" height="68" rx="12" fill="#D0EEE5" stroke="#4D9C8E" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <text x="2291.0" y="2062.65" fill="#006B63" text-anchor="middle" font-size="25" font-weight="700">bldc_deadtime   #3       g_bridge[2].dt    ·    W 相</text>
+  </a>
+  <rect x="48" y="2126" width="2724" height="104" rx="14" fill="#102E46" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="78" y="2164.61" fill="#8EDAC7" text-anchor="start" font-size="22" font-weight="700">阅读方法</text>
+  <text x="78" y="2207.3" fill="#FFFFFF" text-anchor="start" font-size="24" font-weight="400">点击名称跳转到源码或设计依据。仅展开相关 RTL 层次，省略寄存器、DFF、gnrl 原语和无关外设。树枝表示父子例化关系，信号方向见嵌套框图。</text>
+</svg>

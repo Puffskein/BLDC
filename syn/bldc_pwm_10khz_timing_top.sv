@@ -28,6 +28,7 @@ module bldc_pwm_10khz_timing_top (
         .ccr_w_i(stimulus[70:54]), .dead_ticks_i(stimulus[82:71]), .sync_rect_i(stimulus[83]),
         .phase_cmd_i(stimulus[89:84]), .cfg_ready_o(ready), .cfg_applied_o(applied),
         .cfg_rejected_o(rejected), .running_o(running), .trip_o(trip), .count_o(count),
+        .release_done_o(),
         .count_down_o(down), .period_evt_o(period_evt), .count_step_o(step),
         .pwm_raw_o(raw), .hi_drive_o(hi_on), .lo_drive_o(lo_on)
     );

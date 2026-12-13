@@ -1,0 +1,44 @@
+{
+  "status": "FAIL",
+  "target_mhz": 125,
+  "fmax_mhz": 122.591,
+  "scope": "GW5A-25A registered core fixture only, no board PLL or bus CDC",
+  "logic_with_fixture": 936,
+  "registers_with_fixture": 551,
+  "constraints": 8,
+  "setup": {
+    "ns": -0.157,
+    "source": "dut/u_pwm/remainder_q_0_s0/Q",
+    "destination": "dut/u_pwm/cfg_applied_o_s0/D"
+  },
+  "hold": {
+    "ns": 0.175,
+    "source": "dut/u_pwm/g_bridge[1].dt/remaining_q_0_s1/Q",
+    "destination": "dut/u_pwm/g_bridge[1].dt/remaining_q_0_s1/D"
+  },
+  "min_pulse_slack_ns": 2.488,
+  "setup_violations": 52,
+  "hold_violations": 0,
+  "sha256": {
+    "rtl/bldc_core.sv": "8ffe629cb8714d524edf8caa60c7c96c20ab7d926045924e30b28ee36f9e188e",
+    "rtl/bldc_defs.svh": "503ec33108315827b7432c01a7fa8131d8add4f209ae5dbfcd98d0100135eeeb",
+    "rtl/bldc_hall.sv": "34d576741c5a578b957a3237bf8a4328fe793b88cac361bb660bb12c6c192c8b",
+    "rtl/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "syn/core.gprj": "90077098c4e0e203ce1a1cb05c911e1c9fc1d78a03116d84812ae753decde8f6",
+    "syn/core.tcl": "83d51641ef06f555ea20d50d72d943e5d560cfa3db1b6aefabfc4fb2dc55835e",
+    "syn/bldc_core_timing_top.sv": "cd8a0a50c085a00c04f739a704ab26cd50a00bfc16e01f3629de06c3d6ec23dd",
+    "syn/timer_pnr.cst": "a7fd155fbd6cd5f2e1b0e1c24b3d0afb49a8123d6776ccc34d037cbb6e26c721",
+    "syn/timer_pnr.sdc": "f64ea77d28c6a379375342c95cbac88dff7bab058c3dacad8066ea19c4060618",
+    "syn/run_core_timing.py": "214d62e292a2d9e79db75b984f198e8a8cc7d2820fdad25acb047d7108cde122"
+  },
+  "evidence_sha256": {
+    "core.tr": "5b970ef4cd0893b45c020a4ed0cb5ee82f577a89cc8f8604c93d8fe4b035f767",
+    "core.rpt.txt": "84107dcf84456dc137976b50ff500cab542f9bb2526c7c8f5545d03ba97526b1",
+    "timer_pnr.sdc": "077406da548690f901234151ed0f831da8cc6e74a5786f31fcd749d2d39d8154",
+    "core.gprj": "35a09db068e241e53fd99dc851b90090673695cbb409cfa167be9c61f98be535",
+    "core.tcl": "b62662860427a26d9f3687693dcc5bab8b418a4422a84704f7f307e3df3cc4f2",
+    "console.log": "ed54b39bb94849e05f568e91f310c52f540a945c0bf82bddb0b2b004f485cc6b"
+  }
+}

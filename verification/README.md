@@ -1,9 +1,12 @@
 # BLDC 验证证据索引
 
-执行 `python3 tools/check_project.py` 可核验 11 份 BLDC 汇总、相关文件哈希和文档链接。E203 的验证记录单独保存在 `soc/e203/verification/`。原版备份审计脚本 `tools/check_soc_copy.py` 需要本地实验四压缩包。
+执行 `python3 tools/check_project.py` 可核验 15 份 BLDC 汇总、相关文件哈希和文档链接。E203 的验证记录单独保存在 `soc/e203/verification/`。原版备份审计脚本 `tools/check_soc_copy.py` 需要本地实验四压缩包。
 
 | 证据 | 入口 | 已证明的范围 |
 |---|---|---|
+| 电机域独立功能 | [Core/Hall 仿真](core/sim/summary.json) | 100 MHz 功能、8 ns 拍数检查、DT_W=8、PWM 独立回归 |
+| Core 独立夹具时序 | [100 MHz](core/timing/100/summary.json)、[110 MHz](core/timing/110/summary.json)、[120 MHz](core/timing/120/summary.json)、[125 MHz](core/timing/125/summary.json) | 100、110、120 MHz 通过。125 MHz 探索未通过，建立裕量 −0.157 ns，52 个违例端点 |
+| PWM 输入冲突 | [矩阵说明](../doc/BLDC_PWM输入冲突矩阵.md)、[统计](pwm_conflicts/summary.json)、[日志](pwm_conflicts/matrix.log)、[清锁](pwm_conflicts/trip.log) | 105 对输入、15 个重复项、225 种顺序和 192 种控制组合。`before_` 开头的文件保留旧版失败现象 |
 | 固定 10 kHz PWM | [回归与时序汇总](pwm_fixed10k/summary.json)、[六路波形](pwm_fixed10k/pwm_fixed10k.vcd) | 分数计数、三种对齐、六路死区后输出、停钟 Break 及独立 100 MHz 夹具 STA |
 | E203 副本及原版备份 | [源文件审计](soc_base/source_audit.json)、[整理说明](../doc/E203_CPU基础工程整理说明.md) | 备份逐文件一致、原实验四未改动、CPU RTL 裁剪范围受控 |
 | E203 CPU 启动 | [SoC 汇总](../soc/e203/verification/soc/summary.json)、[启动日志](../soc/e203/verification/soc/soc_boot.log) | 最小 UART、CLINT/WFI 与清理后的外设总线；未接电机 |
