@@ -9,6 +9,9 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = (
+    "verification/pll_pwm/fault/summary.json",
+    "verification/pll_pwm/vendor/summary.json",
+    "verification/pll_pwm/timing/summary.json",
     "verification/core/sim/summary.json",
     "verification/core/timing/100/summary.json",
     "verification/core/timing/120/summary.json",
@@ -25,6 +28,7 @@ REPORTS = (
     "verification/ubuntu/timer/integration_summary.json",
     "verification/ubuntu/cdc/summary.json",
 )
+
 
 def main():
     errors = []
@@ -90,6 +94,7 @@ def main():
     print(f"PROJECT AUDIT PASS: {len(REPORTS)} reports, {checked} source-hash entries, "
           f"{len(documents)} documents, {links} local links. No simulation/synthesis was rerun.")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -4,6 +4,7 @@
 
 | 阅读内容 | 文件 | 用途 |
 |---|---|---|
+| 独立时钟与 PWM | [设计、结果和复测步骤](BLDC_双输出PLL与PWM.md) · [交互波形](../verification/pll_pwm/waves.html) | 单 PLLA 输出 18 和 100 MHz，复位、失锁保护、实际 PWM 子模块和时序夹具 |
 | 目标与当前架构 | [切换查看框图和例化树](architecture/index.html) · [源码与接线对照](BLDC_目标与当前架构.md) | 区分已有模块、未连接的接口和板级规划，含可编辑 draw.io 文件 |
 | 固定 10 kHz PWM | [输入仲裁与验收](BLDC_PWM输入冲突矩阵.md) · [可点击矩阵](BLDC_PWM输入冲突矩阵.html) | 15 个输入、105 对冲突检查、修复、独立运行与复测 |
 | 当前单时钟实现 | [Core 与 Hall 联调](BLDC_Core与Hall联调.md) | 103 bit 配置、固件命令、故障和 100/120 MHz 时序检查 |

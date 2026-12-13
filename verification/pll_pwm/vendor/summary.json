@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "Standalone clock and PWM only. No CPU, data CDC or board test.",
+  "metrics": {
+    "model": "GOWIN",
+    "model_sha256": "202f65ccf77126d04e47db36c95e237e48522f3a105a3e64d9fcbf4e3b782f27",
+    "frames": 9,
+    "intervals": 18,
+    "releases": 3,
+    "ticks_per_frame": 10000,
+    "reference_hz": 50000000,
+    "fault": "override LOCK between motor edges"
+  },
+  "sha256": {
+    "rtl/primer25k/bldc_pll_25k.v": "c9cc6126eee617e7b46d37c1fcc584d3f9c56b95fd334a2a33caab3f2e1bc5e3",
+    "rtl/primer25k/bldc_pwm_25k.sv": "f430212afbb2cd4d00a71d2b5b33fe5bc0abcc383aa41dfe0b136c714d9073c5",
+    "rtl/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "sim/run_pll_pwm.py": "9539967f1f61f30e65954bee963fbc3e641117fc16fb6c5c6251715cf86b83f4",
+    "sim/primer25k/tb_bldc_pwm_25k.sv": "43c1a156ac26d32ed77021c9d1337d5e60c2788fdf75fab8ad5b495af6d416df"
+  },
+  "evidence_sha256": {
+    "compile.log": "07a44af76cc037402fdf671859bb1c50c0602271b4142e18d84e554e153c7b6f",
+    "pll_pwm.vcd": "db7219b802bb5465921feae3f13cd7e3ddf33d3775de95b0c666bc4a1631238e",
+    "sim.log": "5fe1f44eb2a51685304bcafec7e40720bf521293ead8b9e0dd6787781c43d7cd"
+  }
+}

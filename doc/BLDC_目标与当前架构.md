@@ -1,5 +1,7 @@
 # BLDC 基础版的目标架构和当前接线
 
+> 后续独立验证已完成 [双输出 PLLA 接 PWM](BLDC_双输出PLL与PWM.md)。下图中的板级缺口仍指 E203 主工程。新增独立顶层没有连接 CPU、数据 CDC 或功率板，也没有确定跨域配置包宽度。
+
 2026-12-13　[切换查看五张图](architecture/index.html) · [编辑框图](architecture/BLDC_blocks.drawio) · [编辑例化树](architecture/BLDC_hierarchy.drawio)
 
 **目前的电机控制核能独立接收命令并产生六路逻辑输出。** 测试平台扮演了上游控制器。CPU、跨时钟域通信和电机控制核各有独立代码，三者还没有接成一个可由固件操作的外设。

@@ -188,6 +188,22 @@
     "verification/core/timing/125/summary.json": {
       "original_sha256": "5329e0d26b7a3875777a8cc42edd8a397ec11a09494f7e56ce9548acd5da92d3",
       "published_sha256": "1260e2270268c800c2802c7a8b8d3689d4a1addc90226278407030065f55d4c8"
+    },
+    "verification/pll_pwm/timing/build.log": {
+      "original_sha256": "b885475b3a33781221e745c3a8e516c315722bda67860b6385682dc6255e7519",
+      "published_sha256": "91920907ed8ef7849829696fd84d4ca3b6c1e9d708585895aa103a033bdc17aa"
+    },
+    "verification/pll_pwm/vendor/compile.log": {
+      "original_sha256": "c406e956d5d14face58b6738ac523f3fad5ded82fdbf66366cef65a462e40d50",
+      "published_sha256": "07a44af76cc037402fdf671859bb1c50c0602271b4142e18d84e554e153c7b6f"
+    },
+    "verification/pll_pwm/timing/summary.json": {
+      "original_sha256": "2472bd87e125d48a5a7cdc5244074e67ef453df7e5bf4e12b9fec5944a158ec7",
+      "published_sha256": "e282be2327a746b62cf9d44fcd282279a8c5311ad38e845cbd4ff223d1fbd57d"
+    },
+    "verification/pll_pwm/vendor/summary.json": {
+      "original_sha256": "dc061fc913fc5d35ebc351cde39c6a321c0754edfe1e3dc31c1f0090a4ba6646",
+      "published_sha256": "be64f69634f3aa2461c07e212dfc641384ac4e8d27f4bb45f6934b385a196c83"
     }
   },
   "omitted": [

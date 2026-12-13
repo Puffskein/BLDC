@@ -12,6 +12,7 @@
 
 | 部分 | 已有交付和证据 | 尚未覆盖 |
 |---|---|---|
+| 双输出 PLLA 与 PWM | [独立顶层和复现步骤](doc/BLDC_双输出PLL与PWM.md) · [实跑波形](verification/pll_pwm/waves.html)。50 MHz 输入，18 MHz 与 100 MHz 输出。两套仿真和含 PLLA 的独立布局布线通过 | E203 总顶层、板级 IO、实物失锁和驱动链路 |
 | Core、Hall 与固定 10 kHz PWM | 单时钟功能仿真通过。独立夹具 100、110、120 MHz 通过，125 MHz 探索有 52 个建立时间违例 | Hall 抗干扰方案待评审、总线 CDC、实际 PLL、固件、电机板、功率级限值 |
 | E203 CPU 基础工程 | 从最终 WFI 上板源码独立复制；原版完整压缩备份；移除实验四显示/按键应用，具体检查见 [CPU 工程](soc/e203/README.md) | 未接入 BLDC 外设、100 MHz 电机域和电机引脚；旧版上板结论不自动继承 |
 | CDC | 通信RTL、13类场景×7组配置及负例、源码/展开结构审查 | 完整SoC、物理CDC/MTBF及布局后约束验证 |
@@ -22,7 +23,7 @@
 | 独立布局布线 | 注册边界夹具100 MHz STA通过，setup/hold +1.784/+0.175 ns，0违例 | 完整BLDC/PLL/CDC和板级集成时序另验 |
 | Ubuntu实跑 | Ubuntu 22.04.5、Icarus 11.0，完整411万拍/错误注入/CDC联动与回归通过 | 首次可选Tcl检查缺依赖，补齐后单独重跑通过，失败记录保留 |
 
-快速检查覆盖 15 份汇总，含 PWM 输入冲突、Core 功能、100 MHz 与 120 MHz 时序。110 MHz 和 125 MHz 的探索记录单独保留。
+快速检查覆盖 18 份汇总，含双输出 PLLA 与 PWM、PWM 输入冲突、Core 功能、100 MHz 与 120 MHz 时序。110 MHz 和 125 MHz 的探索记录单独保留。
 
 ## 2. 目录与文件职责
 
@@ -34,6 +35,7 @@ exp/BLDC/
 ├─ archive/                      实验四 WFI 原始压缩备份及逐文件哈希
 ├─ soc/e203/                     独立维护的 CPU 基础工程、固件、板级工程和检查
 ├─ rtl/                          自设计电机模块 RTL
+│  ├─ primer25k/                 双输出 PLLA、复位与独立 PWM 顶层
 │  ├─ bldc_core.sv               电机域命令、故障、快照及换相管理
 │  ├─ bldc_hall.sv               Hall 同步、合法码检查及序号，无滤波
 │  ├─ bldc_defs.svh              固定 10 kHz 命令与结果码
@@ -68,6 +70,9 @@ exp/BLDC/
 ```bash
 # 只核验目录、链接和已有证据是否匹配当前源码，不跑仿真
 python3 tools/check_project.py
+
+# 只需 Icarus 的双输出 PLLA 故障注入和 PWM 自检
+python3 sim/run_pll_pwm.py
 
 # 只需 Icarus 的 PWM 输入矩阵、异步关断及独立波形测试
 python3 sim/run_pwm_conflicts.py

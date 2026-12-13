@@ -1,5 +1,7 @@
 # Tang Primer 25K 的 100 MHz 电机域、10 kHz PWM 与反馈采样
 
+> 独立时钟验证进展见 [双输出 PLLA 与 PWM](BLDC_双输出PLL与PWM.md)。CLKOUT1 除以 9 已带真实 PWM 完成独立验证。下文尚待集成的板级事项指 E203 整机与外部电路。
+
 固定 10 kHz 电机域 RTL 已实现分数使能计数、三种对齐、三相比较、死区和 Break 关断，六路逻辑导通输出已做 RTL 仿真。板级 PLL、ICB/CDC 接线、电气极性与实物测量属于后续集成。19 kHz 记录对应通用整数 PSC 模式。[19 kHz 历史算例](BLDC_100MHz与19kHz_PWM实施计划.md)
 
 ## 时钟与板卡

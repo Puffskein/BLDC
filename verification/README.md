@@ -1,9 +1,10 @@
 # BLDC 验证证据索引
 
-执行 `python3 tools/check_project.py` 可核验 15 份 BLDC 汇总、相关文件哈希和文档链接。E203 的验证记录单独保存在 `soc/e203/verification/`。原版备份审计脚本 `tools/check_soc_copy.py` 需要本地实验四压缩包。
+执行 `python3 tools/check_project.py` 可核验 18 份 BLDC 汇总、相关文件哈希和文档链接。E203 的验证记录单独保存在 `soc/e203/verification/`。原版备份审计脚本 `tools/check_soc_copy.py` 需要本地实验四压缩包。
 
 | 证据 | 入口 | 已证明的范围 |
 |---|---|---|
+| 双输出 PLLA 与 PWM | [厂商模型](pll_pwm/vendor/summary.json)、[故障注入](pll_pwm/fault/summary.json)、[布线报告](pll_pwm/timing/summary.json)、[波形](pll_pwm/waves.html) | 50 MHz 参考输入、18 MHz 和 100 MHz 输出、失锁关断与恢复、10 kHz 六路逻辑输出。未连接 E203 |
 | 电机域独立功能 | [Core/Hall 仿真](core/sim/summary.json) | 100 MHz 功能、8 ns 拍数检查、DT_W=8、PWM 独立回归 |
 | Core 独立夹具时序 | [100 MHz](core/timing/100/summary.json)、[110 MHz](core/timing/110/summary.json)、[120 MHz](core/timing/120/summary.json)、[125 MHz](core/timing/125/summary.json) | 100、110、120 MHz 通过。125 MHz 探索未通过，建立裕量 −0.157 ns，52 个违例端点 |
 | PWM 输入冲突 | [矩阵说明](../doc/BLDC_PWM输入冲突矩阵.md)、[统计](pwm_conflicts/summary.json)、[日志](pwm_conflicts/matrix.log)、[清锁](pwm_conflicts/trip.log) | 105 对输入、15 个重复项、225 种顺序和 192 种控制组合。`before_` 开头的文件保留旧版失败现象 |
