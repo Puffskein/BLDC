@@ -1,0 +1,28 @@
+--- a/soc/e203/rtl/core/e203_subsys_main.v
++++ b/soc/e203/rtl/core/e203_subsys_main.v
+@@ -30,6 +30,12 @@
+ 
+ 
+ module e203_subsys_main(
++    input  [2:0] hall_async_i,
++    input        break_async_i,
++    output [2:0] hi_on_o,
++    output [2:0] lo_on_o,
++    input        clk_motor_i,
++    input        safe_async_ni,
+   output core_csr_clk,
+ 
+   output hfxoscen,// The signal to enable the crystal pad generated clock
+@@ -1256,6 +1262,12 @@
+ 
+ 
+   e203_subsys_perips u_e203_subsys_perips (
++    .hall_async_i(hall_async_i),
++    .break_async_i(break_async_i),
++    .hi_on_o(hi_on_o),
++    .lo_on_o(lo_on_o),
++    .clk_motor_i(clk_motor_i),
++    .safe_async_ni(safe_async_ni),
+     .pllbypass   (pllbypass   ),
+     .pll_RESET   (pll_RESET   ),
+     .pll_ASLEEP  (pll_ASLEEP  ),

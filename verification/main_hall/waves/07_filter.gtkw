@@ -1,0 +1,42 @@
+[*] GTKWave Analyzer
+[dumpfile] "hall.vcd"
+[timestart] 0
+[size] 1350 800
+[pos] -1 -1
+*-16.140155 -1 50000 115000 130000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 185
+[signals_width] 310
+[sst_expanded] 0
+[markername] ACONFIG
+[markername] BSAMPLE
+[markername] CGLITCH
+@28
+tb_hall_lab.clk_motor
+@28
+tb_hall_lab.rst_motor_n
+@28
+tb_hall_lab.cfg_apply
+@24
+tb_hall_lab.filter_ticks[15:0]
+@22
+tb_hall_lab.valid_mask[7:0]
+@28
+tb_hall_lab.hall_raw[2:0]
+@28
+tb_hall_lab.hall_sync[2:0]
+@24
+tb_hall_lab.stable_count[15:0]
+@28
+tb_hall_lab.hall_state[2:0]
+@28
+tb_hall_lab.sample_valid
+@28
+tb_hall_lab.code_valid
+@24
+tb_hall_lab.hall_seq[15:0]
+@28
+tb_hall_lab.hall_evt
+@28
+tb_hall_lab.hall_invalid
+[pattern_trace] 1
+[pattern_trace] 0

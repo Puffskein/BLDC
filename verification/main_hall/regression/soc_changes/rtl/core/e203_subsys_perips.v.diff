@@ -1,0 +1,97 @@
+--- a/soc/e203/rtl/core/e203_subsys_perips.v
++++ b/soc/e203/rtl/core/e203_subsys_perips.v
+@@ -29,6 +29,12 @@
+ 
+ 
+ module e203_subsys_perips(
++    input  [2:0] hall_async_i,
++    input        break_async_i,
++    output [2:0] hi_on_o,
++    output [2:0] lo_on_o,
++    input        clk_motor_i,
++    input        safe_async_ni,
+   input                          ppi_icb_cmd_valid,
+   output                         ppi_icb_cmd_ready,
+   input  [`E203_ADDR_SIZE-1:0]   ppi_icb_cmd_addr, 
+@@ -1561,7 +1567,7 @@
+   .O12_BASE_ADDR       (32'h1100_0000),       
+   .O12_BASE_REGION_LSB (24),
+ 
+-      // * Reserved O13 window; returns an error until a peripheral is integrated
++      // * BLDC O13, active ICB slave
+   .O13_BASE_ADDR       (32'h1004_0000),       
+   .O13_BASE_REGION_LSB (12),
+   
+@@ -3163,7 +3169,7 @@
+    );
+ */
+ 
+-      // * Reserved O13 window; returns an error until a peripheral is integrated
++      // * BLDC O13, active ICB slave
+   wire expl_axi_arvalid;
+   wire expl_axi_arready;
+   wire [`E203_ADDR_SIZE-1:0] expl_axi_araddr;
+@@ -3453,19 +3459,48 @@
+     .i_icb_rsp_rdata(hclkgen_icb_rsp_rdata)
+   );
+ 
+-  // O13 (0x10040000..0x10040fff) is RESERVED in the BLDC base.
+-  // Always return a bus error instead of leaving an unconnected response.
+-  // One response slot supports backpressure and replacement on a response beat.
+-  reg reserved_rsp_pending;
+-  assign expl_axi_icb_cmd_ready = ~reserved_rsp_pending | expl_axi_icb_rsp_ready;
+-  assign expl_axi_icb_rsp_valid = reserved_rsp_pending;
+-  assign expl_axi_icb_rsp_err   = 1'b1;
+-  assign expl_axi_icb_rsp_rdata = 32'b0;
+-  always @(posedge clk or negedge rst_n) begin
+-    if (!rst_n) reserved_rsp_pending <= 1'b0;
+-    else if (expl_axi_icb_cmd_valid && expl_axi_icb_cmd_ready)
+-      reserved_rsp_pending <= 1'b1;
+-    else if (expl_axi_icb_rsp_ready) reserved_rsp_pending <= 1'b0;
+-  end
+-
++  // O13, 0x1004_0000..0x1004_0fff. Signal names are inherited from
++  // the E203 fabric. This slave speaks ICB directly with no AXI conversion.
++  wire bldc_ok_n = safe_async_ni & rst_n & bus_rst_n;
++  wire bldc_bus_rst_n, bldc_motor_rst_n;
++  bldc_cdc_reset_sync u_bldc_bus_reset (
++    .clk_i(clk), .async_rst_ni(bldc_ok_n), .rst_no(bldc_bus_rst_n)
++  );
++  bldc_cdc_reset_sync u_bldc_motor_reset (
++    .clk_i(clk_motor_i), .async_rst_ni(bldc_ok_n), .rst_no(bldc_motor_rst_n)
++  );
++  bldc_icb u_bldc (
++    .clk_bus_i(clk), .rst_bus_ni(bldc_bus_rst_n),
++    .clk_motor_i(clk_motor_i), .rst_motor_ni(bldc_motor_rst_n),
++    .icb_cmd_valid_i(expl_axi_icb_cmd_valid),
++    .icb_cmd_ready_o(expl_axi_icb_cmd_ready),
++    .icb_cmd_addr_i (expl_axi_icb_cmd_addr),
++    .icb_cmd_read_i (expl_axi_icb_cmd_read),
++    .icb_cmd_wdata_i(expl_axi_icb_cmd_wdata),
++    .icb_cmd_wmask_i(expl_axi_icb_cmd_wmask),
++    .icb_rsp_valid_o(expl_axi_icb_rsp_valid),
++    .icb_rsp_ready_i(expl_axi_icb_rsp_ready),
++    .icb_rsp_rdata_o(expl_axi_icb_rsp_rdata),
++    .icb_rsp_err_o  (expl_axi_icb_rsp_err),
++    .hall_async_i(hall_async_i), .break_async_i(break_async_i),
++    .safe_async_ni(bldc_ok_n), .hi_on_o(hi_on_o), .lo_on_o(lo_on_o),
++    .irq_o(pwm0_irq_0) // PLIC source ID 40
++  );
++  // IRQ lines of disabled peripherals.
++  assign qspi0_irq = 1'b0;
++  assign qspi1_irq = 1'b0;
++  assign qspi2_irq = 1'b0;
++  assign uart1_irq = 1'b0;
++  assign i2c_mst_irq = 1'b0;
++  assign pwm0_irq_1 = 1'b0;
++  assign pwm0_irq_2 = 1'b0;
++  assign pwm0_irq_3 = 1'b0;
++  assign pwm1_irq_0 = 1'b0;
++  assign pwm1_irq_1 = 1'b0;
++  assign pwm1_irq_2 = 1'b0;
++  assign pwm1_irq_3 = 1'b0;
++  assign pwm2_irq_0 = 1'b0;
++  assign pwm2_irq_1 = 1'b0;
++  assign pwm2_irq_2 = 1'b0;
++  assign pwm2_irq_3 = 1'b0;
+ endmodule

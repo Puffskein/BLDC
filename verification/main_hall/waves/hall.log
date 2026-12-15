@@ -1,0 +1,20 @@
+VCD info: dumpfile hall.vcd opened for output.
+100 MHz, 10 ns/tick, gap=100 slow_gap=200 filter=4 mask=7e simulation_timeout=512
+stage=0 raw@60 ns=001  evt@115 ns seq=1 state=001 invalid=0  speed@125 ns ticks=0 valid=0 timeout=0
+stage=1 glitch@130 ns raw=111 width=3 ticks
+stage=1 rejected@225 ns state=001 seq=1 evt=0
+stage=2 raw@1230 ns=011  evt@1285 ns seq=2 state=011 invalid=0  speed@1295 ns ticks=0 valid=0 timeout=0
+stage=2 raw@2230 ns=010  evt@2285 ns seq=3 state=010 invalid=0  speed@2295 ns ticks=100 valid=1 timeout=0
+stage=2 raw@3230 ns=110  evt@3285 ns seq=4 state=110 invalid=0  speed@3295 ns ticks=100 valid=1 timeout=0
+stage=2 raw@5230 ns=100  evt@5285 ns seq=5 state=100 invalid=0  speed@5295 ns ticks=200 valid=1 timeout=0
+stage=2 raw@7230 ns=101  evt@7285 ns seq=6 state=101 invalid=0  speed@7295 ns ticks=200 valid=1 timeout=0
+stage=2 raw@8230 ns=001  evt@8285 ns seq=7 state=001 invalid=0  speed@8295 ns ticks=100 valid=1 timeout=0
+stage=3 raw@9230 ns=000  evt@9285 ns seq=8 state=000 invalid=1  speed@9295 ns ticks=0 valid=0 timeout=0
+stage=4 raw@10230 ns=001  evt@10285 ns seq=9 state=001 invalid=0  speed@10295 ns ticks=0 valid=0 timeout=0
+stage=4 raw@11230 ns=011  evt@11285 ns seq=10 state=011 invalid=0  speed@11295 ns ticks=0 valid=0 timeout=0
+stage=4 raw@12230 ns=010  evt@12285 ns seq=11 state=010 invalid=0  speed@12295 ns ticks=100 valid=1 timeout=0
+stage=5 timeout@17415 ns state=010 seq=11 ticks=0 valid=0 timeout=1
+stage=6 raw@18420 ns=110  evt@18475 ns seq=12 state=110 invalid=0  speed@18485 ns ticks=0 valid=0 timeout=0
+stage=6 raw@19420 ns=100  evt@19475 ns seq=13 state=100 invalid=0  speed@19485 ns ticks=100 valid=1 timeout=0
+PASS: tb_hall_lab gap=100 filter=4 seq=13 end=19650 ns
+tb_hall_lab.sv:179: $finish called at 19650000 (1ps)

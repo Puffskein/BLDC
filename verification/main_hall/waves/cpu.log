@@ -1,0 +1,28 @@
+loading firmware from simulator
+
+VCD info: dumpfile cpu.vcd opened for output.
+SIM: full PLL lock qualification
+CFG @2138155.994 ns COMMIT timing=270f0000 hall_cfg=7e0004
+CFG @2138600.442 ns applied ARR=9999 filter=4 mask=7e
+SNAP1 @2144711.602 ns request
+SNAP1 @2145156.050 ns done seq=1 Hall=001 ticks=0 valid=0
+READ1 @2148378.298 ns +44=00190001 +48=00000002 +4c=00000000 +50=00000000
+Initial snapshot Hall=001 seq=1 ticks=0 valid=0 CLEAR_IRQ
+SNAP2 @2167045.114 ns request
+SNAP2 @2167489.562 ns done seq=2 Hall=011 ticks=0 valid=0
+READ2 @2170711.810 ns +44=001b0002 +48=00000002 +4c=00000000 +50=00000000
+ISR 1 mcause=8000000b claim=40 Hall=011 seq=2 ticks=0 valid=0 pending=0002 CLEAR_IRQ complete=40
+RETURN1 @2183323.022 ns PC=80000740
+SNAP3 @2189323.070 ns request
+SNAP3 @2189767.518 ns done seq=3 Hall=010 ticks=2228 valid=1
+READ3 @2192989.766 ns +44=001a0003 +48=00000002 +4c=000008b4 +50=00000001
+ISR 2 mcause=8000000b claim=40 Hall=010 seq=3 ticks=2228 valid=1 pending=0002 CLEAR_IRQ complete=40
+RETURN2 @2205600.978 ns PC=80000740
+SNAP4 @2211601.026 ns request
+SNAP4 @2212045.474 ns done seq=4 Hall=110 ticks=2228 valid=1
+READ4 @2215267.722 ns +44=001e0004 +48=00000002 +4c=000008b4 +50=00000001
+ISR 3 mcause=8000000b claim=40 Hall=110 seq=4 ticks=2228 valid=1 pending=0002 CLEAR_IRQ complete=40
+RETURN3 @2227878.934 ns PC=80000740
+PASS: cpu_probe cfg=1 seq=1 snapshots=4 words=16 traps=3 claim40=3 clear=4 complete40=3 resume=3
+PASS: tb_e203_hall traps=3 claim40=3 clear=3 complete40=3 O13=98 CPU_cycles=2030 outputs=off
+tb_e203_hall.sv:100: $finish called at 2228767830 (1ps)

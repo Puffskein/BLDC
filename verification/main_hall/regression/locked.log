@@ -1,0 +1,2 @@
+PASS: tb_main_hall SIM_RUN=0 ICB=188 ticks=120 cases=freeze,stale,irq,break/lock,stop,reset
+sim/tb_main_hall.sv:171: $finish called at 78667296 (1ps)

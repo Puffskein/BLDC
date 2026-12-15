@@ -1,0 +1,7 @@
+Prepared 159 simulation sources at <run>\soc
+PASS: full Primer 25K top elaboration
+PASS: primer25k clock control: 18/100 MHz, power-up, >=2ms lock, /512 RTC, lock loss, reset
+NOTE: ideal PLL fixture only; vendor PLL/PnR/board checks still required.
+sim/primer25k/tb_clock.sv:52: $finish called at 6134410186 (1ps)
+PASS: PPI O13, UART, GPIO accepted=15 responded=14 cancelled=1
+sim/tb_bldc_o13.sv:105: $finish called at 7055612 (1ps)

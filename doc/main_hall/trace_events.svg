@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1630" height="842" viewBox="0 0 1630 842" font-family="Microsoft YaHei,Arial,sans-serif"><rect width="1630" height="842" fill="white"/>
+<text x="44" y="57" fill="#18334A" font-size="34" font-weight="700" text-anchor="start">周期与刹车    /    共用一个外部中断入口</text>
+<text x="44" y="100" fill="#40586C" font-size="22" font-weight="400" text-anchor="start">测试台在空闲定时器出口注入一次周期事件，随后施加 3 ns 的 Break 脉冲。清除挂起位后，关断仍保持。</text>
+<rect x="24" y="161" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<rect x="24" y="281" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<rect x="24" y="401" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<rect x="24" y="521" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<rect x="24" y="641" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M291.25 160L291.25 758" stroke-dasharray="4 5"/>
+<text x="291.25" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2160</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M407.5 160L407.5 758" stroke-dasharray="4 5"/>
+<text x="407.5" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2165</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M523.75 160L523.75 758" stroke-dasharray="4 5"/>
+<text x="523.75" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2170</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M640 160L640 758" stroke-dasharray="4 5"/>
+<text x="640" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2175</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M756.25 160L756.25 758" stroke-dasharray="4 5"/>
+<text x="756.25" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2180</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M872.5 160L872.5 758" stroke-dasharray="4 5"/>
+<text x="872.5" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2185</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M988.75 160L988.75 758" stroke-dasharray="4 5"/>
+<text x="988.75" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2190</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1105 160L1105 758" stroke-dasharray="4 5"/>
+<text x="1105" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2195</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1221.25 160L1221.25 758" stroke-dasharray="4 5"/>
+<text x="1221.25" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2200</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1337.5 160L1337.5 758" stroke-dasharray="4 5"/>
+<text x="1337.5" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2205</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1453.75 160L1453.75 758" stroke-dasharray="4 5"/>
+<text x="1453.75" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2210</text>
+<text x="44" y="146" fill="#516579" font-size="17" font-weight="600" text-anchor="start">仿真时间  /  µs</text>
+<text x="44" y="197" fill="#A64425" font-size="20" font-weight="600" text-anchor="start">周期完成 · 注入</text>
+<path fill="none" stroke="#A64425" stroke-width="2.5" d="M340.31 173L340.31 207" stroke-dasharray="none"/>
+<circle cx="340.31" cy="190" r="5" fill="#A64425"/>
+<text x="351.31" y="196" fill="#A64425" font-size="18" font-weight="600" text-anchor="start">10 ns</text>
+<text x="44" y="257" fill="#A64425" font-size="20" font-weight="600" text-anchor="start">Break 输入</text>
+<path fill="none" stroke="#A64425" stroke-width="2.5" d="M956.92 233L956.92 267" stroke-dasharray="none"/>
+<circle cx="956.92" cy="250" r="5" fill="#A64425"/>
+<text x="967.92" y="256" fill="#A64425" font-size="18" font-weight="600" text-anchor="start">3 ns</text>
+<text x="44" y="317" fill="#A64425" font-size="20" font-weight="600" text-anchor="start">关断锁存 trip</text>
+<path fill="none" stroke="#A64425" stroke-width="2.6" d="M268 323L956.92 323" stroke-dasharray="none"/>
+<rect x="956.92" y="297" width="613.08" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#A64425" stroke-width="2.6" d="M956.92 297L1570 297" stroke-dasharray="none"/>
+<path fill="none" stroke="#A64425" stroke-width="2.6" d="M956.92 297L956.92 323" stroke-dasharray="none"/>
+<text x="44" y="377" fill="#A64425" font-size="20" font-weight="600" text-anchor="start">故障位 faults</text>
+<rect x="269" y="352" width="687.48" height="36" rx="5" fill="#E7EDF3"/>
+<text x="612.74" y="377" fill="#A64425" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<rect x="958.48" y="352" width="610.52" height="36" rx="5" fill="#D9F1EB"/>
+<text x="1263.74" y="377" fill="#A64425" font-size="19" font-weight="600" text-anchor="middle">1</text>
+<text x="44" y="437" fill="#19589F" font-size="20" font-weight="600" text-anchor="start">挂起位 pending</text>
+<rect x="269" y="412" width="70.42000000000002" height="36" rx="5" fill="#E7EDF3"/>
+<text x="304.21000000000004" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<rect x="341.42" y="412" width="366.28000000000003" height="36" rx="5" fill="#D8E9FC"/>
+<text x="524.5600000000001" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">1</text>
+<rect x="709.7" y="412" width="246.77999999999997" height="36" rx="5" fill="#E7EDF3"/>
+<text x="833.09" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<rect x="958.48" y="412" width="365.3499999999999" height="36" rx="5" fill="#D8E9FC"/>
+<text x="1141.155" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">4</text>
+<rect x="1325.83" y="412" width="243.17000000000007" height="36" rx="5" fill="#E7EDF3"/>
+<text x="1447.415" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<text x="44" y="497" fill="#19589F" font-size="20" font-weight="600" text-anchor="start">外设 IRQ</text>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M268 503L342.67 503" stroke-dasharray="none"/>
+<rect x="342.67" y="477" width="368.12999999999994" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M342.67 477L710.8 477" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M342.67 477L342.67 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M710.8 503L958.8 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M710.8 477L710.8 503" stroke-dasharray="none"/>
+<rect x="958.8" y="477" width="368.1300000000001" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M958.8 477L1326.93 477" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M958.8 477L958.8 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1326.93 503L1570 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1326.93 477L1326.93 503" stroke-dasharray="none"/>
+<text x="44" y="557" fill="#19589F" font-size="20" font-weight="600" text-anchor="start">CPU 外部中断</text>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M268 563L346.57 563" stroke-dasharray="none"/>
+<rect x="346.57" y="537" width="50.379999999999995" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M346.57 537L396.95 537" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M346.57 537L346.57 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M396.95 563L962.7 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M396.95 537L396.95 563" stroke-dasharray="none"/>
+<rect x="962.7" y="537" width="50.379999999999995" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M962.7 537L1013.08 537" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M962.7 537L962.7 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1013.08 563L1570 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1013.08 537L1013.08 563" stroke-dasharray="none"/>
+<text x="44" y="617" fill="#6D429B" font-size="20" font-weight="600" text-anchor="start">PLIC claim</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M396.91999999999996 593L396.91999999999996 627" stroke-dasharray="none"/>
+<circle cx="396.91999999999996" cy="610" r="5" fill="#6D429B"/>
+<text x="407.91999999999996" y="616" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M1013.05 593L1013.05 627" stroke-dasharray="none"/>
+<circle cx="1013.05" cy="610" r="5" fill="#6D429B"/>
+<text x="1024.05" y="616" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<text x="44" y="677" fill="#6D429B" font-size="20" font-weight="600" text-anchor="start">CLEAR_IRQ</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M708.22 653L708.22 687" stroke-dasharray="none"/>
+<circle cx="708.22" cy="670" r="5" fill="#6D429B"/>
+<text x="719.22" y="676" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">1</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M1324.35 653L1324.35 687" stroke-dasharray="none"/>
+<circle cx="1324.35" cy="670" r="5" fill="#6D429B"/>
+<text x="1335.35" y="676" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">4</text>
+<text x="44" y="737" fill="#6D429B" font-size="20" font-weight="600" text-anchor="start">PLIC complete</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M790.88 713L790.88 747" stroke-dasharray="none"/>
+<circle cx="790.88" cy="730" r="5" fill="#6D429B"/>
+<text x="801.88" y="736" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M1407.01 713L1407.01 747" stroke-dasharray="none"/>
+<circle cx="1407.01" cy="730" r="5" fill="#6D429B"/>
+<text x="1418.01" y="736" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<text x="44" y="805" fill="#516579" font-size="18" font-weight="400" text-anchor="start">竖线标记短脉冲或总线事务发生时刻，数字为对应值。原始时间精度 1 ps，输出始终关闭。</text>
+<a href="../../verification/main_hall/regression/tb_e203_events.vcd"><text x="1570" y="805" font-size="18" fill="#19589F" text-anchor="end">查看 VCD 原始波形  ↗</text></a>
+</svg>

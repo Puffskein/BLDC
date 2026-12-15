@@ -1,0 +1,4 @@
+ID40: +0x2005 ignored, +0x2004 bit 8 enabled, threshold test OK
+CLAIM request: prior response=00000100 current ID=40 clear40=0
+FATAL: sim/tb_plic40.sv:72: Read 0c001004 got 00000100 expected 00000000
+       Time: 3444472  Scope: tb_plic40.icb

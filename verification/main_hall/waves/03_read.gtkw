@@ -1,0 +1,49 @@
+[*] GTKWave Analyzer
+[dumpfile] "cpu.vcd"
+[timestart] 2189038514
+[size] 1350 800
+[pos] -1 -1
+*-20.198356 -1 2189268514 2189767518 2191823090 2192989766 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 185
+[signals_width] 310
+[sst_expanded] 0
+[markername] AREQ
+[markername] BVALID
+[markername] CSNAP0
+[markername] DSPEED
+@28
+cpu_probe.clk_bus
+@28
+cpu_probe.snap_req
+@28
+cpu_probe.snap_busy
+@28
+cpu_probe.m_snap_valid
+@28
+cpu_probe.m_snap_done
+@28
+cpu_probe.snap_done
+@28
+cpu_probe.snap_ok
+@22
+cpu_probe.flags[7:0]
+@28
+cpu_probe.rsp_fire
+@28
+cpu_probe.rsp_read
+@22
+cpu_probe.rsp_addr[31:0]
+@22
+cpu_probe.rsp_rdata[31:0]
+@22
+cpu_probe.snap0[31:0]
+@22
+cpu_probe.read_snap0[31:0]
+@22
+cpu_probe.read_snap1[31:0]
+@24
+cpu_probe.read_ticks[31:0]
+@24
+cpu_probe.read_speed[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,14 @@
+loading firmware from simulator
+
+VCD info: dumpfile config.vcd opened for output.
+COMMIT 1 @2130044.818 ns
+APPLY 1 @2130125.000 ns
+CFG1 @2140211.566 ns shadow U/V/W=100/300/500 active=100/300/500 ARR=999 filter=4 STATUS=41 SEQ=1 APPLIED=1 RESULT=0
+CFG2 @2147933.850 ns shadow U/V/W=400/800/1200 active=100/300/500 ARR=999 filter=4 STATUS=41 SEQ=1 APPLIED=1 RESULT=0
+COMMIT 2 @2148767.190 ns
+APPLY 2 @2148845.000 ns
+CFG3 @2152267.218 ns shadow U/V/W=400/800/1200 active=400/800/1200 ARR=1999 filter=6 STATUS=41 SEQ=2 APPLIED=2 RESULT=0
+COMMIT 3 @2153878.342 ns
+CFG4 @2157433.926 ns shadow U/V/W=2001/800/1200 active=400/800/1200 ARR=1999 filter=6 STATUS=41 SEQ=3 APPLIED=2 RESULT=1
+PASS: tb_cpu_config commit=3 apply=2 result=INVALID applied_seq=2 outputs=off
+tb_cpu_config.sv:134: $finish called at 2161850628 (1ps)

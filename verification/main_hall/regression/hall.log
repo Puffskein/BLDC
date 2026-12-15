@@ -1,0 +1,2 @@
+PASS: tb_hall_speed cycles=65665 events=14
+sim/tb_hall_speed.sv:165: $finish called at 656647000 (1ps)

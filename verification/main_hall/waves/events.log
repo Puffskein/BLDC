@@ -1,0 +1,14 @@
+loading firmware from simulator
+
+VCD info: dumpfile events.vcd opened for output.
+SIM: full PLL lock qualification
+Initial snapshot Hall=001 seq=1 ticks=0 valid=0 CLEAR_IRQ
+SIM: injecting one period event at the idle timer output
+ISR 1 mcause=8000000b claim=40 Hall=001 seq=1 ticks=0 valid=0 pending=0001 CLEAR_IRQ complete=40
+events_probe: ISR 1 pending=0001 resume PC=80000744
+SIM: 3 ns active-high break pulse between motor clock edges
+ISR 2 mcause=8000000b claim=40 Hall=001 seq=1 ticks=0 valid=0 pending=0004 CLEAR_IRQ complete=40
+events_probe: ISR 2 pending=0004 resume PC=80000734
+PASS: events_probe two IRQ40 returns, Break latched, outputs off
+PASS: tb_e203_events injected_period=1 break=1 claim40=2 complete40=2 duplicates=0 break_latched=1 outputs=off
+tb_e203_events.sv:53: $finish called at 2215128832 (1ps)
