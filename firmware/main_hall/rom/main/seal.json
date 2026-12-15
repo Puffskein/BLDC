@@ -1,0 +1,11 @@
+{
+  "source": {
+    "main.c": "9a636957378e73ef3c2167547bc4a2c12ce856a8e4adfcd09a02e6fbd9075894",
+    "bldc_drv.h": "e367d6383265ae1d5e0eff47147d156f39c82dd3c48a962ea33c746840cb54a7",
+    "bldc_drv.c": "df5a2a5953b050188b668aa961d6cb657554578e1a47de18ed58be48dfd9c791",
+    "itcm.ld": "1f7c36549c59b78d7fa507a70df6671b455f70dc41cf5133e60e25d2cf3b8a0a",
+    "boot.S": "9adbb3f5df98dc3b9af305d31ea7f7a4346c26d1edfc69e90d21011ed43f6f74",
+    "build_fw.py": "2b9605d0115151bbacc25224d3d19dd1fc315c93da2d7d0a4c1d7e1c42fec090"
+  },
+  "image": "ee5281d7d6b9e4165811bdac497e1a1ea451fbe53aa83dfad55c8e2bae59e785"
+}

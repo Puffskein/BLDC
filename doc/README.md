@@ -1,10 +1,12 @@
 # BLDC 文档索引
 
-维护日期：2026-12-12。先看[项目总览](../README.md)确认当前进度，再按本表定位。
+更新于 2026-12-15。先看[项目总览](../README.md)确认当前进度，再按本表定位。
 
 | 阅读内容 | 文件 | 用途 |
 |---|---|---|
 | 原始要求 | [课程任务书](2026-02.bldc_drv_实验要求.pdf)、[功率板原理图](<BLDC for 25k功率驱动板原理图.pdf>) | 评分要求、硬件连接依据 |
+| 25K 主系统与 Hall 反馈 | [模块与源码](main_hall/README.md)、[SoC 接入](main_hall/SoC.md)、[寄存器与接口](main_hall/寄存器与接口.md)、[PLIC](main_hall/PLIC.md) | 对照 E203 仿真副本、ICB 配置与快照、Hall 采集和中断处理 |
+| 主系统与 Hall 验证 | [波形教程](../sim/main_hall/wave_lab/README.md)、[回归与波形索引](../verification/README.md#主系统与-hall-反馈)、[验收与记录](main_hall/验收与记录.md) | 复现仿真、检查结果、记录 AI 辅助范围与本人复核 |
 | 10 kHz 载波与采样规划 | [100 MHz 与 10 kHz PWM 及采样计划](BLDC_100MHz与10kHz_PWM及采样计划.md)、[25K 核心板图](Tang_Primer_25K_52300_Schematic.pdf)、[Dock 图](Tang_Primer_25K_Dock_60033_Schematic.pdf) | 当前载波、波形、死区、Hall、电流 ADC、Break 及计数器预留 |
 | 其他载波算例 | [19 kHz 原有参数与波形](BLDC_100MHz与19kHz_PWM实施计划.md) | 历史配置及独立测试记录 |
 | 总体取舍 | [方案与取舍表](BLDC_方案与取舍表.md) | 三份参数、无FIFO、提交序号、48位快照、固件换相等决定 |
@@ -24,10 +26,10 @@
 - V0.5落实timer/PWM逐拍行为，继续使用V0.4 CDC契约。**ARR=0已定义为单步退化周期**，取代早期“建议ARR>=1”；PWM新增run/stop输入，不能继续按旧接口实例化。
 - timer/PWM的逐拍行为以V0.5专用规格为准；若公共接口表和专用规格出现冲突，应核对后同步修正文档，不默默选择一个版本编码。
 
-`BLDC_timer逐拍规格.md`已经纳入测试报告的SHA-256。修改它会使旧证据不再匹配，即使只是文档编辑，也需要说明变化并重新建立对应证据。本次目录维护未改该规格、RTL、TB或已签名运行脚本。
+`BLDC_timer逐拍规格.md`已经纳入测试报告的SHA-256。修改它会使旧证据不再匹配，即使只是文档编辑，也需要说明变化并重新建立对应证据。
 
-## 尚未交付的完整功能
+## 验证范围与待办
 
-当前实际 RTL 包括 CDC、通用 timer/PWM 及固定 10 kHz 输出模块。固定载波模块已实现三桥臂死区、Break 关断与六路逻辑导通输出。正式 ICB 寄存器、Hall、故障原因/IRQ 管理、板级引脚和实物时序仍需集成。[固定载波接口和验证](BLDC_100MHz与10kHz_PWM及采样计划.md)
+[固定 10 kHz 载波模块](BLDC_100MHz与10kHz_PWM及采样计划.md)独立验证了三桥臂死区、Break 关断与六路逻辑导通输出。主系统仿真复用通用 timer、PWM、死区和 CDC 模块，增加 ICB 寄存器、Hall 反馈、故障及中断管理。接口位定义以[本次寄存器说明](main_hall/寄存器与接口.md)为准。E203 基础工程保留原状，仿真由脚本生成接入外设的副本。
 
-2026-12-11已补充注册边界timer/PWM夹具的100 MHz布局布线STA（setup/hold无违例），以及Ubuntu 22.04.5原生Icarus 11.0完整实跑。Ubuntu首次缺Tk及补跑记录分别保留。完整BLDC/PLL/CDC集成时序另验；后续可推进死区/输出关断，再接入真实core。
+2026-12-11 已补充注册边界 timer/PWM 夹具的 100 MHz 布局布线 STA（setup/hold 无违例）和 Ubuntu 22.04.5 原生 Icarus 11.0 的回归记录。Ubuntu 首次缺 Tk 和补跑记录分别保留。完整系统的时钟、物理 CDC、布局布线、引脚、换相表和实际转速仍需单独验证。

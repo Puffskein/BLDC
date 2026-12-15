@@ -1,0 +1,38 @@
+[*] GTKWave Analyzer
+[dumpfile] "hall.vcd"
+[timestart] 1110000
+[size] 1350 800
+[pos] -1 -1
+*-21.103274 -1 1285000 2285000 2295000 5295000 8295000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 185
+[signals_width] 310
+[sst_expanded] 0
+[markername] AEDGE1
+[markername] BEDGE2
+[markername] CFIRST_TICKS
+[markername] DSLOW
+[markername] EFAST
+@24
+tb_hall_lab.stage[3:0]
+@24
+tb_hall_lab.gap_ticks[15:0]
+@28
+tb_hall_lab.hall_raw[2:0]
+@28
+tb_hall_lab.hall_sync[2:0]
+@28
+tb_hall_lab.hall_state[2:0]
+@28
+tb_hall_lab.code_valid
+@28
+tb_hall_lab.hall_evt
+@24
+tb_hall_lab.hall_seq[15:0]
+@24
+tb_hall_lab.period_ticks[31:0]
+@28
+tb_hall_lab.speed_valid
+@28
+tb_hall_lab.speed_timeout
+[pattern_trace] 1
+[pattern_trace] 0

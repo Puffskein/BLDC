@@ -1,0 +1,9 @@
+--- a/soc/e203/gowin_prj/primer25k.sdc
++++ b/soc/e203/gowin_prj/primer25k.sdc
+@@ -1,5 +1,6 @@
+ create_clock -name clk50 -period 20.000 [get_ports {clk50}]
+ create_generated_clock -name sys18 -source [get_ports {clk50}] -multiply_by 9 -divide_by 25 [get_pins {u_soc/clk_unit/pll/CLKOUT0}]
++create_generated_clock -name motor100 -source [get_ports {clk50}] -multiply_by 2 [get_pins {u_soc/clk_unit/pll/CLKOUT1}]
+ # Use the surviving SoC clock net; synthesis renames the divider register.
+ create_generated_clock -name rtc35k -source [get_pins {u_soc/clk_unit/pll/CLKOUT0}] -divide_by 512 [get_nets {u_soc/lfextclk}]
+ 

@@ -1,6 +1,21 @@
 # BLDC 验证证据索引
 
-执行 `python3 tools/check_project.py` 可核验 11 份 BLDC 汇总、相关文件哈希和文档链接。E203 的验证记录单独保存在 `soc/e203/verification/`。原版备份审计脚本 `tools/check_soc_copy.py` 需要本地实验四压缩包。
+执行 `python3 tools/check_project.py` 可核验既有 11 份 BLDC 汇总、相关文件哈希和文档链接。E203 基础工程的验证记录单独保存在 `soc/e203/verification/`。原版备份审计脚本 `tools/check_soc_copy.py` 需要本地实验四压缩包。
+
+## 主系统与 Hall 反馈
+
+[主系统与 Hall](../doc/main_hall/README.md) 的两组仿真单独复现。下面的命令从仓库根目录执行。
+
+| 测试 | 仓库中保留的证据 | 复现命令 |
+|---|---|---|
+| 外设与 E203 联合回归 | [汇总](main_hall/regression/summary.txt)、[源码摘要](main_hall/regression/sources.json)、[SoC 接入差异](main_hall/regression/soc_changes/) | `python -B -X utf8 sim/main_hall/check.py` |
+| CPU 和 Hall 波形专项 | [汇总](main_hall/waves/summary.txt)、[ICB 记录](main_hall/waves/icb.csv)、[波形页](main_hall/waves/index.html)、[判读教程](../sim/main_hall/wave_lab/README.md) | `python -B -X utf8 sim/main_hall/wave_lab/run.py --browse` |
+
+克隆后可用浏览器打开 `verification/main_hall/waves/index.html`。原始 VCD、GTKWave 预设和测试日志与波形页同目录。联合仿真运行 E203 固件，功率输出保持关闭。周期中断用例注入定时器事件，Hall 用例使用模拟输入。板级时序、真实转速和功率输出需要另行验证。
+
+[原版 PLIC 对照用例](main_hall/regression/plic_original.log)保留了领取源 40 后挂起位未清除的预期失败。结合[适配后日志](main_hall/regression/plic_fixed.log)和[原因说明](../doc/main_hall/PLIC.md)复核。
+
+## 原有模块与 CPU 基础工程
 
 | 证据 | 入口 | 已证明的范围 |
 |---|---|---|

@@ -1,0 +1,28 @@
+--- a/soc/e203/rtl/core/e203_soc_top.v
++++ b/soc/e203/rtl/core/e203_soc_top.v
+@@ -17,6 +17,12 @@
+                                                                          
+                                                                          
+ module e203_soc_top(
++    input  [2:0] hall_async_i,
++    input        break_async_i,
++    output [2:0] hi_on_o,
++    output [2:0] lo_on_o,
++    input        clk_motor_i,
++    input        safe_async_ni,
+ 
+     // This clock should comes from the crystal pad generated high speed clock (16MHz)
+   input  hfextclk,
+@@ -331,6 +337,12 @@
+  wire sysmem_icb_cmd_ready;
+ 
+  e203_subsys_top u_e203_subsys_top(
++    .hall_async_i(hall_async_i),
++    .break_async_i(break_async_i),
++    .hi_on_o(hi_on_o),
++    .lo_on_o(lo_on_o),
++    .clk_motor_i(clk_motor_i),
++    .safe_async_ni(safe_async_ni),
+     .core_mhartid      (1'b0),
+   
+ 

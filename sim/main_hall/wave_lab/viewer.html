@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLDC · E203 仿真波形</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#172f41;background:#edf2f6;--blue:#145da1}
+body{max-width:1480px;margin:auto;padding:18px 28px 42px}
+header,footer,.toolbar,.marks,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer{justify-content:space-between}
+header{margin:0 0 14px}header strong{letter-spacing:.05em}header span,footer{font-size:13px;color:#486175}
+main{background:white;border:1px solid #dce3e9;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #1e3b5406}
+nav{margin-bottom:14px;gap:6px}
+button,select{font:inherit;font-size:14px;color:inherit;cursor:pointer;border:1px solid #c8d6e2;background:white;border-radius:7px;padding:5px 11px}
+button:hover,button:focus-visible{border-color:var(--blue)}
+nav button{font-size:13px;padding:6px 10px}
+nav b{font-weight:500;font-family:Consolas,monospace;margin-right:7px}
+nav [aria-pressed=true]{background:#134c78;color:white;border-color:#134c78}
+h1{font-size:22px;margin:0;letter-spacing:.01em}
+p{margin:6px 0 0;color:#405467;font-size:14px}
+#intro{padding:16px 20px 12px}
+.toolbar{padding:10px 16px;background:#f6f9fb;border-block:1px solid #e1e9ef}
+.toolbar label, #time, #delta{font-size:13px}
+#time{color:#0b529a;font-weight:600;font-variant-numeric:tabular-nums}
+#delta{color:#5a697b}
+#links{margin-left:auto;display:flex;gap:12px}
+a{color:var(--blue);text-underline-offset:3px;font-size:13px}
+#chart{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+.marks{padding:10px 16px 14px;border-top:1px solid #dce6ec}
+.marks button{font:13px/1.5 Consolas,"Microsoft YaHei",monospace;background:#f7fafc}
+.marks button.chosen{border-color:#0d7792;color:#005568;background:#e4f6f8}
+#help{font-size:13px;margin:12px 2px;color:#435c70}
+footer{margin-top:12px}
+#source{font-family:Consolas,monospace}
+@media(max-width:760px){body{padding:12px 9px}header span{width:100%}#intro{padding:12px}h1{font-size:18px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:12px;text-align:left;padding:6px}#links{margin-left:0}.marks{padding:10px}button{min-height:35px}.toolbar{padding:10px}}
+</style>
+<header><strong>BLDC &nbsp; / &nbsp; E203 联合仿真</strong><span>25K 逻辑验证　·　VCD 采样精度 1 ps　·　功率输出关闭</span></header>
+<nav id="views" aria-label="波形预设"></nav>
+<main>
+<section id="intro"><h1 id="title"></h1><p id="desc"></p></section>
+<div class="toolbar">
+<button id="minus" aria-label="缩小时间轴">缩小</button><button id="plus" aria-label="放大时间轴">放大</button>
+<button id="reset">定位用例</button><button id="all">全程</button>
+<span id="time"></span><span id="delta"></span>
+<div id="links"><a id="vcd">VCD</a><a id="gtk">GTKWave 预设</a><a id="log">日志</a><a id="csv" href="icb.csv">ICB 记录</a></div>
+</div>
+<canvas id="chart" aria-label="波形时间图，左侧显示光标处各信号值"></canvas>
+<div class="marks" id="marks" aria-label="关键时间"></div>
+</main>
+<p id="help">单击波形区查看该时刻的值，再点“放大”观察窄脉冲。下方时间按钮可跳转到关键事件。横轴为绝对仿真时间，数值显示取变化后的稳定值。单个像素仅表示此处发生过跳变。</p>
+<footer><span id="source"></span><span>细读握手时，查看时钟上升沿到来前的信号值。X 表示尚不确定。</span></footer>
+<script>
+'use strict'
+const lab=/*LAB_DATA*/null
+const $=id=>document.getElementById(id)
+if(!lab){$('title').textContent='这是波形模板。请在仓库根目录打开 verification/main_hall/waves/index.html，或运行 sim/main_hall/wave_lab/run.py。'}else{
+const canvas=$('chart'), ctx=canvas.getContext('2d')
+let view,active,lo,hi,cur,left,right,ct=0
+const tags={A_OK:'A 生效',SHADOW:'写 B 影子',B_OK:'B 生效',REJECT:'非法拒绝',TIMING:'周期参数',HALL_CFG:'滤波配置',COMMIT:'提交',APPLY:'电机域装载',REQ:'申请快照',VALID:'快照可读',SNAP0:'读回相位',SPEED:'读完四字',HALL:'输入跳变',CLAIM:'领取中断',CLEAR:'清除请求',COMPLETE:'完成应答',PERIOD:'周期事件',RET1:'第一次返回',BREAK:'刹车',RET2:'第二次返回',PENDING:'故障挂起',IRQ:'系统域 IRQ',CONFIG:'配置使能',SAMPLE:'确认初值',GLITCH:'短毛刺',EDGE1:'首个跳变',EDGE2:'第二跳',SLOW:'间隔加倍',FAST:'间隔恢复',INVALID:'非法相位',TIMEOUT:'超时',RECOVER:'重新有效'}
+tags.FIRST_TICKS='首次测速有效'
+tags.RESUME='返回原程序'
+tags.TRAP='进入中断'
+function button(parent,text,action){const b=document.createElement('button');b.textContent=text;b.onclick=action;parent.appendChild(b);return b}
+lab.views.forEach((v,i)=>{const b=button($('views'),v.title,()=>pick(i));const no=document.createElement('b');no.textContent=v.id.slice(0,2);b.prepend(no)})
+function stamp(t){return Number((t/1e6).toFixed(6))+' µs'}
+function pick(i){
+  active=i;view=lab.views[i]
+  Array.from($('views').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  $('title').textContent=view.title
+  $('desc').textContent=view.desc
+  $('source').textContent=view.case+'.vcd   /   '+view.id+'.gtkw'
+  $('vcd').href=view.case+'.vcd';$('gtk').href=view.id+'.gtkw';$('log').href=view.case+'.log'
+  $('csv').hidden=view.case!=='cpu'
+  $('marks').replaceChildren()
+  view.marks.forEach(([t,k],j)=>{
+    const name=(view.id==='09_recover'&&k==='VALID')?'再次有效':(tags[k]||k)
+    button($('marks'),name+'  '+stamp(t),()=>{cur=t;if(cur<lo||cur>hi)windowAt(hi-lo);draw()})
+  })
+  location.hash=view.id
+  reset()
+}
+function reset(){lo=view.start;hi=view.end;cur=view.marks[view.id==='08_speed'?2:1][0];draw()}
+function windowAt(size){size=Math.min(view.limit,Math.max(2000,Math.round(size)));lo=Math.max(0,Math.min(view.limit-size,Math.round(cur-size/2)));hi=lo+size}
+function at(seq,t){let a=-1,b=seq.length;while(b-a>1){const mid=(a+b)>>1;if(seq[mid][0]<=t)a=mid;else b=mid}return a}
+function label(v,base,width){
+  if(typeof v!=='number')return v||'X'
+  const s=v.toString(base).toUpperCase()
+  return base===16?'0x'+s.padStart(Math.ceil(width/4),'0'):base===2?s.padStart(width,'0'):s
+}
+function draw(){
+  const W=canvas.clientWidth,mobile=W<620,tiny=W<480
+  const row=mobile?27:29,axis=34,H=axis+view.names.length*row+5,dpr=Math.min(3,window.devicePixelRatio||1)
+  canvas.style.height=H+'px'
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.scale(dpr,dpr)
+  left=tiny?175:mobile?202:258;right=W-10
+  const X=t=>left+(t-lo)*(right-left)/(hi-lo)
+  const tFont=(sz=12)=>sz+'px Consolas, "Courier New",monospace'
+  const text=(t,x,y,col,align='left',font=tFont(12))=>{ctx.fillStyle=col;ctx.font=font;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,x,y)}
+  const line=(x,y,a,b,color,l=1)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle=color;ctx.lineWidth=l;ctx.stroke()}
+  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+  rect(0,0,W,H,'#fff');rect(0,0,W,axis,'#f7f9fb')
+  text('信号',12,17,'#41576b','left','13px Microsoft YaHei,sans-serif')
+  text('游标值',left-12,17,'#41576b','right','13px Microsoft YaHei,sans-serif')
+  view.names.forEach((n,i)=>{if(i%2===0)rect(0,axis+i*row,W,row,'#f6f9fb')})
+  const interval=(hi-lo)/Math.max(1,Math.floor((right-left)/100))
+  const mag=10**Math.floor(Math.log10(interval)),step=mag*([1,2,5,10].find(k=>k*mag>=interval)||10)
+  const ns=hi-lo<1e6
+  for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step){
+    const x=X(t);line(x,axis,x,H,'#dde6ed')
+    const txt=Number((t/(ns?1000:1e6)).toFixed(ns?3:6))+(ns?' ns':' µs')
+    const width=txt.length*6.7
+    if(x+width/2<right && x-width/2>=left)text(txt,x,17,'#5b7084','center',tFont(11))
+  }
+  line(left,0,left,H,'#cfdae5')
+  view.names.forEach((n,i)=>{
+    const values=lab.data[view.case][n],[base,bits]=lab.labels[view.case][n]
+    const y=axis+row*(i+.5),code=values[at(values,cur)]?.[1]
+    const val=label(code,base,bits)
+    const color=/(irq|trap|claim|clear|fault|pending|complete|mret|break|resume|plic|error|invalid|timeout)/.test(n)?'#a64419':/(active|speed|ticks|period|hall|state|apply|applied|done|ok|read_)/.test(n)?'#00776a':'#1c61a5'
+    const nameFont=tFont(tiny?10:mobile?11:13),valFont=tFont(tiny?10:mobile?11:13)
+    ctx.font=nameFont
+    const split=ctx.measureText(n).width+val.length*(tiny?6:mobile?6.6:7.8)+23>left
+    text(n,tiny?6:12,split?y-6:y,'#193a53','left',nameFont)
+    text(val,left-10,split?y+6:y,color,'right',valFont)
+    ctx.save();ctx.beginPath();ctx.rect(left,axis+i*row,right-left,row);ctx.clip()
+    for(let k=Math.max(0,at(values,lo));k<values.length && values[k][0]<=hi;k++){
+      const [start,v]=values[k],end=values[k+1]?.[0]??hi
+      const a=X(Math.max(start,lo)),b=X(Math.min(end,hi)),w=b-a
+      if(w<=0)continue
+      if(bits===1&&typeof v==='number'){
+        const yy=y+(v?-8:8)
+        if(v)rect(a,yy,Math.max(1,w),16,color+'10')
+        line(a,yy,b,yy,color,1.65)
+        if(start>lo)line(a,y-8,a,y+8,color,1.25)
+      }else{
+        const s=label(v,base,bits),fg=typeof v==='number'?color:'#946727'
+        if(w<4){line(a,y-8,a,y+8,fg,1.3);continue}
+        const off=Math.min(4,w/3)
+        ctx.beginPath();ctx.moveTo(a,y);ctx.lineTo(a+off,y-9);ctx.lineTo(b-off,y-9)
+        ctx.lineTo(b,y);ctx.lineTo(b-off,y+9);ctx.lineTo(a+off,y+9);ctx.closePath()
+        ctx.fillStyle=fg+'0B';ctx.fill();ctx.strokeStyle=fg;ctx.lineWidth=1;ctx.stroke()
+        if(w>s.length*7+12)text(s,(a+b)/2,y,fg,'center',tFont(11.5))
+      }
+    }
+    ctx.restore()
+  })
+  const marker=X(cur)
+  line(marker,axis-4,marker,H,'#c43749',1.3)
+  ctx.fillStyle='#c43749';ctx.beginPath();ctx.moveTo(marker-5,axis-7);ctx.lineTo(marker+5,axis-7);ctx.lineTo(marker,axis);ctx.closePath();ctx.fill()
+  $('time').textContent='游标 '+stamp(cur);$('delta').textContent='窗口 '+stamp(hi-lo)
+  Array.from($('marks').children).forEach((b,j)=>b.classList.toggle('chosen',cur===view.marks[j][0]))
+}
+canvas.onclick=e=>{const x=e.clientX-canvas.getBoundingClientRect().left;if(x>=left&&x<=right){cur=Math.round(lo+(x-left)*(hi-lo)/(right-left));draw()}}
+$('reset').onclick=reset
+$('all').onclick=()=>{lo=0;hi=view.limit;draw()}
+$('plus').onclick=()=>{windowAt((hi-lo)/3);draw()}
+$('minus').onclick=()=>{windowAt((hi-lo)*3);draw()}
+const fromHash=()=>Math.max(0,lab.views.findIndex(v=>v.id===location.hash.slice(1)))
+window.addEventListener('hashchange',()=>{if(fromHash()!==active)pick(fromHash())})
+window.addEventListener('resize',draw)
+pick(fromHash())
+}
+</script>
+</html>

@@ -1,0 +1,31 @@
+--- a/soc/e203/rtl/boards/primer25k/clk_unit.v
++++ b/soc/e203/rtl/boards/primer25k/clk_unit.v
+@@ -6,6 +6,7 @@
+     input  reset,             // Active LOW, matching e203_soc_demo
+     input  clkin,             // 50 MHz oscillator
+     output clkout_system,     // 18 MHz CPU / ICB clock
++    output clkout_motor,    // 100 MHz motor clock
+     output lock               // Qualified lock, synchronously released
+ );
+     wire pll_locked;
+@@ -13,7 +14,7 @@
+         .CLKIN(clkin), .CLKFB(1'b0), .RESET(~reset),
+         .PLLPWD(1'b0), .RESET_I(1'b0), .RESET_O(1'b0),
+         .CLKOUT0(clkout_system), .LOCK(pll_locked),
+-        .CLKOUT1(), .CLKOUT2(), .CLKOUT3(), .CLKOUT4(),
++        .CLKOUT1(clkout_motor), .CLKOUT2(), .CLKOUT3(), .CLKOUT4(),
+         .CLKOUT5(), .CLKOUT6(), .CLKFBOUT(), .MDRDO(),
+         .PSSEL(3'b0), .PSDIR(1'b0), .PSPULSE(1'b0),
+         .SSCPOL(1'b0), .SSCON(1'b0), .SSCMDSEL(7'b0),
+@@ -30,7 +31,10 @@
+     defparam pll.ODIV0_SEL = 50;
+     defparam pll.ODIV0_FRAC_SEL = 0;
+     defparam pll.CLKOUT0_EN = "TRUE";
+-    defparam pll.CLKOUT1_EN = "FALSE";
++    defparam pll.CLKOUT1_EN = "TRUE";
++    defparam pll.ODIV1_SEL = 9; // 900 MHz / 9 = 100 MHz
++    defparam pll.CLK1_IN_SEL = 1'b0;
++    defparam pll.CLK1_OUT_SEL = 1'b0;
+     defparam pll.CLKOUT2_EN = "FALSE";
+     defparam pll.CLKOUT3_EN = "FALSE";
+     defparam pll.CLKOUT4_EN = "FALSE";

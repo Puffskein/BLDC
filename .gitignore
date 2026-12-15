@@ -37,3 +37,8 @@ syn/build_timer/
 /soc/e203/verification/fpga/impl/pnr/e203_primer25k.timing_paths
 /soc/e203/verification/fpga/impl/pnr/e203_primer25k.tr.html
 /soc/e203/verification/fpga/impl/pnr/e203_primer25k_tr_cata.html
+
+# Local E203 and Hall runs. Curated evidence lives in verification/main_hall/.
+/sim/main_hall/build_*/
+/sim/main_hall/wave_lab/runs/
+/firmware/main_hall/build/

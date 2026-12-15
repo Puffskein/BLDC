@@ -1,0 +1,9 @@
+ID40: +0x2005 ignored, +0x2004 bit 8 enabled, threshold test OK
+CLAIM request: prior response=00000100 current ID=40 clear40=1
+CLAIM request: prior response=00000000 current ID=0 clear40=0
+Event 1: claimed 40, pending cleared, completed, idle
+CLAIM request: prior response=00000100 current ID=40 clear40=1
+CLAIM request: prior response=00000000 current ID=0 clear40=0
+Event 2: claimed 40, pending cleared, completed, idle
+PASS tb_plic40: two IRQ40 events, no duplicates
+sim/tb_plic40.sv:135: $finish called at 7000056 (1ps)

@@ -1,0 +1,3 @@
+VCD info: dumpfile main_hall.vcd opened for output.
+PASS: tb_main_hall SIM_RUN=1 ICB=257 ticks=120 cases=freeze,stale,irq,break/lock,stop,reset
+sim/tb_main_hall.sv:171: $finish called at 93222968 (1ps)

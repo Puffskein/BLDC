@@ -6,12 +6,15 @@
 
 2026-12-13 将旧文档包、部分 PWM 截图和握手波形、E203 位流及部分 Gowin 输出移出当前版本。需要复核原件时可查阅[归档清单和获取方式](verification/README.md#历史文件)。
 
-当前为**V0.3总体方案＋V0.4独立CDC＋V0.5独立timer/PWM**，另有独立的 [E203 CPU 基础工程](soc/e203/README.md)。电机模块尚未接入 SoC。阅读入口包括[文档索引](doc/README.md)、[验证证据索引](verification/README.md)、[执行清单](doc/BLDC_基础版执行清单.md)。
+**[25K 主系统与 Hall 反馈](doc/main_hall/README.md)** 在仿真副本中将 BLDC 外设接到 E203，验证 CPU 经 ICB 写配置、读状态、响应中断和 Hall 相位采集与测速。可查看[波形教程](sim/main_hall/wave_lab/README.md)和[测试结果](verification/README.md#主系统与-hall-反馈)。联合仿真期间功率输出关闭，板级联调和实机转速仍待验证。
+
+原有 V0.3 总体方案、V0.4 独立 CDC、V0.5 独立 timer/PWM 及 [E203 CPU 基础工程](soc/e203/README.md) 分别保留。直接打开 `soc/e203/` 的 Gowin 工程仍是 CPU 基础版。其他入口包括[文档索引](doc/README.md)、[验证证据索引](verification/README.md)、[执行清单](doc/BLDC_基础版执行清单.md)。
 
 ## 1. 当前进度
 
 | 部分 | 已有交付和证据 | 尚未覆盖 |
 |---|---|---|
+| 主系统与 Hall 联合仿真 | [回归记录](verification/main_hall/regression/summary.txt)和[波形测试](verification/main_hall/waves/summary.txt)覆盖 ICB、跨域提交与读回、PLIC 源 40、中断返回、Hall 滤波与间隔测速 | 集成后的布局布线、物理 CDC、板级接口和真实电机验证 |
 | E203 CPU 基础工程 | 从最终 WFI 上板源码独立复制；原版完整压缩备份；移除实验四显示/按键应用，具体检查见 [CPU 工程](soc/e203/README.md) | 未接入 BLDC 外设、100 MHz 电机域和电机引脚；旧版上板结论不自动继承 |
 | CDC | 通信RTL、13类场景×7组配置及负例、源码/展开结构审查 | 完整SoC、物理CDC/MTBF及布局后约束验证 |
 | 固定 10 kHz PWM | [RTL 与复现命令](doc/BLDC_100MHz与10kHz_PWM及采样计划.md)，六路死区后边沿、配置与 START 同拍、运行中配置切换及停钟 Break 仿真通过。独立夹具 100 MHz 布线后 setup/hold +0.388/+0.178 ns | 板级 PLL、外设集成与实物输出 |
@@ -26,13 +29,19 @@
 ## 2. 目录与文件职责
 
 ```text
-exp/BLDC/
+BLDC/
 ├─ README.md                     本入口：进度、目录、命令、维护规则
 ├─ doc/                          任务书/原理图、总体设计、模块规格和文字报告
+│  ├─ main_hall/                 主系统、Hall、寄存器、结构图及复核记录
 │  └─ README.md                  阅读顺序和规格优先关系
 ├─ archive/                      实验四 WFI 原始压缩备份及逐文件哈希
 ├─ soc/e203/                     独立维护的 CPU 基础工程、固件、板级工程和检查
+├─ firmware/main_hall/           E203 联合仿真的启动、中断服务和外设驱动
 ├─ rtl/                          自设计电机模块 RTL
+│  ├─ bldc_icb.sv、bldc_regs.sv  外设顶层与寄存器
+│  ├─ bldc_core.sv               电机域控制及子模块连接
+│  ├─ bldc_irq.sv、bldc_break.sv 中断与 Break 锁存
+│  ├─ bldc_hall.sv、bldc_speed.sv Hall 采集和测速
 │  ├─ bldc_cdc.sv                CDC通道顶层
 │  ├─ bldc_cdc_mailbox.sv        单在途邮箱
 │  ├─ bldc_cdc_sync.sv           电平/复位同步器
@@ -41,17 +50,20 @@ exp/BLDC/
 │  ├─ bldc_pwm_10khz.sv          固定载波顶层、分数使能、帧提交与关断
 │  └─ bldc_deadtime.sv           单桥臂死区，顶层实例化三次
 ├─ sim/                          TB、测试连接顶层和运行脚本
+│  ├─ main_hall/                 联合回归与 wave_lab 波形测试
 │  ├─ build_cdc/                 可再生编译产物，忽略提交
 │  └─ build_timer/               可再生编译产物/错误注入副本，忽略提交
 ├─ syn/                          独立综合、布局布线夹具/约束及STA自动检查
 ├─ constraints/                  CDC约束模板和接入说明
 ├─ verification/                 验证汇总、原始证据和历史归档索引
+│  ├─ main_hall/                 regression 回归及接线差异、waves 示例波形
 │  ├─ README.md                  汇总、日志、失败记录和适用范围
 │  ├─ cdc/                      CDC报告
 │  └─ timer/                    独立回归和CDC局部联动
 │     ├─ synthesis/             Gowin原始综合报告及首次失败记录
 │     └─ pnr/                   实际布局布线STA、SDF及自动判定
 └─ tools/
+   ├─ main_hall/                由 E203 基础工程生成仿真副本，接入 BLDC 并适配 PLIC
    └─ check_project.py          快速核对文件/文档链接/已有报告的源码哈希
 ```
 
@@ -59,7 +71,16 @@ exp/BLDC/
 
 ## 3. 编译与检查入口
 
-以下命令在`exp/BLDC`目录执行；Ubuntu用`python3`，Windows用`python`。仿真需要Icarus的`iverilog/vvp`，已有工具不必重复安装。
+下列命令均从仓库根目录执行。Windows 使用 `python`，Ubuntu 可替换为 `python3`。仿真需要 Icarus Verilog 的 `iverilog` 和 `vvp`。
+
+主系统与 Hall 使用 Python 3.10 或更新版本。第一条命令跑联合回归，第二条重新生成波形并打开本地页面。无图形界面时去掉 `--browse`。
+
+```powershell
+python -B -X utf8 sim/main_hall/check.py
+python -B -X utf8 sim/main_hall/wave_lab/run.py --browse
+```
+
+下面的 `tools/check_project.py` 核验既有 11 份报告及文档链接。主系统与 Hall 的仿真结果由上面的两条命令单独检查。
 
 ```bash
 # 只核验目录、链接和已有证据是否匹配当前源码，不跑仿真

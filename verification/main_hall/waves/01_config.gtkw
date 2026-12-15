@@ -1,0 +1,49 @@
+[*] GTKWave Analyzer
+[dumpfile] "config.vcd"
+[timestart] 2125394786
+[size] 1350 800
+[pos] -1 -1
+*-23.148793 -1 2130125000 2140489346 2148845000 2154322790 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 185
+[signals_width] 310
+[sst_expanded] 0
+[markername] AA_OK
+[markername] BSHADOW
+[markername] CB_OK
+[markername] DREJECT
+@24
+tb_cpu_config.stage[2:0]
+@24
+tb_cpu_config.shadow_arr[15:0]
+@24
+tb_cpu_config.active_arr[15:0]
+@24
+tb_cpu_config.shadow_u[16:0]
+@24
+tb_cpu_config.active_u[16:0]
+@24
+tb_cpu_config.active_v[16:0]
+@24
+tb_cpu_config.active_w[16:0]
+@24
+tb_cpu_config.active_filter[15:0]
+@28
+tb_cpu_config.commit
+@28
+tb_cpu_config.apply
+@28
+tb_cpu_config.cfg_done
+@24
+tb_cpu_config.accept_seq[15:0]
+@24
+tb_cpu_config.done_seq[15:0]
+@24
+tb_cpu_config.applied_seq[15:0]
+@24
+tb_cpu_config.cfg_result[3:0]
+@28
+tb_cpu_config.icb_err
+@28
+tb_cpu_config.run
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,57 @@
+[*] GTKWave Analyzer
+[dumpfile] "cpu.vcd"
+[timestart] 2183651918
+[size] 1350 800
+[pos] -1 -1
+*-22.564422 -1 2184211918 2184712922 2186767494 2200156490 2203934298 2205600978 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 185
+[signals_width] 310
+[sst_expanded] 0
+[markername] AHALL
+[markername] BTRAP
+[markername] CCLAIM
+[markername] DCLEAR
+[markername] ECOMPLETE
+[markername] FRESUME
+@28
+cpu_probe.hall_pin[2:0]
+@28
+cpu_probe.hall[2:0]
+@24
+cpu_probe.hall_seq[15:0]
+@28
+cpu_probe.hall_evt
+@24
+cpu_probe.period_ticks[31:0]
+@28
+cpu_probe.speed_ok
+@22
+cpu_probe.pending[15:0]
+@28
+cpu_probe.irq_motor
+@28
+cpu_probe.irq_bus
+@28
+cpu_probe.plic_ext_irq
+@28
+cpu_probe.trap
+@22
+cpu_probe.cause[31:0]
+@24
+cpu_probe.claim_id[31:0]
+@28
+cpu_probe.snap_req
+@28
+cpu_probe.snap_done
+@22
+cpu_probe.clear_mask[15:0]
+@22
+cpu_probe.irq_clear[15:0]
+@24
+cpu_probe.complete_id[31:0]
+@28
+cpu_probe.mret
+@28
+cpu_probe.resume
+[pattern_trace] 1
+[pattern_trace] 0

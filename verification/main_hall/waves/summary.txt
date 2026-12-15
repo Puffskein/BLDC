@@ -1,0 +1,9 @@
+config ITCM SHA256 935309b2915d1e04bc5a61013b8a3c0ab96cea4e9da38d5734cf466734c433e2
+main ITCM SHA256 ee5281d7d6b9e4165811bdac497e1a1ea451fbe53aa83dfad55c8e2bae59e785
+PASS: tb_cpu_config commit=3 apply=2 result=INVALID applied_seq=2 outputs=off
+PASS: cpu_probe cfg=1 seq=1 snapshots=4 words=16 traps=3 claim40=3 clear=4 complete40=3 resume=3
+PASS: tb_e203_hall traps=3 claim40=3 clear=3 complete40=3 O13=98 CPU_cycles=2030 outputs=off
+PASS: events_probe two IRQ40 returns, Break latched, outputs off
+PASS: tb_e203_events injected_period=1 break=1 claim40=2 complete40=2 duplicates=0 break_latched=1 outputs=off
+PASS: tb_hall_lab gap=100 filter=4 seq=13 end=19650 ns
+PASS: 9 waveform presets. Cases: config, cpu, events, hall

@@ -1,0 +1,51 @@
+[*] GTKWave Analyzer
+[dumpfile] "cpu.vcd"
+[timestart] 2133895962
+[size] 1350 800
+[pos] -1 -1
+*-20.454986 -1 2134155962 2136433758 2138155994 2138235000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 185
+[signals_width] 310
+[sst_expanded] 0
+[markername] ATIMING
+[markername] BHALL_CFG
+[markername] CCOMMIT
+[markername] DAPPLY
+@28
+cpu_probe.clk_bus
+@28
+cpu_probe.cmd_valid
+@28
+cpu_probe.cmd_ready
+@28
+cpu_probe.cmd_read
+@22
+cpu_probe.cmd_addr[31:0]
+@22
+cpu_probe.cmd_wdata[31:0]
+@22
+cpu_probe.cmd_wmask[3:0]
+@28
+cpu_probe.rsp_valid
+@28
+cpu_probe.rsp_ready
+@28
+cpu_probe.rsp_err
+@22
+cpu_probe.timing[31:0]
+@22
+cpu_probe.hall_cfg[23:0]
+@28
+cpu_probe.cfg_commit
+@28
+cpu_probe.cfg_busy
+@28
+cpu_probe.cfg_apply
+@24
+cpu_probe.active_arr[15:0]
+@24
+cpu_probe.filter_ticks[15:0]
+@24
+cpu_probe.applied_seq[15:0]
+[pattern_trace] 1
+[pattern_trace] 0

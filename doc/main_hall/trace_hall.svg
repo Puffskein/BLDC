@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1630" height="842" viewBox="0 0 1630 842" font-family="Microsoft YaHei,Arial,sans-serif"><rect width="1630" height="842" fill="white"/>
+<text x="44" y="57" fill="#18334A" font-size="34" font-weight="700" text-anchor="start">Hall 反馈    /    三次中断与两次有效测速</text>
+<text x="44" y="100" fill="#40586C" font-size="22" font-weight="400" text-anchor="start">同一 E203 固件读取三个新样本。第一次跳变建立时间基准，后两次读出 2228 个 100 MHz 时钟周期。</text>
+<rect x="24" y="161" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<rect x="24" y="281" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<rect x="24" y="401" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<rect x="24" y="521" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<rect x="24" y="641" width="1578" height="58" rx="5" fill="#F4F7FA"/>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M286.87 160L286.87 758" stroke-dasharray="4 5"/>
+<text x="286.87" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2160</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M381.22 160L381.22 758" stroke-dasharray="4 5"/>
+<text x="381.22" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2165</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M475.57 160L475.57 758" stroke-dasharray="4 5"/>
+<text x="475.57" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2170</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M569.9100000000001 160L569.9100000000001 758" stroke-dasharray="4 5"/>
+<text x="569.9100000000001" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2175</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M664.26 160L664.26 758" stroke-dasharray="4 5"/>
+<text x="664.26" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2180</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M758.61 160L758.61 758" stroke-dasharray="4 5"/>
+<text x="758.61" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2185</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M852.96 160L852.96 758" stroke-dasharray="4 5"/>
+<text x="852.96" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2190</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M947.3 160L947.3 758" stroke-dasharray="4 5"/>
+<text x="947.3" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2195</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1041.65 160L1041.65 758" stroke-dasharray="4 5"/>
+<text x="1041.65" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2200</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1136 160L1136 758" stroke-dasharray="4 5"/>
+<text x="1136" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2205</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1230.35 160L1230.35 758" stroke-dasharray="4 5"/>
+<text x="1230.35" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2210</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1324.7 160L1324.7 758" stroke-dasharray="4 5"/>
+<text x="1324.7" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2215</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1419.04 160L1419.04 758" stroke-dasharray="4 5"/>
+<text x="1419.04" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2220</text>
+<path fill="none" stroke="#D4E0E9" stroke-width="1" d="M1513.39 160L1513.39 758" stroke-dasharray="4 5"/>
+<text x="1513.39" y="146" fill="#516579" font-size="16" font-weight="500" text-anchor="middle">2225</text>
+<text x="44" y="146" fill="#516579" font-size="17" font-weight="600" text-anchor="start">仿真时间  /  µs</text>
+<text x="44" y="197" fill="#067160" font-size="20" font-weight="600" text-anchor="start">Hall 稳定码</text>
+<rect x="269" y="172" width="54.329999999999984" height="36" rx="5" fill="#D9F1EB"/>
+<text x="296.16499999999996" y="197" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">001</text>
+<rect x="325.33" y="172" width="418.41" height="36" rx="5" fill="#D9F1EB"/>
+<text x="534.535" y="197" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">011</text>
+<rect x="745.74" y="172" width="418.4100000000001" height="36" rx="5" fill="#D9F1EB"/>
+<text x="954.945" y="197" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">010</text>
+<rect x="1166.15" y="172" width="402.8499999999999" height="36" rx="5" fill="#D9F1EB"/>
+<text x="1367.575" y="197" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">110</text>
+<text x="44" y="257" fill="#067160" font-size="20" font-weight="600" text-anchor="start">Hall 序号</text>
+<rect x="269" y="232" width="54.329999999999984" height="36" rx="5" fill="#D9F1EB"/>
+<text x="296.16499999999996" y="257" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">1</text>
+<rect x="325.33" y="232" width="418.41" height="36" rx="5" fill="#D9F1EB"/>
+<text x="534.535" y="257" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">2</text>
+<rect x="745.74" y="232" width="418.4100000000001" height="36" rx="5" fill="#D9F1EB"/>
+<text x="954.945" y="257" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">3</text>
+<rect x="1166.15" y="232" width="402.8499999999999" height="36" rx="5" fill="#D9F1EB"/>
+<text x="1367.575" y="257" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">4</text>
+<text x="44" y="317" fill="#067160" font-size="20" font-weight="600" text-anchor="start">测速间隔 · tick</text>
+<rect x="269" y="292" width="474.93000000000006" height="36" rx="5" fill="#E7EDF3"/>
+<text x="506.46500000000003" y="317" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<rect x="745.9300000000001" y="292" width="823.0699999999999" height="36" rx="5" fill="#D9F1EB"/>
+<text x="1157.4650000000001" y="317" fill="#067160" font-size="19" font-weight="600" text-anchor="middle">2228</text>
+<text x="44" y="377" fill="#067160" font-size="20" font-weight="600" text-anchor="start">测速有效</text>
+<path fill="none" stroke="#067160" stroke-width="2.6" d="M268 383L744.9300000000001 383" stroke-dasharray="none"/>
+<rect x="744.9300000000001" y="357" width="825.0699999999999" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#067160" stroke-width="2.6" d="M744.9300000000001 357L1570 357" stroke-dasharray="none"/>
+<path fill="none" stroke="#067160" stroke-width="2.6" d="M744.9300000000001 357L744.9300000000001 383" stroke-dasharray="none"/>
+<text x="44" y="437" fill="#19589F" font-size="20" font-weight="600" text-anchor="start">挂起位 pending</text>
+<rect x="269" y="412" width="54.50999999999999" height="36" rx="5" fill="#E7EDF3"/>
+<text x="296.255" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<rect x="325.51" y="412" width="298.22" height="36" rx="5" fill="#D8E9FC"/>
+<text x="474.62" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">2</text>
+<rect x="625.73" y="412" width="118.20000000000005" height="36" rx="5" fill="#E7EDF3"/>
+<text x="684.83" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<rect x="745.9300000000001" y="412" width="298.2099999999998" height="36" rx="5" fill="#D8E9FC"/>
+<text x="895.035" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">2</text>
+<rect x="1046.1399999999999" y="412" width="118.20000000000027" height="36" rx="5" fill="#E7EDF3"/>
+<text x="1105.24" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<rect x="1166.3400000000001" y="412" width="298.02999999999975" height="36" rx="5" fill="#D8E9FC"/>
+<text x="1315.355" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">2</text>
+<rect x="1466.37" y="412" width="102.63000000000011" height="36" rx="5" fill="#E7EDF3"/>
+<text x="1517.685" y="437" fill="#19589F" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<text x="44" y="497" fill="#19589F" font-size="20" font-weight="600" text-anchor="start">外设 IRQ</text>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M268 503L326.51 503" stroke-dasharray="none"/>
+<rect x="326.51" y="477" width="299.81999999999994" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M326.51 477L626.3299999999999 477" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M326.51 477L326.51 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M626.3299999999999 503L746.88 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M626.3299999999999 477L626.3299999999999 503" stroke-dasharray="none"/>
+<rect x="746.88" y="477" width="299.82000000000005" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M746.88 477L1046.7 477" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M746.88 477L746.88 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1046.7 503L1167.26 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1046.7 477L1046.7 503" stroke-dasharray="none"/>
+<rect x="1167.26" y="477" width="299.81999999999994" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1167.26 477L1467.08 477" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1167.26 477L1167.26 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1467.08 503L1570 503" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1467.08 477L1467.08 503" stroke-dasharray="none"/>
+<text x="44" y="557" fill="#19589F" font-size="20" font-weight="600" text-anchor="start">CPU 外部中断</text>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M268 563L329.67 563" stroke-dasharray="none"/>
+<rect x="329.67" y="537" width="41.93000000000001" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M329.67 537L371.6 537" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M329.67 537L329.67 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M371.6 563L750.05 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M371.6 537L371.6 563" stroke-dasharray="none"/>
+<rect x="750.05" y="537" width="41.930000000000064" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M750.05 537L791.98 537" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M750.05 537L750.05 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M791.98 563L1170.42 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M791.98 537L791.98 563" stroke-dasharray="none"/>
+<rect x="1170.42" y="537" width="41.929999999999836" height="26" rx="5" fill="#E0EDF3"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1170.42 537L1212.35 537" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1170.42 537L1170.42 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1212.35 563L1570 563" stroke-dasharray="none"/>
+<path fill="none" stroke="#19589F" stroke-width="2.6" d="M1212.35 537L1212.35 563" stroke-dasharray="none"/>
+<text x="44" y="617" fill="#6D429B" font-size="20" font-weight="600" text-anchor="start">PLIC claim</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M371.59000000000003 593L371.59000000000003 627" stroke-dasharray="none"/>
+<circle cx="371.59000000000003" cy="610" r="5" fill="#6D429B"/>
+<text x="382.59000000000003" y="616" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M791.96 593L791.96 627" stroke-dasharray="none"/>
+<circle cx="791.96" cy="610" r="5" fill="#6D429B"/>
+<text x="802.96" y="616" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M1212.3400000000001 593L1212.3400000000001 627" stroke-dasharray="none"/>
+<circle cx="1212.3400000000001" cy="610" r="5" fill="#6D429B"/>
+<text x="1223.3400000000001" y="616" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<text x="44" y="677" fill="#6D429B" font-size="20" font-weight="600" text-anchor="start">CLEAR_IRQ</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M624.23 653L624.23 687" stroke-dasharray="none"/>
+<circle cx="624.23" cy="670" r="5" fill="#6D429B"/>
+<text x="635.23" y="676" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">2</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M1044.6100000000001 653L1044.6100000000001 687" stroke-dasharray="none"/>
+<circle cx="1044.6100000000001" cy="670" r="5" fill="#6D429B"/>
+<text x="1055.6100000000001" y="676" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">2</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M1464.98 653L1464.98 687" stroke-dasharray="none"/>
+<circle cx="1464.98" cy="670" r="5" fill="#6D429B"/>
+<text x="1475.98" y="676" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">2</text>
+<text x="44" y="737" fill="#6D429B" font-size="20" font-weight="600" text-anchor="start">PLIC complete</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M695.52 713L695.52 747" stroke-dasharray="none"/>
+<circle cx="695.52" cy="730" r="5" fill="#6D429B"/>
+<text x="706.52" y="736" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M1115.8899999999999 713L1115.8899999999999 747" stroke-dasharray="none"/>
+<circle cx="1115.8899999999999" cy="730" r="5" fill="#6D429B"/>
+<text x="1126.8899999999999" y="736" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<path fill="none" stroke="#6D429B" stroke-width="2.5" d="M1536.27 713L1536.27 747" stroke-dasharray="none"/>
+<circle cx="1536.27" cy="730" r="5" fill="#6D429B"/>
+<text x="1547.27" y="736" fill="#6D429B" font-size="18" font-weight="600" text-anchor="start">40</text>
+<text x="44" y="805" fill="#516579" font-size="18" font-weight="400" text-anchor="start">竖线标记短脉冲或总线事务发生时刻，数字为对应值。原始时间精度 1 ps，输出始终关闭。</text>
+<a href="../../verification/main_hall/regression/tb_e203_hall.vcd"><text x="1570" y="805" font-size="18" fill="#19589F" text-anchor="end">查看 VCD 原始波形  ↗</text></a>
+</svg>

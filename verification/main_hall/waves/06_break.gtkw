@@ -1,0 +1,32 @@
+[*] GTKWave Analyzer
+[dumpfile] "events.vcd"
+[timestart] 2188621000
+[size] 1350 800
+[pos] -1 -1
+*-16.393912 -1 2188631000 2188655000 2188711954 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 185
+[signals_width] 310
+[sst_expanded] 0
+[markername] ABREAK
+[markername] BPENDING
+[markername] CIRQ
+@28
+events_probe.break_pin
+@28
+events_probe.break_latched
+@22
+events_probe.faults[3:0]
+@22
+events_probe.pending[15:0]
+@28
+events_probe.irq_motor
+@28
+events_probe.irq_bus
+@28
+events_probe.plic_pending40
+@28
+events_probe.plic_irq
+@28
+events_probe.outputs[5:0]
+[pattern_trace] 1
+[pattern_trace] 0

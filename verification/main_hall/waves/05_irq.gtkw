@@ -1,0 +1,51 @@
+[*] GTKWave Analyzer
+[dumpfile] "events.vcd"
+[timestart] 2161510000
+[size] 1350 800
+[pos] -1 -1
+*-23.705383 -1 2162110000 2183156354 2188631000 2209656566 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 185
+[signals_width] 310
+[sst_expanded] 0
+[markername] APERIOD
+[markername] BRET1
+[markername] CBREAK
+[markername] DRET2
+@28
+events_probe.period_event
+@28
+events_probe.break_pin
+@28
+events_probe.break_latched
+@22
+events_probe.pending[15:0]
+@28
+events_probe.irq_motor
+@28
+events_probe.irq_bus
+@28
+events_probe.plic_pending40
+@28
+events_probe.plic_irq
+@28
+events_probe.trap
+@22
+events_probe.mcause[31:0]
+@24
+events_probe.claim_id[31:0]
+@22
+events_probe.snapshot_pending[15:0]
+@22
+events_probe.clear_mask[15:0]
+@28
+events_probe.clear_done
+@24
+events_probe.complete_id[31:0]
+@28
+events_probe.mret
+@28
+events_probe.resume
+@28
+events_probe.outputs[5:0]
+[pattern_trace] 1
+[pattern_trace] 0

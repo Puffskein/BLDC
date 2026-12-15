@@ -1,0 +1,379 @@
+$date
+	Tue Dec 15 20:50:40 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_e203_hall $end
+$var reg 3 ! hall [2:0] $end
+$upscope $end
+$scope module tb_e203_hall $end
+$var reg 1 " break_pin $end
+$upscope $end
+$scope module tb_e203_hall $end
+$var wire 3 # hi [2:0] $end
+$upscope $end
+$scope module tb_e203_hall $end
+$var wire 3 $ lo [2:0] $end
+$upscope $end
+$scope module tb_e203_hall $end
+$var reg 32 % claim_id [31:0] $end
+$upscope $end
+$scope module tb_e203_hall $end
+$var reg 32 & complete_id [31:0] $end
+$upscope $end
+$scope module tb_e203_hall $end
+$var reg 16 ' clear_mask [15:0] $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$scope module u_core $end
+$var wire 3 ( hall [2:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$scope module u_core $end
+$var wire 16 ) hall_seq [15:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$scope module u_core $end
+$var wire 1 * hall_evt $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$scope module u_core $end
+$var wire 1 + speed_ok $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$scope module u_core $end
+$var wire 32 , ticks [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$scope module u_core $end
+$var wire 1 - period_evt $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$scope module u_core $end
+$var wire 1 . trip $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$scope module u_core $end
+$var reg 4 / faults [3:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$scope module u_core $end
+$var wire 16 0 pending [15:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$scope module u_e203_subsys_perips $end
+$scope module u_bldc $end
+$var wire 1 1 irq_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module tb_e203_hall $end
+$scope module dut $end
+$scope module u_soc $end
+$scope module e203_soc_ins $end
+$scope module u_e203_subsys_top $end
+$scope module u_e203_subsys_main $end
+$var wire 1 2 plic_ext_irq $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+x2
+x1
+bx 0
+bx /
+x.
+x-
+bx ,
+x+
+x*
+bx )
+bx (
+b0 '
+b0 &
+b0 %
+b0 $
+b0 #
+0"
+b1 !
+$end
+#5000
+b0 /
+b0 0
+0-
+0+
+b0 ,
+b0 )
+0*
+b0 (
+#15000
+0.
+#27778
+01
+02
+#2138295000
+b1 )
+b1 (
+1*
+#2138305000
+b10 0
+0*
+#2151878326
+b10 '
+#2151905000
+b0 0
+#2151933882
+b0 '
+#2161933962
+b11 !
+#2161985000
+b10 )
+b11 (
+1*
+#2161995000
+0*
+b10 0
+#2162100630
+11
+#2162268298
+12
+#2164489538
+b101000 %
+#2164490538
+02
+#2164545094
+b0 %
+#2177878534
+b10 '
+#2177905000
+b0 0
+#2177934090
+b0 '
+#2177989646
+01
+#2181656342
+b101000 &
+#2181711898
+b0 &
+#2184211918
+b10 !
+#2184265000
+b11 )
+b10 (
+1*
+#2184275000
+0*
+1+
+b100010110100 ,
+b10 0
+#2184378586
+11
+#2184546254
+12
+#2186767494
+b101000 %
+#2186768494
+02
+#2186823050
+b0 %
+#2200156490
+b10 '
+#2200185000
+b0 0
+#2200212046
+b0 '
+#2200267602
+01
+#2203934298
+b101000 &
+#2203989854
+b0 &
+#2206489874
+b110 !
+#2206545000
+b100 )
+b110 (
+1*
+#2206555000
+0*
+b10 0
+#2206656542
+11
+#2206824210
+12
+#2209045450
+b101000 %
+#2209046450
+02
+#2209101006
+b0 %
+#2222434446
+b10 '
+#2222455000
+b0 0
+#2222490002
+b0 '
+#2222545558
+01
+#2226212254
+b101000 &
+#2226267810
+b0 &
+#2228767830

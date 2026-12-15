@@ -1,0 +1,37 @@
+[*] GTKWave Analyzer
+[dumpfile] "hall.vcd"
+[timestart] 9080000
+[size] 1350 800
+[pos] -1 -1
+*-21.362618 -1 9285000 12295000 17415000 19485000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 185
+[signals_width] 310
+[sst_expanded] 0
+[markername] AINVALID
+[markername] BVALID
+[markername] CTIMEOUT
+[markername] DRECOVER
+@24
+tb_hall_lab.stage[3:0]
+@28
+tb_hall_lab.hall_raw[2:0]
+@28
+tb_hall_lab.hall_state[2:0]
+@28
+tb_hall_lab.sample_valid
+@28
+tb_hall_lab.code_valid
+@28
+tb_hall_lab.hall_invalid
+@28
+tb_hall_lab.hall_evt
+@24
+tb_hall_lab.hall_seq[15:0]
+@24
+tb_hall_lab.period_ticks[31:0]
+@28
+tb_hall_lab.speed_valid
+@28
+tb_hall_lab.speed_timeout
+[pattern_trace] 1
+[pattern_trace] 0
