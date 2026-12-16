@@ -1,0 +1,2 @@
+PASS: CLINT RTC synchronization, MTIME advance, compare interrupt and disarm
+sim/wfi/tb_clint.sv:41: $finish called at 1370000 (1ps)

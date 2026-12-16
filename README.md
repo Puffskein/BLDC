@@ -1,5 +1,31 @@
 # BLDC 实验工程
 
+## 2026-12-16 合并版 SoC 交接
+
+**本次要修改的完整工程在 [soc/e203_bldc_core125](soc/e203_bldc_core125/README.md)。** 这个分支从 `feat/soc` 建立，整合了 K 控制的 PWM 以及来自 `codex/main-hall` 的 Hall、测速、总线和中断工作。仓库根目录的 `rtl/` 和 `soc/e203/` 保留原有基线。调整整机时请进入 [SoC 的 rtl/bldc/](soc/e203_bldc_core125/rtl/bldc/)，不要递归导入不同版本的同名模块。
+
+|要检查的内容|入口|
+|---|---|
+|当前瓶颈和修改建议|[跨域分析与成熟方案对比](doc/BLDC_SoC_CDC瓶颈与成熟方案对比.md) · [整机验收记录](soc/e203_bldc_core125/doc/acceptance.md)|
+|完整 SoC|[四相邮箱](soc/e203_bldc_core125/rtl/bldc/bldc_cdc_mailbox.sv) · [Core](soc/e203_bldc_core125/rtl/bldc/bldc_core.sv) · [PWM](soc/e203_bldc_core125/rtl/bldc/bldc_pwm_10khz.sv) · [SDC](soc/e203_bldc_core125/gowin_prj/primer25k.sdc)|
+|单独复现|[Core 125 MHz 压力测试](integration/core125/README.md) · [18/100 MHz 双时钟外设基线](integration/periph18_100/README.md)|
+
+16 组整机功能回归通过。整机时钟为 18 MHz 与 100 MHz，PWM 目标 10 kHz。独立 Core 在 125 MHz 下通过，整机主实验的电机域报告为 92.845 MHz，**整机时序未通过**。目前使用 GPIO 片内回环，未接出电机驱动引脚。
+
+在 Ubuntu 上可从仓库根目录核对本次归档。最后一条命令在当前版本应返回 2，表示时序检查发现违例。
+
+```bash
+cd soc/e203_bldc_core125
+python3 -B tools/prepare_primer25k.py --check
+python3 -B tools/check_results.py
+python3 -B diagnostics/compare.py
+python3 -B tools/check_results.py --timing-only
+```
+
+修改 RTL 后可用 `python3 -B sim/run_checks.py --soc` 重跑 CPU 和外设回归。原版校验脚本还会核对归档来源，修改后如实报告和原始输入的差异。公开副本的 ELF 去除了本机调试路径，已重新核对 ELF 提取的 BIN 与 ITCM 的 ram.hex，二者均与原测试镜像逐字节相同。需要源码调试信息时可重新编译固件。
+
+## 先前各阶段的记录
+
 > **公开版说明**  
 > 本仓库包含 BLDC 源码、E203 基础工程、仿真、文档及验证记录。首次公开时，移除了实验四历史压缩包、重复的 Ubuntu 结果压缩包和部分可再生成的 Gowin 中间文件。原始备份审计 `tools/check_soc_copy.py` 需要本地实验四压缩包。  
 > 已隐去日志中的本机用户名、会话目录标识和虚拟机信息。公开副本按脱敏后的报告字节计算校验值，[对照清单](verification/public_redactions.json)保留了发布前后摘要。RTL、固件、测试和对应源码哈希不变。独立检查使用 `python3 tools/check_project.py`。

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "output_ports": 13,
+  "edges": {
+    "tb_guard_dt12_125mhz": 258741,
+    "tb_bldc_core_dt12_100mhz": 40358,
+    "tb_bldc_core_dt8_100mhz": 40358,
+    "tb_bldc_core_dt12_125mhz": 40358,
+    "tb_joint_dt12_100mhz": 266024
+  },
+  "sha256": {
+    "sim/compare.py": "03c9d6bdde1357d5d6d61ad4940fd954069f052739ac934eac7942cdbc7333ad",
+    "rtl/bldc_core.sv": "5355d4809cfbc4121d54ff699973690ddf39316547844836ce367c776336290f",
+    "rtl/bldc_deadtime.sv": "fc1db228fd146df9c03d2f38ac75b01d588829309ea3973a49c80e439d3e6812",
+    "rtl/bldc_defs.svh": "412d65d916ca5472d1c292e55d65007ee67e1f31b1e3708d673dbd48fceb3733",
+    "rtl/bldc_hall.sv": "74f0c8366bbcd1056dce89d0d1edd1e0326855f3518f9f633af863bfa0832b72",
+    "rtl/bldc_irq.sv": "7f9286dd04196ecbd5f0483e49bc93afabe5777b589be3da2f717fe506eebf7b",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_pwm_10khz.sv": "f470715ad9a3e190b4c392e4a821c5bac4d70785b1512465ffbf98d5889c28e3",
+    "rtl/bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7",
+    "reference/rtl/bldc_core.sv": "6d83b1fa76434d8af58f8012df807872efdaca98ca42d182a81c980ec1aaf3bc",
+    "reference/rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "reference/rtl/bldc_defs.svh": "412d65d916ca5472d1c292e55d65007ee67e1f31b1e3708d673dbd48fceb3733",
+    "reference/rtl/bldc_hall.sv": "4fd75f663f855636214500f7f8a0f27d79a6e21ecc23e1d7d0004e619e43aa54",
+    "reference/rtl/bldc_irq.sv": "7f9286dd04196ecbd5f0483e49bc93afabe5777b589be3da2f717fe506eebf7b",
+    "reference/rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "reference/rtl/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+    "reference/rtl/bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7",
+    "sim/tb_guard.sv": "99104a45e88b4403466dfe511fcf1821eef1840eabb3d10ac6dca80206e1fe4d",
+    "sim/tb_bldc_core.sv": "422b7de0e4cfbedfd2669c0ed60c3852ee411bb208ce9a0e2059a7145b9ac48a",
+    "sim/tb_joint.sv": "709a8c367ced327c57ecd4ead60b45ef03f2fb44df5bb5f5d57c060c65d57ac2"
+  }
+}

@@ -1,0 +1,9 @@
+// Clock / Dock S1 / onboard USB-JTAG UART. No motor pins are assigned yet.
+IO_LOC "clk50" E2;
+IO_PORT "clk50" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "reset_btn" H11;
+IO_PORT "reset_btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "uart_rx" B3;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "uart_tx" C3;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;

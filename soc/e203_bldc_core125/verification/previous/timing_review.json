@@ -1,0 +1,83 @@
+{
+  "status": "FAIL",
+  "inputs_verified": true,
+  "physical_motor_pins": false,
+  "scope": "Gowin post-route report only. No physical CDC sign-off or motor hardware.",
+  "violated_endpoints": {
+    "Setup": 544,
+    "Hold": 0
+  },
+  "clock_ns": {
+    "clk50": 20.0,
+    "sys18": 55.556,
+    "motor100": 10.0,
+    "rtc35k": 28444.445
+  },
+  "fmax_mhz": {
+    "clk50": 190.181,
+    "sys18": 26.885,
+    "motor100": 84.909,
+    "rtc35k": 922.522
+  },
+  "resources": {
+    "Logic": 10828,
+    "Register": 5286,
+    "BSRAM": 18,
+    "I/O Port": 4
+  },
+  "pins": {
+    "clk50": "E2",
+    "reset_btn": "H11",
+    "uart_rx": "B3",
+    "uart_tx": "C3"
+  },
+  "timing_by_clock": [
+    "clk50 Setup 0.000 0",
+    "clk50 Hold 0.000 0",
+    "sys18 Setup 0.000 0",
+    "sys18 Hold 0.000 0",
+    "motor100 Setup -157.649 207",
+    "motor100 Hold 0.000 0",
+    "rtc35k Setup 0.000 0",
+    "rtc35k Hold 0.000 0"
+  ],
+  "worst": {
+    "Setup": {
+      "slack_ns": -12.583,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_regs/cfg_data_o_76_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_0_s1/D",
+      "launch": "sys18:[R]",
+      "capture": "motor100:[R]",
+      "relation_ns": 1.111
+    },
+    "Hold": {
+      "slack_ns": 0.275,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_uart0_top/u_sirv_uart/u_rxm/prescaler_11_s1/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_uart0_top/u_sirv_uart/u_rxm/prescaler_11_s1/D",
+      "launch": "sys18:[R]",
+      "capture": "sys18:[R]",
+      "relation_ns": 0.0
+    },
+    "Recovery": {
+      "slack_ns": -2.833,
+      "source": "u_soc/reset_count_11_s1/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_meta_q_s0/CLEAR",
+      "launch": "sys18:[F]",
+      "capture": "motor100:[R]",
+      "relation_ns": 1.111
+    },
+    "Removal": {
+      "slack_ns": 0.308,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc_bus_reset/release_q_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_regs/icb_rsp_rdata_o_11_s0/CLEAR",
+      "launch": "sys18:[R]",
+      "capture": "sys18:[R]",
+      "relation_ns": 0.0
+    }
+  },
+  "reports": {
+    "e203_bldc_soc_tr_content.html": "c78855d9cba27fa8150c2f1279dbb4d2e0d776fa1c99e92539a73bde33147761",
+    "e203_bldc_soc.rpt.txt": "fdb1b6d898463e1f3b3631d63263e5c8f97b2ce23491b88899ba3fe900324330",
+    "e203_bldc_soc.pin.html": "4d8ba966164243fd6b46e335a7da40941bb3067c6a67c00b321fa195f645d448"
+  }
+}

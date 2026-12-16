@@ -1,0 +1,3 @@
+PASS guard: 8ns Hall and deadtime bounds
+LOCKSTEP edges=258741
+tb_guard.sv:66: $finish called at 2069925000 (1ps)

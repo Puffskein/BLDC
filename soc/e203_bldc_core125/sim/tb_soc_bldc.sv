@@ -1,0 +1,126 @@
+`timescale 1ns/1ps
+`define MAIN dut.u_soc.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main
+`define P `MAIN.u_e203_subsys_perips
+`define B `P.u_bldc
+`define C `B.u_core
+`define CSR `MAIN.u_e203_cpu_top.u_e203_cpu.u_e203_core.u_e203_exu.u_e203_exu_csr
+module tb_soc_bldc;
+    reg clk50=0, reset_btn=1;
+    wire tx;
+    e203_primer25k_top dut(.clk50(clk50),.reset_btn(reset_btn),.uart_rx(1'b1),.uart_tx(tx));
+    always #10 clk50=~clk50;
+    initial begin #2000; reset_btn=0; end
+    integer claims=0,completes=0,traps=0,reads=0,writes=0,rsp=0,rtc=0;
+    integer frames=0,mcycles=0,prev=0,phases=0,halls=0,latency=0,worst=0;
+    integer speed=0,clears=0;
+    reg [5:0] seen=0;
+    reg pending_claim=0;
+    wire bclk=`P.clk;
+    wire mclk=dut.u_soc.clk_motor_i;
+    wire [2:0] hi=dut.hi_req,lo=dut.lo_req;
+    wire [2:0] hall=`C.hall;
+    function automatic [5:0] action(input [2:0] h);
+        case (h)
+            1: action=6'h0d;
+            3: action=6'h31;
+            2: action=6'h34;
+            6: action=6'h07;
+            4: action=6'h13;
+            5: action=6'h1c;
+            default:action=0;
+        endcase
+    endfunction
+    always @(posedge dut.u_soc.lfextclk)
+        if (!dut.u_soc.reset_n) rtc=rtc+1;
+    always @(posedge dut.u_soc.reset_n)
+        if (rtc<4) $fatal(1,"short RTC reset");
+    always @(posedge bclk) if (`P.rst_n===1'b1) begin
+        if (`CSR.cmt_cause_ena) begin
+            if (`CSR.cmt_cause!==32'h8000000b) $fatal(1,"trap %h",`CSR.cmt_cause);
+            traps=traps+1;
+        end
+        if (`P.expl_axi_icb_cmd_valid && `P.expl_axi_icb_cmd_ready) begin
+            if (`P.expl_axi_icb_cmd_read) reads=reads+1;
+            else begin
+                writes=writes+1;
+                if (`P.expl_axi_icb_cmd_addr[11:0]==12'h030 && `P.expl_axi_icb_cmd_wdata==2) clears=clears+1;
+            end
+        end
+        if (`P.expl_axi_icb_rsp_valid && `P.expl_axi_icb_rsp_ready) begin
+            rsp=rsp+1;
+            if (`P.expl_axi_icb_rsp_err!==0) $fatal(1,"O13 error");
+        end
+        if (pending_claim && `MAIN.plic_icb_rsp_valid && `MAIN.plic_icb_rsp_ready) begin
+            if (`MAIN.plic_icb_rsp_rdata!==40) $fatal(1,"claim %h",`MAIN.plic_icb_rsp_rdata);
+            pending_claim=0; claims=claims+1;
+            $display("claim40=%0d hall=%b pending=%h t=%0t",claims,hall,`C.pending_q,$time);
+        end
+        if (`MAIN.plic_icb_cmd_valid && `MAIN.plic_icb_cmd_ready &&
+            `MAIN.plic_icb_cmd_addr[23:0]==24'h200004) begin
+            if (`MAIN.plic_icb_cmd_read) pending_claim=1;
+            else begin
+                if (`MAIN.plic_icb_cmd_wdata!==40 || `B.irq_o!==0) $fatal(1,"bad complete");
+                completes=completes+1;
+            end
+        end
+    end
+    always @(posedge mclk) if (`C.rst_n===1'b1) begin
+        mcycles=mcycles+1;
+        if ((hi & lo)!==0) $fatal(1,"overlap or unknown");
+        if (`C.period_evt) begin
+            if (prev!=0 && mcycles-prev!=10000) $fatal(1,"period %0d",mcycles-prev);
+            prev=mcycles;frames=frames+1;
+        end
+        if (`C.hall_update && `C.running) begin
+            halls=halls+1;latency=mcycles;
+        end
+        if (`C.set_phase) begin
+            if (`C.cmd_arg_i[5:0]!==action(hall) || `C.cmd_arg_i[24:6]!=={`C.seq,hall})
+                $fatal(1,"phase does not match live Hall");
+            phases=phases+1;
+            if (latency) begin
+                if (mcycles-latency>worst) worst=mcycles-latency;
+                if (mcycles-latency>=10000) $fatal(1,"phase timeout");
+                latency=0;
+            end
+        end
+        if (`C.running && `C.phase_valid_q && |hi && |lo) begin
+            if ({hi,lo} !== {action_high(hall),action_low(hall)}) $fatal(1,"wrong conducting legs hall=%b hi=%b lo=%b",hall,hi,lo);
+            seen[hall-1]=1;
+        end
+        if (`C.snap_take && `C.speed_valid && `C.ticks!=0) speed=speed+1;
+        if (|`C.fault_q[3:1]) $fatal(1,"unexpected fault %h",`C.fault_q);
+    end
+    function automatic [2:0] action_high(input [2:0] h);
+        case(h) 1,3:action_high=1;2,6:action_high=2;default:action_high=4;endcase
+    endfunction
+    function automatic [2:0] action_low(input [2:0] h);
+        case(h) 1,5:action_low=2;3,2:action_low=4;default:action_low=1;endcase
+    endfunction
+    always @(posedge dut.break_async_i) begin
+        #1; if ({hi,lo}!==0) $fatal(1,"Break did not shut off");
+    end
+    localparam realtime BIT_NS=156.0*1000000000.0/18000000.0;
+    string expected="BLDC_OK\015\012";
+    integer j,k;
+    reg [7:0] c;
+    initial begin
+        wait(!reset_btn);
+        for (j=0;j<expected.len();j=j+1) begin
+            @(negedge tx); #(BIT_NS/2);
+            if (tx!==0) $fatal(1,"UART start");
+            for(k=0;k<8;k=k+1) begin #(BIT_NS); c[k]=tx; end
+            #(BIT_NS);
+            if (tx!==1 || c!==expected[j]) $fatal(1,"UART mismatch %0d got=%h",j,c);
+        end
+        repeat(500) @(posedge bclk);
+        if (traps!=8 || claims!=8 || completes!=8 || clears!=9 || pending_claim ||
+            !reads || !writes || reads+writes!=rsp || frames<2 ||
+            phases!=7 || halls!=6 || speed<5 || seen!==6'h3f || `C.fault_q!==1 ||
+            `C.running!==0 || `B.irq_o!==0 || {hi,lo}!==0 || `MAIN.core_wfi!==1'b1)
+            $fatal(1,"end accounting traps=%0d claims=%0d completes=%0d clear=%0d frames=%0d phases=%0d halls=%0d speed=%0d seen=%b",traps,claims,completes,clears,frames,phases,halls,speed,seen);
+        $display("PASS: E203 BLDC CPU UART=BLDC_OK O13=%0d traps=%0d claims=%0d completes=%0d frames=%0d Hall=%0d phases=%0d sectors=%b max_phase_ticks=%0d Break=1 WFI=1",rsp,traps,claims,completes,frames,halls,phases,seen,worst);
+        $finish;
+    end
+    initial begin #8000000; $fatal(1,"CPU timeout: O13=%0d traps=%0d claims=%0d phase=%0d fault=%h",rsp,traps,claims,phases,`C.fault_q); end
+endmodule

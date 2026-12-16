@@ -1,0 +1,7 @@
+DETECTED filter_short FATAL: tb_joint.sv:168: glitch
+DETECTED clock_scale FATAL: tb_joint.sv:188: torn observation 1000000f00042003a0003
+DETECTED old_clear FATAL: tb_joint.sv:183: old snapshot cleared newer edge
+DETECTED duty_rate FATAL: tb_joint.sv:209: Hall/period alignment
+DETECTED weak_deadtime FATAL: tb_joint.sv:104: short dead time
+DETECTED clear_wins FATAL: tb_joint.sv:141: period IRQ lost
+PASS: all six injected faults detected

@@ -1,0 +1,48 @@
+loading firmware from simulator
+
+MAILBOX id=1 n=1 data_ps=78778 req_ps=23222 result_ps=143446 total_ps=388892
+MAILBOX id=0 n=1 data_ps=85402 req_ps=29846 result_ps=172378 total_ps=444448
+MAILBOX id=2 n=1 data_ps=78698 req_ps=23142 result_ps=143526 total_ps=388892
+MAILBOX id=1 n=2 data_ps=83094 req_ps=27538 result_ps=139130 total_ps=388892
+MAILBOX id=1 n=3 data_ps=84174 req_ps=28618 result_ps=138050 total_ps=388892
+MAILBOX id=1 n=4 data_ps=78590 req_ps=23034 result_ps=143634 total_ps=388892
+MAILBOX id=1 n=5 data_ps=83006 req_ps=27450 result_ps=139218 total_ps=388892
+claim40=1 hall=001 pending=0001 t=2296379000
+MAILBOX id=2 n=2 data_ps=85510 req_ps=29954 result_ps=136714 total_ps=388892
+MAILBOX id=1 n=6 data_ps=78806 req_ps=23250 result_ps=143418 total_ps=388892
+MAILBOX id=1 n=7 data_ps=76554 req_ps=20998 result_ps=145670 total_ps=388892
+claim40=2 hall=011 pending=0002 t=2315046000
+MAILBOX id=2 n=3 data_ps=78694 req_ps=23138 result_ps=143530 total_ps=388892
+MAILBOX id=1 n=8 data_ps=85310 req_ps=29754 result_ps=136914 total_ps=388892
+MAILBOX id=1 n=9 data_ps=83054 req_ps=27498 result_ps=139170 total_ps=388892
+claim40=3 hall=010 pending=0002 t=2336769000
+MAILBOX id=2 n=4 data_ps=76298 req_ps=20742 result_ps=145926 total_ps=388892
+MAILBOX id=1 n=10 data_ps=82914 req_ps=27358 result_ps=139310 total_ps=388892
+MAILBOX id=1 n=11 data_ps=83982 req_ps=28426 result_ps=138242 total_ps=388892
+claim40=4 hall=110 pending=0003 t=2397991000
+MAILBOX id=2 n=5 data_ps=83586 req_ps=28030 result_ps=138638 total_ps=388892
+MAILBOX id=1 n=12 data_ps=80202 req_ps=24646 result_ps=142022 total_ps=388892
+MAILBOX id=1 n=13 data_ps=81270 req_ps=25714 result_ps=140954 total_ps=388892
+claim40=5 hall=100 pending=0002 t=2420880000
+MAILBOX id=2 n=6 data_ps=84514 req_ps=28958 result_ps=137710 total_ps=388892
+MAILBOX id=1 n=14 data_ps=81130 req_ps=25574 result_ps=141094 total_ps=388892
+MAILBOX id=1 n=15 data_ps=82198 req_ps=26642 result_ps=140026 total_ps=388892
+claim40=6 hall=101 pending=0002 t=2443770000
+MAILBOX id=2 n=7 data_ps=85442 req_ps=29886 result_ps=136782 total_ps=388892
+MAILBOX id=1 n=16 data_ps=82058 req_ps=26502 result_ps=140166 total_ps=388892
+MAILBOX id=1 n=17 data_ps=83126 req_ps=27570 result_ps=139098 total_ps=388892
+claim40=7 hall=001 pending=0003 t=2497770000
+MAILBOX id=2 n=8 data_ps=85010 req_ps=29454 result_ps=137214 total_ps=388892
+MAILBOX id=1 n=18 data_ps=81626 req_ps=26070 result_ps=140598 total_ps=388892
+MAILBOX id=1 n=19 data_ps=82694 req_ps=27138 result_ps=139530 total_ps=388892
+claim40=8 hall=001 pending=0004 t=2520826000
+MAILBOX id=2 n=9 data_ps=79270 req_ps=23714 result_ps=142954 total_ps=388892
+MAILBOX id=1 n=20 data_ps=80342 req_ps=24786 result_ps=141882 total_ps=388892
+MAILBOX id=1 n=21 data_ps=82506 req_ps=26950 result_ps=139718 total_ps=388892
+MAILBOX id=2 n=10 data_ps=75790 req_ps=20234 result_ps=146434 total_ps=388892
+PASS: E203 BLDC CPU UART=BLDC_OK O13=233 traps=8 claims=8 completes=8 frames=3 Hall=6 phases=7 sectors=111111 max_phase_ticks=1009 Break=1 WFI=1
+sim/tb_soc_bldc.sv:123: $finish called at 3348332342 (1ps)
+DRAIN id=0 n=1 active=0
+DRAIN id=1 n=21 active=0
+DRAIN id=2 n=10 active=0
+BLDC_OK

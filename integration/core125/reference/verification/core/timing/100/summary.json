@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "target_mhz": 100,
+  "fmax_mhz": 102.155,
+  "scope": "GW5A-25A registered core fixture only, no board PLL or bus CDC",
+  "logic_with_fixture": 1143,
+  "registers_with_fixture": 789,
+  "constraints": 8,
+  "setup": {
+    "ns": 0.211,
+    "source": "dut/release_q_1_s0/Q",
+    "destination": "dut/u_pwm/g_bridge[0].dt/remaining_q_2_s1/CE"
+  },
+  "hold": {
+    "ns": 0.175,
+    "source": "dut/u_pwm/g_bridge[2].dt/remaining_q_0_s1/Q",
+    "destination": "dut/u_pwm/g_bridge[2].dt/remaining_q_0_s1/D"
+  },
+  "min_pulse_slack_ns": 3.488,
+  "setup_violations": 0,
+  "hold_violations": 0,
+  "sha256": {
+    "rtl/bldc_core.sv": "6d83b1fa76434d8af58f8012df807872efdaca98ca42d182a81c980ec1aaf3bc",
+    "rtl/bldc_defs.svh": "412d65d916ca5472d1c292e55d65007ee67e1f31b1e3708d673dbd48fceb3733",
+    "rtl/bldc_hall.sv": "4fd75f663f855636214500f7f8a0f27d79a6e21ecc23e1d7d0004e619e43aa54",
+    "rtl/bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7",
+    "rtl/bldc_irq.sv": "7f9286dd04196ecbd5f0483e49bc93afabe5777b589be3da2f717fe506eebf7b",
+    "rtl/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "syn/core.gprj": "f6c47c63a7adc7d9073a55f582bf8f4711f72afa261e8c5f9c1e5c17330c31b5",
+    "syn/core.tcl": "83d51641ef06f555ea20d50d72d943e5d560cfa3db1b6aefabfc4fb2dc55835e",
+    "syn/bldc_core_timing_top.sv": "f3e951e9874287cef4026a2040d7023e89df44b4b40bb154429695e6af098449",
+    "syn/timer_pnr.cst": "a7fd155fbd6cd5f2e1b0e1c24b3d0afb49a8123d6776ccc34d037cbb6e26c721",
+    "syn/timer_pnr.sdc": "f64ea77d28c6a379375342c95cbac88dff7bab058c3dacad8066ea19c4060618",
+    "syn/run_core_timing.py": "347bdf6b80c8dd1dda0278d95e78b75966ddc22fe22d091191c373637742cb47"
+  },
+  "evidence_sha256": {
+    "core.tr": "a0ed457259ecbb9f9097719145b99f8eacb4550b1b77616f5196ff80ce180bbd",
+    "core.rpt.txt": "3f517d2ceda649881ad94b64d5ffae80a4a4226631568c60ba829f05d31f89bf",
+    "timer_pnr.sdc": "6c262b49bb7dccec05371acdbe6be46afcdf117b410c8ba545ff17fdef7aa60c",
+    "core.gprj": "d5d843ab912318ff83e079ffceb23f9d8da1adc6146ea7fe01a3c5707d478c92",
+    "core.tcl": "e5afd533f6087f7205e12d879b0a3652310ce659935dad609a8fe8b5589fdae9",
+    "console.log": "a99797e3f57e247602819e4469229d8b36ddb029f8f532b927afb77631d7893a"
+  }
+}

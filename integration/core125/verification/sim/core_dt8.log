@@ -1,0 +1,9 @@
+PASS boot, config guard, frozen snapshot, W1C and stale START
+PASS two 10000-tick periods, atomic K=5000->3750, six gates and IRQ set priority
+PASS simultaneous Hall/SET_PHASE, invalid Hall, non-extending timeout
+PASS E4 old-target cancellation, unchanged bridge, duplicate/stale commands, STOP/CLEAR
+PASS both directions of release skew and fresh CLEAR
+PASS simultaneous frame-end duty/phase update, with and without STOP
+PASS STOP drain, stopped-clock Break, SW fault, loss of safety and restart interlock
+PASS core: DT_W=8 period_ns=10 cfg=16 cmd=62 cycles=40358
+tb_bldc_core.sv:310: $finish called at 403606000 (1ps)

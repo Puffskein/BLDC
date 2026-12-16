@@ -1,0 +1,1 @@
+PASS arithmetic: 2501 K values x 10000 clocks, 14-bit wrap, steps=floor(i*K/5000)

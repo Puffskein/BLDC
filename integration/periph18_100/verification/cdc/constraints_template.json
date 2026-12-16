@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "scope": "Tcl syntax and mock endpoint failure handling ONLY",
+  "positive_cases": 1,
+  "negative_cases": 7,
+  "not_proven": "Gowin object mapping or timing"
+}

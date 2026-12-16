@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "synthesis only, no physical CDC or STA",
+  "sha256": {
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "rtl/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+    "rtl/bldc_hall.sv": "4fd75f663f855636214500f7f8a0f27d79a6e21ecc23e1d7d0004e619e43aa54",
+    "rtl/bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7",
+    "rtl/bldc_irq.sv": "7f9286dd04196ecbd5f0483e49bc93afabe5777b589be3da2f717fe506eebf7b",
+    "rtl/bldc_core.sv": "6d83b1fa76434d8af58f8012df807872efdaca98ca42d182a81c980ec1aaf3bc",
+    "rtl/bldc_cdc_sync.sv": "a26d52120110e9358d23aeaaec0454310ace33cefa80faf2d1734598d205c47e",
+    "rtl/bldc_cdc_mailbox.sv": "6257961f94ef52ae66625f236b133653e4c98565d7c7c4c7555b0831855b7086",
+    "rtl/bldc_cdc.sv": "18d8ed9ffdaa58e4e531b5d744edc99f174d134510ad4ccee10f2aa68c667b40",
+    "rtl/bldc_regs.sv": "113c05a114c3df790de3e25e15f079a6ec7021af7d57a072cf135820d54d82b5",
+    "rtl/bldc_icb.sv": "7b08b4a4eec88fb1525970956a4e07a04ad2d43b82a1fd7d5883a5d03fe6b6be",
+    "rtl/bldc_defs.svh": "412d65d916ca5472d1c292e55d65007ee67e1f31b1e3708d673dbd48fceb3733"
+  }
+}
