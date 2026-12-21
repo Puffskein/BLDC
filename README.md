@@ -1,27 +1,60 @@
 # BLDC 实验工程
 
+## Timing4 · E203 20 MHz 与电机域 100 MHz
+
+完整 SoC 位于 [soc/e203_bldc_core125](soc/e203_bldc_core125/README.md)。从这个目录打开 [Gowin 工程](soc/e203_bldc_core125/gowin_prj/e203_bldc_soc.gprj)。仓库根目录的 `rtl/` 与 `soc/e203/` 保留原有独立基线，递归导入全仓库会引入同名模块。
+
+本次交付用于 Tang Primer 25K 的片内 GPIO 回环和时序对照。板顶仅引出时钟、复位和串口。自检固件按 20 MHz 编译，RTC 为 39062.5 Hz。整机仿真按 115200 8N1 验证串口收发。实板串口、调速命令和功率驱动接口尚未验收。请勿用于驱动电机。
+
+| 内容 | 文件 |
+|---|---|
+| 系统时钟与约束 | [PLLA](soc/e203_bldc_core125/rtl/boards/primer25k/clk_unit.v) · [SDC](soc/e203_bldc_core125/gowin_prj/primer25k.sdc) |
+| CPU 与外设 | [ICB 顶层](soc/e203_bldc_core125/rtl/bldc/bldc_icb.sv) · [寄存器和中断](soc/e203_bldc_core125/doc/registers.md) · [CDC 邮箱](soc/e203_bldc_core125/rtl/bldc/bldc_cdc_mailbox.sv) |
+| 电机域 | [Hall 预计算](soc/e203_bldc_core125/rtl/bldc/bldc_hall.sv) · [Core](soc/e203_bldc_core125/rtl/bldc/bldc_core.sv) · [PWM](soc/e203_bldc_core125/rtl/bldc/bldc_pwm_10khz.sv) |
+| 验证 | [测试、波形与时序判据](soc/e203_bldc_core125/README.md) · [独立边界测试](soc/e203_bldc_core125/boundary/tb_hall_boundary.sv) |
+
+从仓库根目录开始。Windows 下可将 `python3` 换成 `python`。正常复测使用随包的固定镜像。
+
+```bash
+cd soc/e203_bldc_core125
+python3 -B run_gowin.py --check
+python3 -B sim/run_timing.py --soc
+python3 -B tools/check_results.py
+python3 -B boundary/run.py .
+```
+
+功能验证包含 46 组定向测试、16 组整机及模块回归、20 组独立边界测试。本次更新固件前的 20/100 MHz 布线截图显示 Setup、Hold 违例端点均为 0，最小 Setup 余量 0.045 ns。尚未核对该次虚拟机工程与本提交的逐文件一致性及完整时序报告。
+
+### 2026-12-16 合并版 SoC 历史基线
+
+提交 `d01fe7a` 使用 18/100 MHz，详见[当时的时序分析](doc/BLDC_SoC_CDC瓶颈与成熟方案对比.md)、[验收记录](soc/e203_bldc_core125/doc/acceptance.md)、[独立 Core 测试](integration/core125/README.md)和[双时钟外设基线](integration/periph18_100/README.md)。旧报告和旧版 `diagnostics/compare.py` 请在该提交下复核。
+
+## 先前各阶段的记录
+
 > **公开版说明**  
 > 本仓库包含 BLDC 源码、E203 基础工程、仿真、文档及验证记录。首次公开时，移除了实验四历史压缩包、重复的 Ubuntu 结果压缩包和部分可再生成的 Gowin 中间文件。原始备份审计 `tools/check_soc_copy.py` 需要本地实验四压缩包。  
 > 已隐去日志中的本机用户名、会话目录标识和虚拟机信息。公开副本按脱敏后的报告字节计算校验值，[对照清单](verification/public_redactions.json)保留了发布前后摘要。RTL、固件、测试和对应源码哈希不变。独立检查使用 `python3 tools/check_project.py`。
 
 2026-12-13 将旧文档包、部分 PWM 截图和握手波形、E203 位流及部分 Gowin 输出移出当前版本。需要复核原件时可查阅[归档清单和获取方式](verification/README.md#历史文件)。
 
-当前为**V0.3总体方案＋V0.4独立CDC＋V0.5独立timer/PWM**，另有独立的 [E203 CPU 基础工程](soc/e203/README.md)。电机模块尚未接入 SoC。阅读入口包括[文档索引](doc/README.md)、[验证证据索引](verification/README.md)、[执行清单](doc/BLDC_基础版执行清单.md)。
+2026-12-13 已完成 [100 MHz 单时钟电机控制子系统](doc/BLDC_Core与Hall联调.md)的独立联调。现有 CDC 与 [E203 CPU 基础工程](soc/e203/README.md)仍分别维护，尚未连接新版 Core。阅读入口有[文档索引](doc/README.md)、[验证证据索引](verification/README.md)和[执行清单](doc/BLDC_基础版执行清单.md)。
 
 ## 1. 当前进度
 
 | 部分 | 已有交付和证据 | 尚未覆盖 |
 |---|---|---|
+| 双输出 PLLA 与 PWM | [独立顶层和复现步骤](doc/BLDC_双输出PLL与PWM.md) · [实跑波形](verification/pll_pwm/waves.html)。50 MHz 输入，18 MHz 与 100 MHz 输出。两套仿真和含 PLLA 的独立布局布线通过 | E203 总顶层、板级 IO、实物失锁和驱动链路 |
+| Core、Hall 与固定 10 kHz PWM | 单时钟功能仿真通过。独立夹具 100、110、120 MHz 通过，125 MHz 探索有 52 个建立时间违例 | Hall 抗干扰方案待评审、总线 CDC、实际 PLL、固件、电机板、功率级限值 |
 | E203 CPU 基础工程 | 从最终 WFI 上板源码独立复制；原版完整压缩备份；移除实验四显示/按键应用，具体检查见 [CPU 工程](soc/e203/README.md) | 未接入 BLDC 外设、100 MHz 电机域和电机引脚；旧版上板结论不自动继承 |
 | CDC | 通信RTL、13类场景×7组配置及负例、源码/展开结构审查 | 完整SoC、物理CDC/MTBF及布局后约束验证 |
-| 固定 10 kHz PWM | [RTL 与复现命令](doc/BLDC_100MHz与10kHz_PWM及采样计划.md)，六路死区后边沿、配置与 START 同拍、运行中配置切换及停钟 Break 仿真通过。独立夹具 100 MHz 布线后 setup/hold +0.388/+0.178 ns | 板级 PLL、外设集成与实物输出 |
+| 固定 10 kHz PWM | [RTL 与复现命令](doc/BLDC_100MHz与10kHz_PWM及采样计划.md)，[15 × 15 输入矩阵](doc/BLDC_PWM输入冲突矩阵.md)、清锁、换相和停钟 Break 回归通过。独立夹具 100 MHz 布线后 setup/hold +0.826/+0.228 ns | 板级 PLL、外设集成与实物输出 |
 | timer/PWM | 独立RTL、逐拍规格、3个种子共4,114,902拍、5类错误注入 | 真正core的非法配置检查、功率输出完整性 |
 | CDC＋timer/PWM | 真实消费者联动，3,010拍检查、7次应用、10次完成（含3次ABORTED） | core仍是测试控制模型 |
 | 独立综合 | Gowin：283 Logic、121 FF、BSRAM/DSP均0；估计Fmax 170.831 MHz | 综合估计与实际布线结果分列 |
 | 独立布局布线 | 注册边界夹具100 MHz STA通过，setup/hold +1.784/+0.175 ns，0违例 | 完整BLDC/PLL/CDC和板级集成时序另验 |
 | Ubuntu实跑 | Ubuntu 22.04.5、Icarus 11.0，完整411万拍/错误注入/CDC联动与回归通过 | 首次可选Tcl检查缺依赖，补齐后单独重跑通过，失败记录保留 |
 
-原有功能/综合、布局布线与 Ubuntu 证据，加上固定 10 kHz 配置的独立验证，共十一份带哈希汇总，可用快速检查入口核对。具体覆盖范围见各报告。
+快速检查覆盖 18 份汇总，含双输出 PLLA 与 PWM、PWM 输入冲突、Core 功能、100 MHz 与 120 MHz 时序。110 MHz 和 125 MHz 的探索记录单独保留。
 
 ## 2. 目录与文件职责
 
@@ -33,6 +66,10 @@ exp/BLDC/
 ├─ archive/                      实验四 WFI 原始压缩备份及逐文件哈希
 ├─ soc/e203/                     独立维护的 CPU 基础工程、固件、板级工程和检查
 ├─ rtl/                          自设计电机模块 RTL
+│  ├─ primer25k/                 双输出 PLLA、复位与独立 PWM 顶层
+│  ├─ bldc_core.sv               电机域命令、故障、快照及换相管理
+│  ├─ bldc_hall.sv               Hall 同步、合法码检查及序号，无滤波
+│  ├─ bldc_defs.svh              固定 10 kHz 命令与结果码
 │  ├─ bldc_cdc.sv                CDC通道顶层
 │  ├─ bldc_cdc_mailbox.sv        单在途邮箱
 │  ├─ bldc_cdc_sync.sv           电平/复位同步器
@@ -59,11 +96,21 @@ exp/BLDC/
 
 ## 3. 编译与检查入口
 
-以下命令在`exp/BLDC`目录执行；Ubuntu用`python3`，Windows用`python`。仿真需要Icarus的`iverilog/vvp`，已有工具不必重复安装。
+以下命令在仓库根目录执行。Ubuntu 用 `python3`，Windows 用 `python`。仿真需要Icarus的`iverilog/vvp`，已有工具不必重复安装。
 
 ```bash
 # 只核验目录、链接和已有证据是否匹配当前源码，不跑仿真
 python3 tools/check_project.py
+
+# 只需 Icarus 的双输出 PLLA 故障注入和 PWM 自检
+python3 sim/run_pll_pwm.py
+
+# 只需 Icarus 的 PWM 输入矩阵、异步关断及独立波形测试
+python3 sim/run_pwm_conflicts.py
+python3 sim/run_pwm_checks.py
+
+# 先复核与当前 RTL 对应的 100/120 MHz 布线报告，再运行六组独立仿真
+python3 sim/run_core_checks.py
 
 # CDC回归及源码/展开检查，通常秒级；第二步依赖第一步生成的vvp
 python3 sim/run_cdc_checks.py

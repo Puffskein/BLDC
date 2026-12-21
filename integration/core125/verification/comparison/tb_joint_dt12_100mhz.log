@@ -1,0 +1,7 @@
+PASS six-step handoff: 6 changes, 120 ticks/edge, 4-sample filter, atomic snapshots
+PASS K=5000->2500 + Hall + period: speed=120 motor clocks across switch
+PASS waveform: 12 frames x 10000 clocks, K=2500/3333/3750/5000, 3 alignments
+PASS Hall sequence wrap, identical commit and speed timeout while PWM stopped
+PASS joint: 100 MHz frames=14 sectors=10 cycles=266024
+tb_joint.sv:313: $finish called at 2660236000 (1ps)
+LOCKSTEP edges=266024

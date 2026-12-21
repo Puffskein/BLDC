@@ -1,0 +1,32 @@
+PASS valid first CFG + START: applied=1 rejected=0 running=1; new K=3750, right-aligned 10000-clock first frame, U high=2450 clocks after deadtime
+PASS invalid CFG + START after STOP: applied=0 rejected=1 running=0; six drives off, old K/CCR retained, held START did not retry
+PASS configuration and START ordering, held/withdrawn valid, frame boundaries, STOP and Break; 19 six-step sector changes without loss of RUN
+mode=0 CCR=49 rawHigh=49 hi=0 lo=9901 (10 ns ticks)
+mode=0 CCR=50 rawHigh=50 hi=0 lo=9900 (10 ns ticks)
+mode=0 CCR=51 rawHigh=51 hi=1 lo=9899 (10 ns ticks)
+mode=0 CCR=9949 rawHigh=9949 hi=9899 lo=1 (10 ns ticks)
+mode=0 CCR=9950 rawHigh=9950 hi=9900 lo=0 (10 ns ticks)
+mode=0 CCR=9951 rawHigh=9951 hi=9901 lo=0 (10 ns ticks)
+mode=1 CCR=49 rawHigh=49 hi=0 lo=9901 (10 ns ticks)
+mode=1 CCR=50 rawHigh=50 hi=0 lo=9900 (10 ns ticks)
+mode=1 CCR=51 rawHigh=51 hi=1 lo=9899 (10 ns ticks)
+mode=1 CCR=9949 rawHigh=9949 hi=9899 lo=1 (10 ns ticks)
+mode=1 CCR=9950 rawHigh=9950 hi=9900 lo=0 (10 ns ticks)
+mode=1 CCR=9951 rawHigh=9951 hi=9901 lo=0 (10 ns ticks)
+mode=2 CCR=24 rawHigh=48 hi=0 lo=9902 (10 ns ticks)
+mode=2 CCR=25 rawHigh=50 hi=0 lo=9900 (10 ns ticks)
+mode=2 CCR=26 rawHigh=52 hi=2 lo=9898 (10 ns ticks)
+mode=2 CCR=4974 rawHigh=9948 hi=9898 lo=2 (10 ns ticks)
+mode=2 CCR=4975 rawHigh=9950 hi=9900 lo=0 (10 ns ticks)
+mode=2 CCR=4976 rawHigh=9952 hi=9902 lo=0 (10 ns ticks)
+mode=0 CCR=200 rawHigh=200 hi=150 lo=9750 (10 ns ticks)
+mode=0 CCR=5000 rawHigh=5000 hi=4950 lo=4950 (10 ns ticks)
+mode=0 CCR=9800 rawHigh=9800 hi=9750 lo=150 (10 ns ticks)
+mode=2 CCR=100 rawHigh=200 hi=150 lo=9750 (10 ns ticks)
+mode=2 CCR=2500 rawHigh=5000 hi=4950 lo=4950 (10 ns ticks)
+mode=2 CCR=4900 rawHigh=9800 hi=9750 lo=150 (10 ns ticks)
+six-step async rectification CCR_U=0 U high=0 ticks, V low held, W open; all-off command preserved RUN
+six-step async rectification CCR_U=200 U high=150 ticks, V low held, W open; all-off command preserved RUN
+six-step async rectification CCR_U=9800 U high=9750 ticks, V low held, W open; all-off command preserved RUN
+PASS all steady bridge pulse widths
+tb_pwm_config_commutation_limits.sv:220: $finish called at 2601236000 (1ps)

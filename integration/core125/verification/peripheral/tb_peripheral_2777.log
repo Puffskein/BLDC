@@ -1,0 +1,8 @@
+PASS boot, protected START, CFG, masked Hall, SET_PHASE and logical outputs
+PASS K=5000->3750 at frame boundary, 2 x 10000 clocks, freeze, busy and IRQ
+PASS atomic SNAP, 120-tick speed, old clear protection and phase recovery
+PASS stopped-clock Break cancels pending config, clear and restart interlock
+PASS simultaneous outstanding mailboxes; STOP drain, rejects and link reuse
+ICB accepted=336 responded=336 cancelled=0 motor CFG=6 CMD=19 SNAP=12
+PASS peripheral offset_ps=2777 frames=2
+sim/tb_peripheral.sv:135: $finish called at 250057556 (1ps)

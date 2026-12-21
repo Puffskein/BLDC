@@ -1,0 +1,12 @@
+// Fixture pin assignment taken from the existing Primer25K project.
+// The board oscillator is 50 MHz; this fixture is NOT for board download.
+IO_LOC "clk_motor_i" E2;
+IO_LOC "rst_motor_ni" H11;
+IO_LOC "shift_i" E11;
+IO_LOC "serial_i" E10;
+IO_LOC "observe_o" H5;
+IO_PORT "clk_motor_i" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "rst_motor_ni" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "shift_i" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "serial_i" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "observe_o" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;

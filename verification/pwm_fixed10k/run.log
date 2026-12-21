@@ -1,3 +1,3 @@
 VCD info: dumpfile pwm_fixed10k.vcd opened for output.
 PASS: 10 kHz frames=58 measured_six_output_edge_intervals=108; 10000 clocks per frame
-sim/tb_pwm_fixed10k.sv:187: $finish called at 6341992000 (1ps)
+sim/tb_pwm_fixed10k.sv:189: $finish called at 6342012000 (1ps)

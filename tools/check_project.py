@@ -9,7 +9,14 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = (
+    "verification/pll_pwm/fault/summary.json",
+    "verification/pll_pwm/vendor/summary.json",
+    "verification/pll_pwm/timing/summary.json",
+    "verification/core/sim/summary.json",
+    "verification/core/timing/100/summary.json",
+    "verification/core/timing/120/summary.json",
     "verification/pwm_fixed10k/summary.json",
+    "verification/pwm_conflicts/summary.json",
     "verification/cdc/summary.json",
     "verification/timer/summary.json",
     "verification/timer/integration_summary.json",

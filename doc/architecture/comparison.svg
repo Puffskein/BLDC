@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="870" viewBox="0 0 1600 870" role="img">
+  <title>对照 · 关键通路</title>
+  <style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}a:hover text{text-decoration:underline}a{cursor:pointer}</style>
+  <defs>
+    <marker id="head0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 L 2.2 5 Z" fill="#456074" />
+    </marker>
+    <marker id="head1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 L 2.2 5 Z" fill="#5944A1" />
+    </marker>
+    <marker id="head2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 L 2.2 5 Z" fill="#006B63" />
+    </marker>
+    <marker id="head3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 L 2.2 5 Z" fill="#C6D4DC" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="870" fill="#F5F8FB" />
+  <rect x="0" y="0" width="1600" height="116" rx="0" fill="#102E46" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="48" y="44.57" fill="#8EDAC7" text-anchor="start" font-size="19" font-weight="700">BLDC      /      TANG PRIMER 25K                                     18 MHz   ⇄   100 MHz</text>
+  <text x="46" y="93.46" fill="#FFFFFF" text-anchor="start" font-size="36" font-weight="700">同一条控制通路，目标和现在差在哪里？</text>
+  <text x="1552" y="64.61" fill="#D8E6F1" text-anchor="end" font-size="22" font-weight="400">实线框  已有代码    ·    虚线框  待实现</text>
+  <text x="45" y="175.73" fill="#006B63" text-anchor="start" font-size="31" font-weight="700">目标</text>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="166" y="173.65" fill="#112F43" text-anchor="start" font-size="25" font-weight="700">CPU 下发配置和换相命令，硬件生成固定 10 kHz 载波</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <rect x="45" y="207" width="270" height="122" rx="13" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="180.0" y="257.0" fill="#155896" text-anchor="middle" font-size="26" font-weight="700">E203 / ICB</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="180.0" y="295.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">18 MHz · 固件换相</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="355" y="207" width="270" height="122" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="490.0" y="257.0" fill="#9A5009" text-anchor="middle" font-size="26" font-weight="700">bldc_regs</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="490.0" y="295.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">影子、冻结与提交</text>
+  </a>
+  <polyline points="315,268 355,268" fill="none" stroke="#456074" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <rect x="665" y="207" width="270" height="122" rx="13" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <text x="800.0" y="257.0" fill="#5944A1" text-anchor="middle" font-size="26" font-weight="700">bldc_cdc</text>
+  </a>
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <text x="800.0" y="295.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">103 位配置与握手</text>
+  </a>
+  <polyline points="625,268 665,268" fill="none" stroke="#456074" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <rect x="975" y="207" width="270" height="122" rx="13" fill="#E5F6F1" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1110.0" y="257.0" fill="#006B63" text-anchor="middle" font-size="26" font-weight="700">bldc_core</text>
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1110.0" y="295.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">100 MHz · PWM</text>
+  </a>
+  <polyline points="935,268 975,268" fill="none" stroke="#456074" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="1285" y="207" width="270" height="122" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="1420.0" y="257.0" fill="#9A5009" text-anchor="middle" font-size="26" font-weight="700">bldc_board_io</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="1420.0" y="295.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">六路驱动与板级极性</text>
+  </a>
+  <polyline points="1245,268 1285,268" fill="none" stroke="#456074" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="1110,329 1110,388 890,388" fill="none" stroke="#5944A1" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head1)" marker-start="none" />
+  <a href="../BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_信号与时钟域表.md</title>
+    <rect x="380" y="357" width="510" height="62" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_信号与时钟域表.md</title>
+    <text x="635.0" y="396.3" fill="#5944A1" text-anchor="middle" font-size="24" font-weight="700">IRQ 电平同步 → PLIC → CPU</text>
+  </a>
+  <polyline points="380,388 180,388 180,329" fill="none" stroke="#5944A1" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head1)" marker-start="none" />
+  <polyline points="1420,329 1420,388 1200,388 1200,329" fill="none" stroke="#006B63" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head2)" marker-start="none" />
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="1331" y="424.92" fill="#006B63" text-anchor="middle" font-size="20" font-weight="700">Hall / Break</text>
+  </a>
+  <polyline points="45,451 1555,451" fill="none" stroke="#C6D4DC" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none" marker-end="none" marker-start="none" />
+  <text x="45" y="503.73" fill="#155896" text-anchor="start" font-size="31" font-weight="700">当前</text>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="166" y="501.65" fill="#112F43" text-anchor="start" font-size="25" font-weight="700">CPU、CDC、Core 分开验证，仿真平台直接驱动 Core</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <rect x="45" y="537" width="270" height="122" rx="13" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="180.0" y="587.0" fill="#155896" text-anchor="middle" font-size="26" font-weight="700">E203 / ICB</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="180.0" y="625.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">O13 仍返回错误</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="355" y="537" width="270" height="122" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="490.0" y="587.0" fill="#9A5009" text-anchor="middle" font-size="26" font-weight="700">缺外设封装</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="490.0" y="625.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">bldc_icb 与寄存器</text>
+  </a>
+  <text x="335" y="608.73" fill="#6B8494" text-anchor="middle" font-size="31" font-weight="700">×</text>
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <rect x="665" y="537" width="270" height="122" rx="13" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <text x="800.0" y="587.0" fill="#5944A1" text-anchor="middle" font-size="26" font-weight="700">bldc_cdc</text>
+  </a>
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <text x="800.0" y="625.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">默认 122 位旧配置</text>
+  </a>
+  <text x="645" y="608.73" fill="#6B8494" text-anchor="middle" font-size="31" font-weight="700">×</text>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <rect x="975" y="537" width="270" height="122" rx="13" fill="#E5F6F1" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1110.0" y="587.0" fill="#006B63" text-anchor="middle" font-size="26" font-weight="700">bldc_core</text>
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1110.0" y="625.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">103 位 · 逻辑输出</text>
+  </a>
+  <text x="955" y="608.73" fill="#6B8494" text-anchor="middle" font-size="31" font-weight="700">×</text>
+  <a href="../BLDC_100MHz%E4%B8%8E10kHz_PWM%E5%8F%8A%E9%87%87%E6%A0%B7%E8%AE%A1%E5%88%92.md" target="_blank">
+    <title>doc\BLDC_100MHz与10kHz_PWM及采样计划.md</title>
+    <rect x="1285" y="537" width="270" height="122" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_100MHz%E4%B8%8E10kHz_PWM%E5%8F%8A%E9%87%87%E6%A0%B7%E8%AE%A1%E5%88%92.md" target="_blank">
+    <title>doc\BLDC_100MHz与10kHz_PWM及采样计划.md</title>
+    <text x="1420.0" y="587.0" fill="#9A5009" text-anchor="middle" font-size="26" font-weight="700">缺板级接线</text>
+  </a>
+  <a href="../BLDC_100MHz%E4%B8%8E10kHz_PWM%E5%8F%8A%E9%87%87%E6%A0%B7%E8%AE%A1%E5%88%92.md" target="_blank">
+    <title>doc\BLDC_100MHz与10kHz_PWM及采样计划.md</title>
+    <text x="1420.0" y="625.27" fill="#112F43" text-anchor="middle" font-size="21" font-weight="400">100 MHz 与电机 IO</text>
+  </a>
+  <text x="1265" y="608.73" fill="#6B8494" text-anchor="middle" font-size="31" font-weight="700">×</text>
+  <text x="45" y="718.65" fill="#006B63" text-anchor="start" font-size="25" font-weight="700">Core 内部已接通</text>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="305" y="718.3" fill="#112F43" text-anchor="start" font-size="24" font-weight="700">Hall 采样与命令校验 → 固定载波计数 / 比较 → 三组死区 → 六路逻辑输出</text>
+  </a>
+  <rect x="45" y="762" width="1510" height="78" rx="12" fill="#102E46" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="74" y="808.96" fill="#8EDAC7" text-anchor="start" font-size="23" font-weight="700">接入要点</text>
+  <a href="../BLDC_Core%E4%B8%8EHall%E8%81%94%E8%B0%83.md" target="_blank">
+    <title>doc\BLDC_Core与Hall联调.md</title>
+    <text x="237" y="808.96" fill="#FFFFFF" text-anchor="start" font-size="23" font-weight="400">CDC 改用 103 位配置并重排字段。IRQ 另接 PLIC，Break 直接关断，不等待软件命令。</text>
+  </a>
+</svg>

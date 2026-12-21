@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+  <Template>FPGA</Template><Version>5</Version>
+  <Device name="GW5A-25A" pn="GW5A-LV25MG121NC1/I0">gw5a25a-002</Device>
+  <FileList>
+    <File path="../rtl/bldc_pwm.sv" type="file.verilog" enable="1"/>
+    <File path="../rtl/bldc_deadtime.sv" type="file.verilog" enable="1"/>
+    <File path="../rtl/bldc_pwm_10khz.sv" type="file.verilog" enable="1"/>
+    <File path="../rtl/bldc_hall.sv" type="file.verilog" enable="1"/>
+    <File path="../rtl/bldc_speed.sv" type="file.verilog" enable="1"/>
+    <File path="../rtl/bldc_irq.sv" type="file.verilog" enable="1"/>
+    <File path="../rtl/bldc_core.sv" type="file.verilog" enable="1"/>
+    <File path="bldc_core_timing_top.sv" type="file.verilog" enable="1"/>
+    <File path="timer_pnr.cst" type="file.cst" enable="1"/>
+    <File path="timer_pnr.sdc" type="file.sdc" enable="1"/>
+  </FileList>
+</Project>

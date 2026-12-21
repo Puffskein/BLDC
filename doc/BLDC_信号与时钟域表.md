@@ -1,5 +1,7 @@
 # BLDC 基础版信号与时钟域表
 
+> 2026-12-13 已实现 [Core 与 Hall 单时钟联调](BLDC_Core与Hall联调.md)。固定载波使用 K，默认传输包为 103 bit。下文保留通用 PSC/ARR 接口和总线侧设计。两套配置包需按目标模块分别连接。
+
 版本：V0.3总体基线，含V0.4 CDC与V0.5 timer/PWM增量。更新日期：2026-12-10。**采用固件六步换相、三份配置、单在途无FIFO**。
 
 本表记录总体连接与时序契约，不是完整已实现网表。已交付[V0.4独立CDC](BLDC_CDC协议与验证.md)及[V0.5 timer/PWM](BLDC_timer测试报告.md)，包括真实CDC消费者局部联动。已确定规则D01~D22、待确认项T01~T12及端口全集以[模块接口表](BLDC_模块接口表.md)为准；选择理由见[方案与取舍表](BLDC_方案与取舍表.md)，任务进度见[执行清单](BLDC_基础版执行清单.md)。
@@ -83,13 +85,15 @@ W1C分两类：CFG_DONE/CFG_REJECT在B域本地清；IRQ_PENDING/FAULT经S04送M
 
 ## 3. 电机域内部连接
 
+> 当前固定 10 kHz 版本只接入 S14 的合法码掩码。S25 至 S27 使用同步后的样本，单拍变化也会发布。表内涉及 Hall 滤波或稳定判定的内容保留作待评审草案。
+
 | ID | 信号 | 位宽 | 产生→使用 | 语义 |
 |---|---|---|---|---|
 | S10 | cfg_apply | 1 | core→timer/pwm/hall/deadtime | 沿前由pending、校验通过、update_slot决定，同沿整组装入；STOP取消 |
 | S11 | psc/arr/align_next | 16/16/2 | core→timer | 新计时参数 |
 | S12 | ccr_u/v/w_next、sync_rect_next | 17×3/1 | core→pwm | 新比较值和停机配置的调制策略 |
 | S13 | dead_ticks_next | DT_W | core→deadtime×3 | 三桥臂使用同一死区设置，各自有独立等待状态 |
-| S14 | hall_filter/valid_mask_next | 16/8 | core→hall | 滤波时间与实际有效码集合 |
+| S14 | valid_mask_next | 8 | core→hall | 有效码集合 |
 | S15 | run、stop | 各1 | core→timer/pwm/输出控制 | run为状态；stop优先取消装入并关闭PWM请求，core撤run并等待显式新START |
 | S16 | count/count_down/count_step | 16/1/1 | timer→pwm/验证 | count_step为沿前组合使能，不是时钟；计数/方向不再送快照 |
 | S17 | arr_active/align_active | 16/2 | timer→pwm/验证 | 唯一活动字段所有者是timer，不送快照 |
@@ -100,9 +104,9 @@ W1C分两类：CFG_DONE/CFG_REJECT在B域本地清；IRQ_PENDING/FAULT经S04送M
 | S22 | hi_drive/lo_drive | 各3 | deadtime×3→core许可 | 尚未做板级极性翻转 |
 | S23 | idle[2:0]/bad_req[2:0] | 各3 | deadtime×3→core/break | 全部idle用于STOP完成；非法请求汇总保护 |
 | S24 | kill | 1 | core安全状态→deadtime×3 | 清除旧输出/旧等待；即时关断另由最终许可覆盖 |
-| S25 | hall_state/sample_valid/code_valid | 3/1/1 | hall→core/break/快照 | 稳定采样与编码合法分开 |
+| S25 | hall_state/sample_valid/code_valid | 3/1/1 | hall→core/break/快照 | 同步采样与编码合法分开 |
 | S26 | hall_update_evt/hall_seq | 1/16 | hall→irq/core/快照 | 固件通知及SET_PHASE关联信息 |
-| S27 | hall_invalid | 1 | hall→break | 只有稳定不在合法集合时置位；运行状态下触发保护 |
+| S27 | hall_invalid | 1 | hall→break | 同步样本不在合法集合时置位，运行中单拍非法也触发保护 |
 | S28 | sw_fault_set/fault_clear | 1/4 | core→break | 严重软件判定及清除请求 |
 | S29 | fault_latched/fault_new_evt | 各4 | break→core/irq/快照 | 锁存原因及新故障事件 |
 | S30 | trip/drive_allow | 各1 | break→core输出许可 | 专用异步置位关断已选；不依赖M时钟，受控释放，持续故障不可清除放行 |

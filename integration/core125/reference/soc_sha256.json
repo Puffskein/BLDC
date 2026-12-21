@@ -1,0 +1,10 @@
+{
+  "soc/e203_bldc/rtl/bldc/bldc_core.sv": "6d83b1fa76434d8af58f8012df807872efdaca98ca42d182a81c980ec1aaf3bc",
+  "soc/e203_bldc/rtl/bldc/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+  "soc/e203_bldc/rtl/bldc/bldc_defs.svh": "412d65d916ca5472d1c292e55d65007ee67e1f31b1e3708d673dbd48fceb3733",
+  "soc/e203_bldc/rtl/bldc/bldc_hall.sv": "4fd75f663f855636214500f7f8a0f27d79a6e21ecc23e1d7d0004e619e43aa54",
+  "soc/e203_bldc/rtl/bldc/bldc_irq.sv": "7f9286dd04196ecbd5f0483e49bc93afabe5777b589be3da2f717fe506eebf7b",
+  "soc/e203_bldc/rtl/bldc/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+  "soc/e203_bldc/rtl/bldc/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+  "soc/e203_bldc/rtl/bldc/bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7"
+}

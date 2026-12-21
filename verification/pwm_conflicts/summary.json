@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "ports": [
+    "clk_motor_i",
+    "rst_motor_ni",
+    "start_i",
+    "stop_i",
+    "break_async_i",
+    "clear_trip_i",
+    "cfg_valid_i",
+    "rate_code_i",
+    "align_i",
+    "ccr_u_i",
+    "ccr_v_i",
+    "ccr_w_i",
+    "dead_ticks_i",
+    "sync_rect_i",
+    "phase_cmd_i"
+  ],
+  "coverage": {
+    "pairs": 105,
+    "diagonal": 15,
+    "orders": 225,
+    "controls": 192,
+    "checked_edges": 103154,
+    "commits": 8559,
+    "rejects": 32701,
+    "frames": 82,
+    "adjacent_cfg": {
+      "accepted": 216,
+      "rejected": 0,
+      "blocked": 24
+    }
+  },
+  "sha256": {
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "rtl/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+    "sim/tb_pwm_trip_conflicts.sv": "566d3eda79de0cbd6087fcf7ab74e816184c26ff51bccf4365dbab5d7ca4f98b",
+    "sim/tb_pwm_input_matrix.sv": "c4844277400eca08188a13b592970b93cbe85675ba034d9447b87b4484586f50",
+    "sim/run_pwm_conflicts.py": "ac227bf5d8a5f48e653aa673d6ceed891942176d5e4f9d4b0c72de5c754442e5"
+  },
+  "evidence_sha256": {
+    "trip.log": "a804542a356aa833b45423ae06938d65813598b09fa09a8d8ce25878d73ad7c6",
+    "matrix.log": "3a7eaa9213350f92cced2d2f797996efbe8346b0bc98f1e598ecc1c6f13477f7",
+    "before_tb_bldc_core.log": "49b22b50af8285d873a46fdf257946063ba2944e54479823769df8ae7810ba1f",
+    "before_tb_pwm_trip_conflicts.log": "faf2067b041c357df143cd09bae5215cc1e60c31dbca1be000a154cce113363e"
+  }
+}

@@ -1,0 +1,13 @@
+// Timing fixture only. E2 oscillator, H11 button. No motor pins.
+IO_LOC "clk50_i" E2;
+IO_LOC "reset_btn" H11;
+IO_LOC "shift_i" E11;
+IO_LOC "serial_i" E10;
+IO_LOC "observe_o" H5;
+IO_LOC "rtc_o" C3;
+IO_PORT "clk50_i" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "reset_btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_PORT "shift_i" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "serial_i" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "observe_o" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_PORT "rtc_o" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;

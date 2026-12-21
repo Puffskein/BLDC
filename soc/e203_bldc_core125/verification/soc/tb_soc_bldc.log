@@ -1,0 +1,13 @@
+loading firmware from simulator
+
+claim40=1 hall=001 pending=0001 t=2296379000
+claim40=2 hall=011 pending=0002 t=2315046000
+claim40=3 hall=010 pending=0002 t=2336769000
+claim40=4 hall=110 pending=0003 t=2397991000
+claim40=5 hall=100 pending=0002 t=2420880000
+claim40=6 hall=101 pending=0002 t=2443770000
+claim40=7 hall=001 pending=0003 t=2497770000
+claim40=8 hall=001 pending=0004 t=2520826000
+PASS: E203 BLDC CPU UART=BLDC_OK O13=233 traps=8 claims=8 completes=8 frames=3 Hall=6 phases=7 sectors=111111 max_phase_ticks=1009 Break=1 WFI=1
+sim/tb_soc_bldc.sv:123: $finish called at 3348332342 (1ps)
+BLDC_OK

@@ -1,0 +1,10 @@
+Test tb_pwm_trip_conflicts
+RTL SHA256 d07467b397cfad5c624b3755fb63a535a31ba1bb262a01a5f6820d6f5559fad3
+
+FAIL R1 trip=0 running=0 gates=000000
+FAIL R2 trip=0 running=0 gates=000000
+FAIL R3 trip=0 running=0 gates=000000
+FAIL R4 trip=0 running=0 gates=000000
+FATAL: tb_pwm_trip_conflicts.sv:82: 4 failed rearm scenarios
+       Time: 577000  Scope: tb_pwm_trip_conflicts
+exit=1

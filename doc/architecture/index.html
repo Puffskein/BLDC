@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLDC · 目标与当前架构</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fb;color:#112f43;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1700px;margin:auto;padding:18px 2vw}
+header,nav,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:22px;margin:0}nav{justify-content:flex-start;gap:6px}
+a{color:#155896;font-weight:600;text-underline-offset:3px}
+button{font:inherit;font-weight:600;cursor:pointer;color:#112f43;border:1px solid #c4d5e0;background:white;padding:8px 14px;border-radius:8px}
+button[aria-pressed="true"]{background:#006b63;border-color:#006b63;color:white}
+button:hover{outline:2px solid #9dc2b8}button:focus-visible{outline:3px solid #a24e08}
+#view{overflow:auto;margin:16px 0;border:1px solid #c4d5e0;border-radius:10px;height:auto;max-height:81vh}
+object{display:block;width:100%;min-width:920px}
+footer{color:#456074;font-size:14px}footer nav{gap:16px}
+</style>
+<main>
+<header>
+<h1>BLDC / 目标与当前架构</h1>
+<nav id="choose" aria-label="切换视图">
+<button data-id="comparison">对照总览</button>
+<button data-id="target">目标框图</button>
+<button data-id="current">当前框图</button>
+<button data-id="tree_target">目标例化树</button>
+<button data-id="tree_current">当前例化树</button>
+</nav>
+<nav><button id="zoom" aria-pressed="false">原始尺寸</button><a id="full" target="_blank" href="comparison.svg">打开 SVG</a></nav>
+</header>
+<div id="view"><object id="fig" type="image/svg+xml" data="comparison.svg" aria-label="对照总览"></object></div>
+<footer><span>同一位置对比目标和当前接线。点击图内模块名可访问本地源码或说明。</span>
+<nav><a href="BLDC_blocks.drawio" download>下载框图源文件</a><a href="BLDC_hierarchy.drawio" download>下载例化树源文件</a><a href="../BLDC_目标与当前架构.md">读图说明</a></nav></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), fig=$('fig'), view=$('view');
+const buttons=[...document.querySelectorAll('#choose button')];
+let active='comparison', large=false;
+function size(){
+  const width=active.startsWith('tree')?2820:(active==='comparison'?1600:2220);
+  fig.style.width=large?width+'px':'100%';
+  fig.style.aspectRatio=width+' / '+(width===2820?2268:(width===1600?870:1240));
+  $('zoom').setAttribute('aria-pressed',String(large));
+}
+function show(){
+  const selected=buttons.find(b=>b.dataset.id===location.hash.slice(1))||buttons[0];
+  const next=selected.dataset.id;
+  if(active.startsWith('tree')!==next.startsWith('tree')||next==='comparison'){view.scrollTop=0;view.scrollLeft=0}
+  active=next;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+  fig.setAttribute('aria-label',selected.textContent);
+  if(fig.getAttribute('data')!==active+'.svg')fig.setAttribute('data',active+'.svg');
+  $('full').href=active+'.svg';
+  size();
+}
+buttons.forEach(b=>b.onclick=()=>location.hash=b.dataset.id);
+$('zoom').onclick=()=>{large=!large;size()};
+window.addEventListener('hashchange',show);show();
+</script>
+</html>

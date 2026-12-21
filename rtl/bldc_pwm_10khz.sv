@@ -18,7 +18,8 @@ module bldc_pwm_10khz #(parameter integer DT_W = 12) (
     output reg  [15:0] count_o,
     output reg  count_down_o, period_evt_o,
     output wire count_step_o,
-    output wire [2:0] pwm_raw_o, hi_drive_o, lo_drive_o
+    output wire [2:0] pwm_raw_o, hi_drive_o, lo_drive_o,
+    output wire release_done_o  // release synchronized; trip may still be latched
 );
     localparam [1:0] RIGHT = 2'd1, CENTER = 2'd2;
     localparam [12:0] MODULUS = 13'd5000;
@@ -31,8 +32,16 @@ module bldc_pwm_10khz #(parameter integer DT_W = 12) (
         else release_q <= {release_q[0], 1'b1};
     end
     wire released_n = release_q[1];
-    reg armed_q, run_q, previous_start_q, configured_q;
+    assign release_done_o = released_n;
+    reg armed_q, run_q, previous_start_q, previous_clear_q, configured_q;
     wire start_cfg_ok;
+    // Sample even while tripped, including the two release clocks. A CLEAR
+    // held across reset/Break or rejected alongside START must not retry.
+    // A fresh pulse on the first eligible clock must still be recognized.
+    always @(posedge clk_motor_i or negedge rst_motor_ni)
+        if (!rst_motor_ni) previous_clear_q <= 1'b1;
+        else previous_clear_q <= clear_trip_i;
+
     always @(posedge clk_motor_i or negedge released_n) begin
         if (!released_n) begin
             armed_q <= 0;
@@ -40,7 +49,8 @@ module bldc_pwm_10khz #(parameter integer DT_W = 12) (
             previous_start_q <= 1;
         end else begin
             previous_start_q <= start_i;
-            if (clear_trip_i && !start_i && !run_q) armed_q <= 1;
+            // Core keeps its fault stop asserted during a qualified clear.
+            if (clear_trip_i && !previous_clear_q && !start_i && !run_q) armed_q <= 1;
             if (stop_i) run_q <= 0;
             else if (armed_q && start_cfg_ok && start_i && !previous_start_q)
                 run_q <= 1;

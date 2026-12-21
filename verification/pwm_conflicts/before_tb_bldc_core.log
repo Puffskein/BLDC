@@ -1,0 +1,9 @@
+Test tb_bldc_core
+RTL SHA256 bcb8f46a0bc0b9687f4d4511dd52f0681523e2b2b5507aef96eb8082b5945b87
+
+PASS boot, config guard, frozen snapshot, W1C and stale START
+PASS two 10000-tick periods, atomic K=5000->3750, six gates and IRQ set priority
+PASS simultaneous Hall/SET_PHASE, invalid Hall, non-extending timeout
+FATAL: tb_bldc_core.sv:109: E4 wrong gates during phase change: action=110100 got=001010 expected=000000
+       Time: 202506000  Scope: tb_bldc_core.swap_on_expiry
+exit=1

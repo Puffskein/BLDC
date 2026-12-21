@@ -1,0 +1,396 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2220" height="1240" viewBox="0 0 2220 1240" role="img">
+  <title>当前 · 电机外设结构</title>
+  <style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}a:hover text{text-decoration:underline}a{cursor:pointer}</style>
+  <defs>
+    <marker id="head0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 L 2.2 5 Z" fill="#006B63" />
+    </marker>
+    <marker id="head1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 L 2.2 5 Z" fill="#A43435" />
+    </marker>
+    <marker id="head2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 L 2.2 5 Z" fill="#456074" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="2220" height="1240" fill="#F5F8FB" />
+  <rect x="0" y="0" width="2220" height="116" rx="0" fill="#102E46" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="48" y="44.57" fill="#8EDAC7" text-anchor="start" font-size="19" font-weight="700">BLDC     /     TANG PRIMER 25K      •      02   CURRENT</text>
+  <text x="46" y="93.46" fill="#FFFFFF" text-anchor="start" font-size="36" font-weight="700">当前架构   /   三组 RTL 分别验证，尚未接成系统</text>
+  <text x="2172" y="64.61" fill="#D8E6F1" text-anchor="end" font-size="22" font-weight="400">实线框为已有代码     ·     灰框为缺口或测试接口     ·     未接通的位置留白</text>
+  <rect x="48" y="137" width="2124" height="62" rx="12" fill="#FFFFFF" stroke="#D0DFE8" stroke-width="2" stroke-dasharray="none" />
+  <text x="70" y="175.61" fill="#112F43" text-anchor="start" font-size="22" font-weight="700">时钟与复位</text>
+  <a href="../../soc/e203/rtl/boards/primer25k/clk_unit.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\clk_unit.v</title>
+    <text x="245" y="175.61" fill="#155896" text-anchor="start" font-size="22" font-weight="700">50 MHz 晶振 → clk_unit → 18 MHz CPU / ICB、RTC</text>
+  </a>
+  <a href="../../soc/e203/rtl/boards/primer25k/clk_unit.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\clk_unit.v</title>
+    <text x="919" y="175.61" fill="#9A5009" text-anchor="start" font-size="22" font-weight="700">当前 PLL 仅启用 CLKOUT0，未输出 100 MHz</text>
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="2140" y="175.27" fill="#006B63" text-anchor="end" font-size="21" font-weight="700">仿真提供 10 ns 时钟</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="470" y="268.65" fill="#9A5009" text-anchor="start" font-size="25" font-weight="700">缺少 ICB 外设封装</text>
+  </a>
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <text x="840" y="268.65" fill="#5944A1" text-anchor="start" font-size="25" font-weight="700">独立跨域模块</text>
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1210" y="268.65" fill="#006B63" text-anchor="start" font-size="25" font-weight="700">独立电机控制核</text>
+  </a>
+  <a href="../BLDC_Core%E4%B8%8EHall%E8%81%94%E8%B0%83.md" target="_blank">
+    <title>doc\BLDC_Core与Hall联调.md</title>
+    <text x="1780" y="266.92" fill="#006B63" text-anchor="end" font-size="20" font-weight="400">已做单时钟联调</text>
+  </a>
+  <a href="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\e203_primer25k_top.v</title>
+    <text x="48" y="268.65" fill="#155896" text-anchor="start" font-size="25" font-weight="700">E203   /   18 MHz</text>
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="1865" y="268.65" fill="#456074" text-anchor="start" font-size="25" font-weight="700">测试平台</text>
+  </a>
+  <rect x="48" y="300" width="349" height="674" rx="14" fill="#EAF3FF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  <a href="../../soc/e203/rtl/core/e203_subsys_main.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_main.v</title>
+    <text x="222.5" y="347.65" fill="#155896" text-anchor="middle" font-size="25" font-weight="700">e203_subsys_main</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_cpu_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_cpu_top.v</title>
+    <rect x="71" y="378" width="303" height="111" rx="13" fill="#FFFFFF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_cpu_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_cpu_top.v</title>
+    <text x="222.5" y="426.46" fill="#155896" text-anchor="middle" font-size="23" font-weight="700">e203_cpu_top</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_cpu_top.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_cpu_top.v</title>
+    <text x="222.5" y="455.07" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">CPU  ·  运行启动测试</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <rect x="71" y="519" width="303" height="119" rx="13" fill="#FFFFFF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="222.5" y="555.46" fill="#155896" text-anchor="middle" font-size="23" font-weight="700">e203_subsys_perips</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="222.5" y="585.07" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">ICB 译码与访问响应</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_perips.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_perips.v</title>
+    <text x="222.5" y="616.07" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">O13 访问返回错误</text>
+  </a>
+  <a href="../../soc/e203/firmware/base/src/main.c" target="_blank">
+    <title>soc\e203\firmware\base\src\main.c</title>
+    <rect x="71" y="668" width="303" height="142" rx="13" fill="#FBFDFF" stroke="#C0D0DA" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/firmware/base/src/main.c" target="_blank">
+    <title>soc\e203\firmware\base\src\main.c</title>
+    <text x="222.5" y="714.96" fill="#112F43" text-anchor="middle" font-size="23" font-weight="700">当前 main.c</text>
+  </a>
+  <a href="../../soc/e203/firmware/base/src/main.c" target="_blank">
+    <title>soc\e203\firmware\base\src\main.c</title>
+    <text x="222.5" y="745.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">UART、CLINT、WFI</text>
+  </a>
+  <a href="../../soc/e203/firmware/base/src/main.c" target="_blank">
+    <title>soc\e203\firmware\base\src\main.c</title>
+    <text x="222.5" y="777.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">没有电机程序</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_plic.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_plic.v</title>
+    <rect x="71" y="840" width="303" height="106" rx="13" fill="#FFFFFF" stroke="#7BA9D6" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_plic.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_plic.v</title>
+    <text x="222.5" y="885.96" fill="#155896" text-anchor="middle" font-size="23" font-weight="700">e203_subsys_plic</text>
+  </a>
+  <a href="../../soc/e203/rtl/core/e203_subsys_plic.v" target="_blank">
+    <title>soc\e203\rtl\core\e203_subsys_plic.v</title>
+    <text x="222.5" y="914.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">未分配电机 IRQ</text>
+  </a>
+  <rect x="470" y="300" width="293" height="674" rx="14" fill="#F4F6F8" stroke="#A4B4C2" stroke-width="2" stroke-dasharray="10 7" />
+  <text x="616.5" y="348.0" fill="#456074" text-anchor="start" font-size="26" font-weight="700">待实现</text>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="489" y="390" width="255" height="108" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="616.5" y="436.96" fill="#9A5009" text-anchor="middle" font-size="23" font-weight="700">bldc_icb</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="616.5" y="465.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">连接外设与 SoC</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="489" y="528" width="255" height="108" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="616.5" y="574.96" fill="#9A5009" text-anchor="middle" font-size="23" font-weight="700">bldc_regs</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="616.5" y="603.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">影子、冻结、提交序号</text>
+  </a>
+  <a href="../BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_信号与时钟域表.md</title>
+    <rect x="489" y="666" width="255" height="108" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_信号与时钟域表.md</title>
+    <text x="616.5" y="712.96" fill="#9A5009" text-anchor="middle" font-size="23" font-weight="700">IRQ 回传</text>
+  </a>
+  <a href="../BLDC_%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%97%B6%E9%92%9F%E5%9F%9F%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_信号与时钟域表.md</title>
+    <text x="616.5" y="741.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">同步后接入 PLIC</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <rect x="489" y="804" width="255" height="108" rx="13" fill="#FFF5E5" stroke="#C78836" stroke-width="2" stroke-dasharray="10 7" />
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="616.5" y="850.96" fill="#9A5009" text-anchor="middle" font-size="23" font-weight="700">换相固件</text>
+  </a>
+  <a href="../BLDC_%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A1%A8.md" target="_blank">
+    <title>doc\BLDC_模块接口表.md</title>
+    <text x="616.5" y="879.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">读快照、发命令</text>
+  </a>
+  <rect x="840" y="300" width="295" height="674" rx="14" fill="#F3F0FF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  <a href="../../rtl/bldc_cdc.sv" target="_blank">
+    <title>rtl\bldc_cdc.sv</title>
+    <text x="987.5" y="348.0" fill="#5944A1" text-anchor="middle" font-size="26" font-weight="700">bldc_cdc</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <rect x="860" y="390" width="255" height="104" rx="13" fill="#FFFFFF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="987.5" y="434.96" fill="#5944A1" text-anchor="middle" font-size="23" font-weight="700">①  配置邮箱</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="987.5" y="463.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">默认 122 bit · 旧包</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <rect x="860" y="524" width="255" height="104" rx="13" fill="#FFFFFF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="987.5" y="568.96" fill="#5944A1" text-anchor="middle" font-size="23" font-weight="700">②  命令邮箱</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="987.5" y="597.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">35 bit  →  结果 4 bit</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <rect x="860" y="658" width="255" height="104" rx="13" fill="#FFFFFF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="987.5" y="702.96" fill="#5944A1" text-anchor="middle" font-size="23" font-weight="700">③  快照邮箱</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_mailbox.sv" target="_blank">
+    <title>rtl\bldc_cdc_mailbox.sv</title>
+    <text x="987.5" y="731.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">请求  →  返回 48 bit</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <rect x="860" y="792" width="255" height="104" rx="13" fill="#FFFFFF" stroke="#A79AD9" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="987.5" y="836.96" fill="#5944A1" text-anchor="middle" font-size="23" font-weight="700">STOP 直通</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="987.5" y="865.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">独立 req / ack 同步</text>
+  </a>
+  <a href="../../rtl/bldc_cdc_sync.sv" target="_blank">
+    <title>rtl\bldc_cdc_sync.sv</title>
+    <text x="987.5" y="944.57" fill="#5944A1" text-anchor="middle" font-size="19" font-weight="700">复位同步  ·  link_up</text>
+  </a>
+  <rect x="1210" y="300" width="570" height="674" rx="14" fill="#E5F6F1" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1235" y="348.0" fill="#006B63" text-anchor="start" font-size="26" font-weight="700">bldc_core</text>
+  </a>
+  <a href="../../rtl/bldc_defs.svh" target="_blank">
+    <title>rtl\bldc_defs.svh</title>
+    <text x="1755" y="345.92" fill="#006B63" text-anchor="end" font-size="20" font-weight="700">100 MHz   /   CFG 103 bit</text>
+  </a>
+  <a href="../../rtl/bldc_hall.sv" target="_blank">
+    <title>rtl\bldc_hall.sv</title>
+    <rect x="1235" y="376" width="520" height="96" rx="13" fill="#FFFFFF" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_hall.sv" target="_blank">
+    <title>rtl\bldc_hall.sv</title>
+    <text x="1495.0" y="416.96" fill="#006B63" text-anchor="middle" font-size="23" font-weight="700">bldc_hall   ·   u_hall</text>
+  </a>
+  <a href="../../rtl/bldc_hall.sv" target="_blank">
+    <title>rtl\bldc_hall.sv</title>
+    <text x="1495.0" y="445.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">两级同步  /  合法码与序号  /  无滤波</text>
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <rect x="1235" y="502" width="520" height="94" rx="13" fill="#FFFFFF" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1495.0" y="541.96" fill="#006B63" text-anchor="middle" font-size="23" font-weight="700">命令仲裁与换相校验</text>
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1495.0" y="570.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">Core 内部逻辑  ·  故障锁存、快照、IRQ</text>
+  </a>
+  <polyline points="1495,472 1495,502" fill="none" stroke="#006B63" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="1495,596 1495,626" fill="none" stroke="#006B63" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <rect x="1235" y="626" width="520" height="292" rx="14" fill="#D0EEE5" stroke="#4D9C8E" stroke-width="2" stroke-dasharray="none" />
+  <a href="../../rtl/bldc_pwm_10khz.sv" target="_blank">
+    <title>rtl\bldc_pwm_10khz.sv</title>
+    <text x="1495" y="665.3" fill="#006B63" text-anchor="middle" font-size="24" font-weight="700">bldc_pwm_10khz   ·   u_pwm</text>
+  </a>
+  <a href="../../rtl/bldc_pwm_10khz.sv" target="_blank">
+    <title>rtl\bldc_pwm_10khz.sv</title>
+    <text x="1495" y="700.92" fill="#112F43" text-anchor="middle" font-size="20" font-weight="400">内置 16 位计数器   /   每帧 10,000 拍</text>
+  </a>
+  <a href="../../rtl/bldc_pwm.sv" target="_blank">
+    <title>rtl\bldc_pwm.sv</title>
+    <rect x="1255" y="720" width="480" height="59" rx="9" fill="#FFFFFF" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_pwm.sv" target="_blank">
+    <title>rtl\bldc_pwm.sv</title>
+    <text x="1495.0" y="756.42" fill="#006B63" text-anchor="middle" font-size="20" font-weight="700">bldc_pwm   ·   compare   /   三相比较与动作</text>
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <text x="1495" y="817.57" fill="#006B63" text-anchor="middle" font-size="19" font-weight="700">bldc_deadtime   ·   3 个独立桥臂</text>
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <rect x="1255" y="839" width="140" height="57" rx="9" fill="#FFFFFF" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <text x="1325.0" y="874.77" fill="#006B63" text-anchor="middle" font-size="21" font-weight="700">#1   U 相</text>
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <rect x="1425" y="839" width="140" height="57" rx="9" fill="#FFFFFF" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <text x="1495.0" y="874.77" fill="#006B63" text-anchor="middle" font-size="21" font-weight="700">#2   V 相</text>
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <rect x="1595" y="839" width="140" height="57" rx="9" fill="#FFFFFF" stroke="#61AD9D" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_deadtime.sv" target="_blank">
+    <title>rtl\bldc_deadtime.sv</title>
+    <text x="1665.0" y="874.77" fill="#006B63" text-anchor="middle" font-size="21" font-weight="700">#3   W 相</text>
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1495" y="951.92" fill="#006B63" text-anchor="middle" font-size="20" font-weight="700">输出许可   ·   hi_on_o[2:0]  +  lo_on_o[2:0]</text>
+  </a>
+  <rect x="1865" y="300" width="307" height="674" rx="14" fill="#F2F5F7" stroke="#A2B1BD" stroke-width="2" stroke-dasharray="none" />
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="2018.5" y="347.65" fill="#456074" text-anchor="middle" font-size="25" font-weight="700">tb_bldc_core</text>
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <rect x="1885" y="378" width="267" height="104" rx="13" fill="#FFFFFF" stroke="#C0D0DA" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="2018.5" y="422.96" fill="#112F43" text-anchor="middle" font-size="23" font-weight="700">Hall 三路输入</text>
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="2018.5" y="451.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">TB 驱动 hall[2:0]</text>
+  </a>
+  <a href="../../rtl/bldc_pwm_10khz.sv" target="_blank">
+    <title>rtl\bldc_pwm_10khz.sv</title>
+    <rect x="1885" y="512" width="267" height="108" rx="13" fill="#FFF0EC" stroke="#D5988B" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../rtl/bldc_pwm_10khz.sv" target="_blank">
+    <title>rtl\bldc_pwm_10khz.sv</title>
+    <text x="2018.5" y="558.96" fill="#A43435" text-anchor="middle" font-size="23" font-weight="700">Break 独立关断</text>
+  </a>
+  <a href="../../rtl/bldc_pwm_10khz.sv" target="_blank">
+    <title>rtl\bldc_pwm_10khz.sv</title>
+    <text x="2018.5" y="587.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">TB 注入短急停脉冲</text>
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <rect x="1885" y="650" width="267" height="115" rx="13" fill="#FFFFFF" stroke="#C0D0DA" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="2018.5" y="700.46" fill="#112F43" text-anchor="middle" font-size="23" font-weight="700">配置与命令</text>
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="2018.5" y="729.07" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">TB 同步直驱 Core</text>
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <rect x="1885" y="795" width="267" height="148" rx="13" fill="#FFFFFF" stroke="#C0D0DA" stroke-width="2" stroke-dasharray="none" />
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="2018.5" y="844.96" fill="#112F43" text-anchor="middle" font-size="23" font-weight="700">六路逻辑输出</text>
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="2018.5" y="875.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">TB 检查互锁与死区</text>
+  </a>
+  <a href="../../sim/tb_bldc_core.sv" target="_blank">
+    <title>sim\tb_bldc_core.sv</title>
+    <text x="2018.5" y="907.57" fill="#456074" text-anchor="middle" font-size="19" font-weight="400">没有接入物理引脚</text>
+  </a>
+  <polyline points="1865,430 1780,430" fill="none" stroke="#006B63" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <polyline points="1865,566 1780,566" fill="none" stroke="#A43435" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head1)" marker-start="none" />
+  <polyline points="1865,707 1780,707" fill="none" stroke="#456074" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head2)" marker-start="none" />
+  <polyline points="1780,899 1865,899" fill="none" stroke="#006B63" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#head0)" marker-start="none" />
+  <text x="434" y="583.07" fill="#6B8494" text-anchor="middle" font-size="32" font-weight="700">×</text>
+  <text x="802" y="583.07" fill="#6B8494" text-anchor="middle" font-size="32" font-weight="700">×</text>
+  <text x="1172" y="583.07" fill="#6B8494" text-anchor="middle" font-size="32" font-weight="700">×</text>
+  <a href="../../soc/e203/rtl/boards/primer25k/e203_primer25k_top.v" target="_blank">
+    <title>soc\e203\rtl\boards\primer25k\e203_primer25k_top.v</title>
+    <text x="48" y="1029.27" fill="#155896" text-anchor="start" font-size="21" font-weight="700">当前板级顶层只引出晶振、复位与 UART。</text>
+  </a>
+  <a href="../../sim/tb_bldc_timer_cdc.sv" target="_blank">
+    <title>sim\tb_bldc_timer_cdc.sv</title>
+    <text x="840" y="1028.92" fill="#5944A1" text-anchor="start" font-size="20" font-weight="700">与旧版 timer 做过局部联调</text>
+  </a>
+  <a href="../../rtl/bldc_core.sv" target="_blank">
+    <title>rtl\bldc_core.sv</title>
+    <text x="1210" y="1029.27" fill="#006B63" text-anchor="start" font-size="21" font-weight="700">irq_motor_o 已产生，尚未接入 PLIC。</text>
+  </a>
+  <rect x="48" y="1090" width="2124" height="108" rx="14" fill="#102E46" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="77" y="1128.27" fill="#8EDAC7" text-anchor="start" font-size="21" font-weight="700">01   SoC 入口</text>
+  <text x="77" y="1173.27" fill="#FFFFFF" text-anchor="start" font-size="21" font-weight="400">原 O13 窗口仍返回 ICB 错误，地址和 IRQ 未定。</text>
+  <text x="782" y="1128.27" fill="#8EDAC7" text-anchor="start" font-size="21" font-weight="700">02   接口差异</text>
+  <text x="782" y="1173.27" fill="#FFFFFF" text-anchor="start" font-size="21" font-weight="400">CDC 默认 122 bit，Core 需要 103 bit，需重排字段。</text>
+  <text x="1487" y="1128.27" fill="#8EDAC7" text-anchor="start" font-size="21" font-weight="700">03   输出边界</text>
+  <text x="1487" y="1173.27" fill="#FFFFFF" text-anchor="start" font-size="21" font-weight="400">已验证 10 kHz 逻辑输出，尚缺板级时钟与 IO。</text>
+  <text x="48" y="1224.88" fill="#456074" text-anchor="start" font-size="17" font-weight="400">点击模块名查看源码或接口约定。框内未标模块名的功能在父模块中实现。</text>
+  <text x="2172" y="1224.88" fill="#456074" text-anchor="end" font-size="17" font-weight="400">BLDC    /    当前连接     ·     2026-12-13</text>
+</svg>

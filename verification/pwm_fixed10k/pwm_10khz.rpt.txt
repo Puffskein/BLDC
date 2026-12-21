@@ -5,34 +5,34 @@
 1. PnR Messages
 
   <Report Title>: PnR Report
-  <Design File>: C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\gwsynthesis\pwm_10khz.vg
-  <Physical Constraints File>: C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\timer_pnr.cst
-  <Timing Constraints File>: C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\timer_pnr.sdc
+  <Design File>: BUILD\syn\impl\gwsynthesis\pwm_10khz.vg
+  <Physical Constraints File>: BUILD\syn\timer_pnr.cst
+  <Timing Constraints File>: BUILD\syn\timer_pnr.sdc
   <Tool Version>: V1.9.11.03 Education
   <Part Number>: GW5A-LV25MG121NC1/I0
   <Device>: GW5A-25
   <Device Version>: A
-  <Created Time>:Sun Dec 13 01:02:26 2026
+  <Created Time>:Sun Dec 13 02:20:51 2026
 
 
 2. PnR Details
 
   Running placement:
-    Placement Phase 0: CPU time = 0h 0m 0.15s, Elapsed time = 0h 0m 0.15s
-    Placement Phase 1: CPU time = 0h 0m 0.467s, Elapsed time = 0h 0m 0.467s
-    Placement Phase 2: CPU time = 0h 0m 0.176s, Elapsed time = 0h 0m 0.175s
+    Placement Phase 0: CPU time = 0h 0m 0.152s, Elapsed time = 0h 0m 0.152s
+    Placement Phase 1: CPU time = 0h 0m 0.504s, Elapsed time = 0h 0m 0.503s
+    Placement Phase 2: CPU time = 0h 0m 0.275s, Elapsed time = 0h 0m 0.275s
     Placement Phase 3: CPU time = 0h 0m 1s, Elapsed time = 0h 0m 1s
     Total Placement: CPU time = 0h 0m 2s, Elapsed time = 0h 0m 2s
  Running routing:
     Routing Phase 0: CPU time = 0h 0m 0.001s, Elapsed time = 0h 0m 0.001s
-    Routing Phase 1: CPU time = 0h 0m 2s, Elapsed time = 0h 0m 2s
-    Routing Phase 2: CPU time = 0h 0m 0.051s, Elapsed time = 0h 0m 0.051s
+    Routing Phase 1: CPU time = 0h 0m 5s, Elapsed time = 0h 0m 5s
+    Routing Phase 2: CPU time = 0h 0m 0.063s, Elapsed time = 0h 0m 0.064s
     Routing Phase 3: CPU time = 0h 0m 0s, Elapsed time = 0h 0m 0s
-    Total Routing: CPU time = 0h 0m 2s, Elapsed time = 0h 0m 2s
+    Total Routing: CPU time = 0h 0m 5s, Elapsed time = 0h 0m 5s
  Generate output files:
-    CPU time = 0h 0m 8s, Elapsed time = 0h 0m 8s
+    CPU time = 0h 0m 10s, Elapsed time = 0h 0m 10s
 
- Total Time and Memory Usage: CPU time = 0h 0m 12s, Elapsed time = 0h 0m 12s, Peak memory usage = 434MB
+ Total Time and Memory Usage: CPU time = 0h 0m 17s, Elapsed time = 0h 0m 17s, Peak memory usage = 421MB
 
 
 3. Resource Usage Summary
@@ -40,15 +40,15 @@
   --------------------------------------------------------------------------------
   Resources                   | Usage                               | Utilization
   --------------------------------------------------------------------------------
-  Logic                       | 597/23040                           |  3%
-    --LUT,ALU,ROM16           | 597(389 LUT, 208 ALU, 0 ROM16)      | -
+  Logic                       | 620/23040                           |  3%
+    --LUT,ALU,ROM16           | 620(412 LUT, 208 ALU, 0 ROM16)      | -
     --SSRAM(RAM16)            | 0                                   | -
-  Register                    | 312/23280                           |  2%
+  Register                    | 313/23280                           |  2%
     --Logic Register as Latch | 0/23040                             |  0%
-    --Logic Register as FF    | 309/23040                           |  2%
+    --Logic Register as FF    | 310/23040                           |  2%
     --I/O Register as Latch   | 0/240                               |  0%
     --I/O Register as FF      | 3/240                               |  2%
-  CLS                         | 445/11520                           |  4%
+  CLS                         | 462/11520                           |  5%
   I/O Port                    | 5/86                                |  6%
   I/O Buf                     | 5                                   | -
     --Input Buf               | 4                                   | -
@@ -81,7 +81,7 @@
   Clock Resource| Usage         | Utilization 
   ------------------------------------------
   PRIMARY       | 1/8           | 13%
-  LW            | 3/8           | 38%
+  LW            | 1/8           | 13%
   GCLK_PIN      | 5/30          | 17%
   ==========================================
 
@@ -93,8 +93,6 @@
   -------------------------------------------
   clk_motor_i_d  | PRIMARY        |  TR TL BL
   rst_motor_ni_d | LW             |  -
-  scan_q[1]      | LW             |  -
-  dut/n39_3      | LW             |  -
   ===========================================
 
 

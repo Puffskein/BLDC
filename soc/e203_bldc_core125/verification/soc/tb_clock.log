@@ -1,0 +1,3 @@
+PASS: primer25k clock control: 18/100 MHz, power-up, >=2ms lock, /512 RTC, lock loss, reset
+NOTE: ideal PLL fixture only; vendor PLL/PnR/board checks still required.
+sim/primer25k/tb_clock.sv:52: $finish called at 6134410186 (1ps)

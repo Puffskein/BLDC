@@ -1,0 +1,15 @@
+VCD info: dumpfile pll_pwm.vcd opened for output.
+PASS release 1: LOCK stable 2000025.000 ns, local resets 3/3 edges, PWM 2 edges, tripped
+PASS sys: 180 periods = 10000.080 ns
+PASS motor: 1000 periods = 10000.000 ns
+PASS RTC: sys/512, three periods
+PASS frame: K=5000 align=0 steps=10000 ticks=10000 frame_ns=100000 frames=3
+PASS frame: K=3750 align=2 steps=7500 ticks=10000 frame_ns=100000 frames=3
+PASS frame: K=2500 align=1 steps=5000 ticks=10000 frame_ns=100000 frames=3
+PASS release 2: LOCK stable 2000072.900 ns, local resets 3/3 edges, PWM 2 edges, tripped
+PASS lock loss: gates inhibited without a motor edge, stale commands and configuration discarded
+PASS Break: PLL remains qualified, fresh CLEAR and START required
+PASS release 3: LOCK stable 2000023.800 ns, local resets 3/3 edges, PWM 2 edges, tripped
+PASS external reset: low sides off and full restart verified
+PASS pll_pwm: model=FAULT_INJECTION frames=9 intervals=18 releases=3
+sim/primer25k/tb_bldc_pwm_25k.sv:270: $finish called at 9109835100 (1ps)

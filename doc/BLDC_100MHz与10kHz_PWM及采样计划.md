@@ -1,5 +1,7 @@
 # Tang Primer 25K 的 100 MHz 电机域、10 kHz PWM 与反馈采样
 
+> 独立时钟验证进展见 [双输出 PLLA 与 PWM](BLDC_双输出PLL与PWM.md)。CLKOUT1 除以 9 已带真实 PWM 完成独立验证。下文尚待集成的板级事项指 E203 整机与外部电路。
+
 固定 10 kHz 电机域 RTL 已实现分数使能计数、三种对齐、三相比较、死区和 Break 关断，六路逻辑导通输出已做 RTL 仿真。板级 PLL、ICB/CDC 接线、电气极性与实物测量属于后续集成。19 kHz 记录对应通用整数 PSC 模式。[19 kHz 历史算例](BLDC_100MHz与19kHz_PWM实施计划.md)
 
 ## 时钟与板卡
@@ -27,7 +29,7 @@
 
 固定载波入口接受 K、对齐方式和三个 CCR，由硬件生成匹配的 ARR。K 切换时整组在帧边界生效。单独改占空比时保持 K、对齐和其余相的配置。死区按原始 100 MHz 计时，Break 优先关断。0% 与 100% 用周期事件验收载波，端点占空比对应的比较输出可以是常电平。
 
-之前的整数量化模型覆盖全部 2501 档；本次对真实 RTL 采用端点和代表性中间档位进行逐拍仿真。原通用整数 PSC 模块及证据可单独复用。
+[输入冲突回归](BLDC_PWM输入冲突矩阵.md)覆盖全部 2501 档的 RTL 配置校验。完整帧逐拍仿真采用端点和代表性中间档位。原通用整数 PSC 模块及证据可单独复用。
 
 ### 固定载波 RTL 的接线和验收
 
@@ -35,7 +37,7 @@
 
 | 操作 | 电机域接口约定 |
 |---|---|
-| 启动 | 复位或 Break 释放并完成两级同步后，保持 START 为低，给 `clear_trip_i` 一个有效沿。确认 `trip_o=0` 后，停机时可在配置握手的同一拍给 `start_i` 新上升沿。合法配置当拍装入并启动首帧，非法配置返回 `cfg_rejected_o` 并保持停机。单独给 START 新上升沿时使用已生效的配置。 |
+| 启动 | 复位或 Break 释放并完成两级同步后，检查 `release_done_o=1`，保持 START 为低，给 `clear_trip_i` 一个新上升沿。跨复位、Break 或与 START 冲突的旧清锁请求不会自动重试。确认 `trip_o=0` 后，停机时可在配置握手的同一拍给 `start_i` 新上升沿。合法配置当拍装入并启动首帧，非法配置返回 `cfg_rejected_o` 并保持停机。单独给 START 新上升沿时使用已生效的配置。 |
 | 配置 | `cfg_valid_i` 和整组输入保持到 `cfg_ready_o` 同拍为高，握手后撤 valid。下一拍观察该次结果 `cfg_applied_o` 或 `cfg_rejected_o`。停机可立即装入，运行只在旧帧最后一个沿装入；STOP 或关断状态会拒绝仍在提交的配置。对齐、死区和同步续流只允许停机修改。 |
 | CCR | 左/右对齐时满量程为 2K，中心对齐为 K。每相单独计算 `CCR=round(占空比×满量程)`。例如 K=3750、中心对齐、50% 时写 1875；25%、50%、75% 若不能整除则四舍五入。CCR 为 0 或满量程分别为 0% 或 100%；超限整组拒绝，保留上一组。 |
 | 六路输出 | `phase_cmd_i[1:0]/[3:2]/[5:4]` 对应 U/V/W，00 全关、01 PWM、10 上管、11 下管。验证三组互补时用 `6'b01_01_01`、`sync_rect_i=1`。`pwm_raw_o` 为比较结果，`hi_drive_o/lo_drive_o` 是死区及输出许可后的逻辑导通量。板级另做极性转换。 |
@@ -56,7 +58,7 @@ Windows Icarus 回归在 K=2500、2501、3656、3750、4999、5000 下逐一测�
 
 同拍启动专项测试逐拍检查首帧及拒绝后的六路驱动输出。复跑时将上面命令的测试顶层和同名源文件改为 `tb_pwm_config_commutation_limits`，向 `vvp` 传入 `+start_wave`。[专项测试](../sim/tb_pwm_config_commutation_limits.sv) · [仿真日志](../verification/pwm_fixed10k/config_commutation_limits.log) · [GTKWave 视图](../verification/pwm_fixed10k/pwm_cfg_start.gtkw)
 
-在 GW5A-LV25MG121NC1/I0 上，完整固定载波模块和串行测试夹具以 10 ns 约束完成独立布局布线，8 项约束生效。最差 setup/hold 为 +0.388/+0.178 ns，违例数均为 0。含夹具为 597 Logic、309 个逻辑 FF。复跑时把 `rtl/`、`syn/` 按原结构放在英文路径，在 `syn/` 下运行 `gw_sh pwm_10khz.tcl`。夹具的扫描输入在下降沿采样后送给上升沿寄存器。首次 Gowin 自动修复 hold 时在布线中退出，最终构建关闭了自动修复，仍按相同 SDC 检查 hold。电机板的布线、门极驱动延迟及物理 Break 响应时间需在后续集成验证。[原始 STA](../verification/pwm_fixed10k/pwm_10khz.tr) · [验证汇总](../verification/pwm_fixed10k/summary.json)
+在 GW5A-LV25MG121NC1/I0 上，完整固定载波模块和串行测试夹具以 10 ns 约束完成独立布局布线，8 项约束生效。最差 setup/hold 为 +0.826/+0.228 ns，违例数均为 0。含夹具为 620 Logic、310 个逻辑 FF。复跑时在 BLDC 根目录运行 `python3 sim/run_pwm_checks.py --gw-sh /path/to/IDE/bin/gw_sh`，用英文临时目录完成布线并刷新验证证据。夹具的扫描输入在下降沿采样后送给上升沿寄存器。首次 Gowin 自动修复 hold 时在布线中退出，最终构建关闭了自动修复，仍按相同 SDC 检查 hold。电机板的布线、门极驱动延迟及物理 Break 响应时间需在后续集成验证。[原始 STA](../verification/pwm_fixed10k/pwm_10khz.tr) · [验证汇总](../verification/pwm_fixed10k/summary.json)
 
 ## 已实现的整数 PSC 参数与波形
 

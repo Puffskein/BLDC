@@ -1,9 +1,13 @@
 # BLDC 文档索引
 
-维护日期：2026-12-12。先看[项目总览](../README.md)确认当前进度，再按本表定位。
+2026-12-13 更新。先看[项目总览](../README.md)确认当前进度，再按本表定位。
 
 | 阅读内容 | 文件 | 用途 |
 |---|---|---|
+| 独立时钟与 PWM | [设计、结果和复测步骤](BLDC_双输出PLL与PWM.md) · [交互波形](../verification/pll_pwm/waves.html) | 单 PLLA 输出 18 和 100 MHz，复位、失锁保护、实际 PWM 子模块和时序夹具 |
+| 目标与当前架构 | [切换查看框图和例化树](architecture/index.html) · [源码与接线对照](BLDC_目标与当前架构.md) | 区分已有模块、未连接的接口和板级规划，含可编辑 draw.io 文件 |
+| 固定 10 kHz PWM | [输入仲裁与验收](BLDC_PWM输入冲突矩阵.md) · [可点击矩阵](BLDC_PWM输入冲突矩阵.html) | 15 个输入、105 对冲突检查、修复、独立运行与复测 |
+| 当前单时钟实现 | [Core 与 Hall 联调](BLDC_Core与Hall联调.md) | 103 bit 配置、固件命令、故障和 100/120 MHz 时序检查 |
 | 原始要求 | [课程任务书](2026-02.bldc_drv_实验要求.pdf)、[功率板原理图](<BLDC for 25k功率驱动板原理图.pdf>) | 评分要求、硬件连接依据 |
 | 10 kHz 载波与采样规划 | [100 MHz 与 10 kHz PWM 及采样计划](BLDC_100MHz与10kHz_PWM及采样计划.md)、[25K 核心板图](Tang_Primer_25K_52300_Schematic.pdf)、[Dock 图](Tang_Primer_25K_Dock_60033_Schematic.pdf) | 当前载波、波形、死区、Hall、电流 ADC、Break 及计数器预留 |
 | 其他载波算例 | [19 kHz 原有参数与波形](BLDC_100MHz与19kHz_PWM实施计划.md) | 历史配置及独立测试记录 |
@@ -28,6 +32,6 @@
 
 ## 尚未交付的完整功能
 
-当前实际 RTL 包括 CDC、通用 timer/PWM 及固定 10 kHz 输出模块。固定载波模块已实现三桥臂死区、Break 关断与六路逻辑导通输出。正式 ICB 寄存器、Hall、故障原因/IRQ 管理、板级引脚和实物时序仍需集成。[固定载波接口和验证](BLDC_100MHz与10kHz_PWM及采样计划.md)
+固定 10 kHz 控制核已接入 Hall 采样、三桥臂死区、Break、故障锁存和 IRQ 管理，当前没有 Hall 滤波。正式 ICB 寄存器、CDC 与新版 Core 联动、IRQ 回传、板级时钟和引脚仍需集成。[固定载波接口和验证](BLDC_100MHz与10kHz_PWM及采样计划.md)
 
-2026-12-11已补充注册边界timer/PWM夹具的100 MHz布局布线STA（setup/hold无违例），以及Ubuntu 22.04.5原生Icarus 11.0完整实跑。Ubuntu首次缺Tk及补跑记录分别保留。完整BLDC/PLL/CDC集成时序另验；后续可推进死区/输出关断，再接入真实core。
+2026-12-11 已补充通用 timer/PWM 夹具的 100 MHz 布局布线 STA 和 Ubuntu 22.04.5 原生 Icarus 11.0 实跑。Ubuntu 首次缺 Tk 及补跑记录分别保留。完整 BLDC、PLL、CDC 集成时序另验。

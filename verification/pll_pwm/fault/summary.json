@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "Standalone clock and PWM only. No CPU, data CDC or board test.",
+  "metrics": {
+    "model": "FAULT_INJECTION",
+    "model_sha256": null,
+    "frames": 9,
+    "intervals": 18,
+    "releases": 3,
+    "ticks_per_frame": 10000,
+    "reference_hz": 50000000,
+    "fault": "LOCK pulse with all clocks stopped"
+  },
+  "sha256": {
+    "rtl/primer25k/bldc_pll_25k.v": "c9cc6126eee617e7b46d37c1fcc584d3f9c56b95fd334a2a33caab3f2e1bc5e3",
+    "rtl/primer25k/bldc_pwm_25k.sv": "f430212afbb2cd4d00a71d2b5b33fe5bc0abcc383aa41dfe0b136c714d9073c5",
+    "rtl/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "sim/run_pll_pwm.py": "9539967f1f61f30e65954bee963fbc3e641117fc16fb6c5c6251715cf86b83f4",
+    "sim/primer25k/tb_bldc_pwm_25k.sv": "43c1a156ac26d32ed77021c9d1337d5e60c2788fdf75fab8ad5b495af6d416df",
+    "sim/primer25k/plla_fault_model.v": "1e64aa64125bdcf8a8ec292f4767f05f33116b277e35e220faa326ecf8e153bd"
+  },
+  "evidence_sha256": {
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pll_pwm.vcd": "5a76f30dedb51bda5d6b3179cf70387d6b7c0780652a2e9dc130837c6810f7d0",
+    "sim.log": "99fa9363df655847bcf2d2196dea0e3577e45b44dab85896b78f7426211a672f"
+  }
+}

@@ -1,0 +1,53 @@
+*** GOWIN Tcl Command Line Console  *** 
+Open project BUILD/periph.gprj finished
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'BUILD\rtl\bldc_pwm.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_deadtime.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_pwm_10khz.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_hall.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_speed.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_irq.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_core.sv'
+Analyzing included file 'BUILD\rtl\bldc_defs.svh'("BUILD\rtl\bldc_core.sv":35)
+Back to file 'BUILD\rtl\bldc_core.sv'("BUILD\rtl\bldc_core.sv":35)
+Analyzing Verilog file 'BUILD\rtl\bldc_cdc_sync.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_cdc_mailbox.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_cdc.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_regs.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_icb.sv'
+Compiling module 'bldc_icb'("BUILD\rtl\bldc_icb.sv":5)
+Compiling module 'bldc_regs'("BUILD\rtl\bldc_regs.sv":5)
+Compiling module 'bldc_cdc(CFG_W=103)'("BUILD\rtl\bldc_cdc.sv":3)
+Compiling module 'bldc_cdc_reset_sync'("BUILD\rtl\bldc_cdc_sync.sv":15)
+Compiling module 'bldc_cdc_sync'("BUILD\rtl\bldc_cdc_sync.sv":3)
+Compiling module 'bldc_cdc_mailbox(DATA_W=103)'("BUILD\rtl\bldc_cdc_mailbox.sv":11)
+Compiling module 'bldc_cdc_mailbox(DATA_W=35)'("BUILD\rtl\bldc_cdc_mailbox.sv":11)
+Compiling module 'bldc_cdc_mailbox(RESULT_W=82)'("BUILD\rtl\bldc_cdc_mailbox.sv":11)
+Compiling module 'bldc_core'("BUILD\rtl\bldc_core.sv":6)
+Compiling module 'bldc_hall(CFG_PRECHECKED=1)'("BUILD\rtl\bldc_hall.sv":5)
+Compiling module 'bldc_speed'("BUILD\rtl\bldc_speed.sv":5)
+Compiling module 'bldc_irq'("BUILD\rtl\bldc_irq.sv":5)
+Compiling module 'bldc_pwm_10khz'("BUILD\rtl\bldc_pwm_10khz.sv":5)
+Compiling module 'bldc_pwm'("BUILD\rtl\bldc_pwm.sv":4)
+Compiling module 'bldc_deadtime'("BUILD\rtl\bldc_deadtime.sv":4)
+NOTE  (EX0101) : Current top module is "bldc_icb"
+[5%] Running netlist conversion ...
+Running device independent optimization ...
+[10%] Optimizing Phase 0 completed
+[15%] Optimizing Phase 1 completed
+[25%] Optimizing Phase 2 completed
+Running inference ...
+[30%] Inferring Phase 0 completed
+[40%] Inferring Phase 1 completed
+[50%] Inferring Phase 2 completed
+[55%] Inferring Phase 3 completed
+Running technical mapping ...
+[60%] Tech-Mapping Phase 0 completed
+[65%] Tech-Mapping Phase 1 completed
+[75%] Tech-Mapping Phase 2 completed
+[80%] Tech-Mapping Phase 3 completed
+[90%] Tech-Mapping Phase 4 completed
+[95%] Generate netlist file "BUILD\impl\gwsynthesis\periph.vg" completed
+[100%] Generate report file "BUILD\impl\gwsynthesis\periph_syn.rpt.html" completed
+GowinSynthesis finish

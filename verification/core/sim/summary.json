@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "Motor-domain RTL only. No E203, CDC, PLL or board.",
+  "runs": {
+    "hall": "PASS Hall: single-cycle sample, mask, illegal code, streaming and 16-bit sequence wrap",
+    "core_100": "PASS core: DT_W=12 period_ns=10 cfg=16 cmd=61 cycles=40361",
+    "core_125_cycles": "PASS core: DT_W=12 period_ns=8 cfg=16 cmd=61 cycles=40361",
+    "core_dt8": "PASS core: DT_W=8 period_ns=10 cfg=16 cmd=61 cycles=40361",
+    "pwm_config": "PASS all steady bridge pulse widths",
+    "pwm_frames": "PASS: 10 kHz frames=58 measured_six_output_edge_intervals=108; 10000 clocks per frame"
+  },
+  "sha256": {
+    "rtl/bldc_core.sv": "8ffe629cb8714d524edf8caa60c7c96c20ab7d926045924e30b28ee36f9e188e",
+    "rtl/bldc_defs.svh": "503ec33108315827b7432c01a7fa8131d8add4f209ae5dbfcd98d0100135eeeb",
+    "rtl/bldc_hall.sv": "34d576741c5a578b957a3237bf8a4328fe793b88cac361bb660bb12c6c192c8b",
+    "rtl/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "sim/tb_bldc_core.sv": "c3c946be124f70c697d2df7a95a57d1ab7acf7be0215a09bf5ce05064a82eee0",
+    "sim/tb_bldc_hall.sv": "5b6477d64e51d2966e99f36bc255b4f086a903e73af23f3b6e10cd7083d7ad46",
+    "sim/tb_pwm_config_commutation_limits.sv": "6f7515d3b46b235135b4b4e6dd6f11166e5f9ea9174c8030ad43f3cf4da866cd",
+    "sim/tb_pwm_fixed10k.sv": "3ef451cc6ad9a0c418984e5ab4150b08a784ef5d36e2497c548e0528e04cb93c",
+    "sim/run_core_checks.py": "2df2876cfd419138427ac9a8a9a93288613cc3338b0501a25ab049e408cc5c90",
+    "syn/run_core_timing.py": "214d62e292a2d9e79db75b984f198e8a8cc7d2820fdad25acb047d7108cde122"
+  },
+  "evidence_sha256": {
+    "hall.log": "0dcb8daeef3262a143d9f642380fc72fa4bee43eab990dddc98756b8a9228d06",
+    "core_100.log": "230af08589f426ca9ac76aa68fd864944017fc3859057f923d15fb00bcb63213",
+    "core_125_cycles.log": "a1182a24f7bd2787c04005cba7b2b20ba1ad6c74a0583b26904925738ebb0d47",
+    "core_dt8.log": "aa62a5c1be2dffbec8d903a3b80d4666d200e1e9583b4d3734ca053f8f114be2",
+    "pwm_config.log": "87cbd159ecc6c7bf9380b22c4233ccca36f346613416428c2cd8c185692e37a7",
+    "pwm_frames.log": "83c293306f3c7dcda7146dc0f638efdc3af13e327759c440957ca5f95a749873"
+  }
+}

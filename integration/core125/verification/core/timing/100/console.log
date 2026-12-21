@@ -1,0 +1,73 @@
+*** GOWIN Tcl Command Line Console  *** 
+Open project BUILD/syn/core.gprj finished
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'BUILD\rtl\bldc_pwm.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_deadtime.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_pwm_10khz.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_hall.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_speed.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_irq.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_core.sv'
+Analyzing included file 'BUILD\rtl\bldc_defs.svh'("BUILD\rtl\bldc_core.sv":35)
+Back to file 'BUILD\rtl\bldc_core.sv'("BUILD\rtl\bldc_core.sv":35)
+Analyzing Verilog file 'BUILD\syn\bldc_core_timing_top.sv'
+Compiling module 'bldc_core_timing_top'("BUILD\syn\bldc_core_timing_top.sv":3)
+Compiling module 'bldc_core'("BUILD\rtl\bldc_core.sv":6)
+Compiling module 'bldc_hall(CFG_PRECHECKED=1)'("BUILD\rtl\bldc_hall.sv":5)
+Compiling module 'bldc_speed'("BUILD\rtl\bldc_speed.sv":5)
+Compiling module 'bldc_irq'("BUILD\rtl\bldc_irq.sv":5)
+Compiling module 'bldc_pwm_10khz(FROZEN_CFG=1,LEG_CANCEL=1)'("BUILD\rtl\bldc_pwm_10khz.sv":5)
+Compiling module 'bldc_pwm'("BUILD\rtl\bldc_pwm.sv":4)
+Compiling module 'bldc_deadtime'("BUILD\rtl\bldc_deadtime.sv":4)
+NOTE  (EX0101) : Current top module is "bldc_core_timing_top"
+[5%] Running netlist conversion ...
+Running device independent optimization ...
+[10%] Optimizing Phase 0 completed
+[15%] Optimizing Phase 1 completed
+[25%] Optimizing Phase 2 completed
+Running inference ...
+[30%] Inferring Phase 0 completed
+[40%] Inferring Phase 1 completed
+[50%] Inferring Phase 2 completed
+[55%] Inferring Phase 3 completed
+Running technical mapping ...
+[60%] Tech-Mapping Phase 0 completed
+[65%] Tech-Mapping Phase 1 completed
+[75%] Tech-Mapping Phase 2 completed
+[80%] Tech-Mapping Phase 3 completed
+[90%] Tech-Mapping Phase 4 completed
+[95%] Generate netlist file "BUILD\syn\impl\gwsynthesis\core.vg" completed
+[100%] Generate report file "BUILD\syn\impl\gwsynthesis\core_syn.rpt.html" completed
+GowinSynthesis finish
+Reading netlist file: "BUILD\syn\impl\gwsynthesis\core.vg"
+Parsing netlist file "BUILD\syn\impl\gwsynthesis\core.vg" completed
+Processing netlist completed
+Reading constraint file: "BUILD\syn\timer_pnr.cst"
+Physical Constraint parsed completed
+Running placement......
+[10%] Placement Phase 0 completed
+[20%] Placement Phase 1 completed
+[30%] Placement Phase 2 completed
+[50%] Placement Phase 3 completed
+Running routing......
+[60%] Routing Phase 0 completed
+[70%] Routing Phase 1 completed
+[80%] Routing Phase 2 completed
+[90%] Routing Phase 3 completed
+Running timing analysis......
+[95%] Timing analysis completed
+Placement and routing completed
+Bitstream generation in progress......
+Bitstream generation completed
+Running power analysis......
+[100%] Power analysis completed
+Generate file "BUILD\syn\impl\pnr\core.power.html" completed
+Generate file "BUILD\syn\impl\pnr\core.pin.html" completed
+Generate file "BUILD\syn\impl\pnr\core.rpt.html" completed
+Generate file "BUILD\syn\impl\pnr\core.rpt.txt" completed
+Generate file "BUILD\syn\impl\pnr\core.sdf" completed
+Generate file "BUILD\syn\impl\pnr\core.tr.html" completed
+Generate file "BUILD\syn\impl\pnr\core.tr" completed
+Wed Dec 16 14:30:24 2026
+

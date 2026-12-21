@@ -1,15 +1,15 @@
 *** GOWIN Tcl Command Line Console  *** 
-Open project C:/Users/local-user/.codex/visualizations/2026/12/12/01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892/pwm_start_b5mw7amu/syn/pwm_10khz.gprj finished
+Open project syn/pwm_10khz.gprj finished
 GowinSynthesis start
 Running parser ...
-Analyzing Verilog file 'C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\rtl\bldc_pwm.sv'
-Analyzing Verilog file 'C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\rtl\bldc_deadtime.sv'
-Analyzing Verilog file 'C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\rtl\bldc_pwm_10khz.sv'
-Analyzing Verilog file 'C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\bldc_pwm_10khz_timing_top.sv'
-Compiling module 'bldc_pwm_10khz_timing_top'("C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\bldc_pwm_10khz_timing_top.sv":3)
-Compiling module 'bldc_pwm_10khz'("C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\rtl\bldc_pwm_10khz.sv":5)
-Compiling module 'bldc_pwm'("C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\rtl\bldc_pwm.sv":4)
-Compiling module 'bldc_deadtime'("C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\rtl\bldc_deadtime.sv":4)
+Analyzing Verilog file 'BUILD\rtl\bldc_pwm.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_deadtime.sv'
+Analyzing Verilog file 'BUILD\rtl\bldc_pwm_10khz.sv'
+Analyzing Verilog file 'BUILD\syn\bldc_pwm_10khz_timing_top.sv'
+Compiling module 'bldc_pwm_10khz_timing_top'("BUILD\syn\bldc_pwm_10khz_timing_top.sv":3)
+Compiling module 'bldc_pwm_10khz'("BUILD\rtl\bldc_pwm_10khz.sv":5)
+Compiling module 'bldc_pwm'("BUILD\rtl\bldc_pwm.sv":4)
+Compiling module 'bldc_deadtime'("BUILD\rtl\bldc_deadtime.sv":4)
 NOTE  (EX0101) : Current top module is "bldc_pwm_10khz_timing_top"
 [5%] Running netlist conversion ...
 Running device independent optimization ...
@@ -27,13 +27,13 @@ Running technical mapping ...
 [75%] Tech-Mapping Phase 2 completed
 [80%] Tech-Mapping Phase 3 completed
 [90%] Tech-Mapping Phase 4 completed
-[95%] Generate netlist file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\gwsynthesis\pwm_10khz.vg" completed
-[100%] Generate report file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\gwsynthesis\pwm_10khz_syn.rpt.html" completed
+[95%] Generate netlist file "BUILD\syn\impl\gwsynthesis\pwm_10khz.vg" completed
+[100%] Generate report file "BUILD\syn\impl\gwsynthesis\pwm_10khz_syn.rpt.html" completed
 GowinSynthesis finish
-Reading netlist file: "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\gwsynthesis\pwm_10khz.vg"
-Parsing netlist file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\gwsynthesis\pwm_10khz.vg" completed
+Reading netlist file: "BUILD\syn\impl\gwsynthesis\pwm_10khz.vg"
+Parsing netlist file "BUILD\syn\impl\gwsynthesis\pwm_10khz.vg" completed
 Processing netlist completed
-Reading constraint file: "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\timer_pnr.cst"
+Reading constraint file: "BUILD\syn\timer_pnr.cst"
 Physical Constraint parsed completed
 Running placement......
 [10%] Placement Phase 0 completed
@@ -52,12 +52,12 @@ Bitstream generation in progress......
 Bitstream generation completed
 Running power analysis......
 [100%] Power analysis completed
-Generate file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\pnr\pwm_10khz.power.html" completed
-Generate file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\pnr\pwm_10khz.pin.html" completed
-Generate file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\pnr\pwm_10khz.rpt.html" completed
-Generate file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\pnr\pwm_10khz.rpt.txt" completed
-Generate file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\pnr\pwm_10khz.sdf" completed
-Generate file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\pnr\pwm_10khz.tr.html" completed
-Generate file "C:\Users\local-user\.codex\visualizations\2026\12\12\01a26b06-fa6d-7cf2-b4b5-5b7ffa2e9892\pwm_start_b5mw7amu\syn\impl\pnr\pwm_10khz.tr" completed
-Sun Dec 13 01:02:27 2026
+Generate file "BUILD\syn\impl\pnr\pwm_10khz.power.html" completed
+Generate file "BUILD\syn\impl\pnr\pwm_10khz.pin.html" completed
+Generate file "BUILD\syn\impl\pnr\pwm_10khz.rpt.html" completed
+Generate file "BUILD\syn\impl\pnr\pwm_10khz.rpt.txt" completed
+Generate file "BUILD\syn\impl\pnr\pwm_10khz.sdf" completed
+Generate file "BUILD\syn\impl\pnr\pwm_10khz.tr.html" completed
+Generate file "BUILD\syn\impl\pnr\pwm_10khz.tr" completed
+Sun Dec 13 02:20:53 2026
 

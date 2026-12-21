@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "motor only",
+  "cases": {
+    "hall_speed": "PASS: tb_hall_speed cycles=65665 events=14",
+    "core": "PASS core: DT_W=12 period_ns=10 cfg=16 cmd=62 cycles=40358",
+    "core_dt8": "PASS core: DT_W=8 period_ns=10 cfg=16 cmd=62 cycles=40358",
+    "joint": "PASS joint: 100 MHz frames=14 sectors=10 cycles=266024"
+  },
+  "sha256": {
+    "rtl/bldc_core.sv": "5355d4809cfbc4121d54ff699973690ddf39316547844836ce367c776336290f",
+    "rtl/bldc_deadtime.sv": "fc1db228fd146df9c03d2f38ac75b01d588829309ea3973a49c80e439d3e6812",
+    "rtl/bldc_hall.sv": "74f0c8366bbcd1056dce89d0d1edd1e0326855f3518f9f633af863bfa0832b72",
+    "rtl/bldc_irq.sv": "7f9286dd04196ecbd5f0483e49bc93afabe5777b589be3da2f717fe506eebf7b",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_pwm_10khz.sv": "f470715ad9a3e190b4c392e4a821c5bac4d70785b1512465ffbf98d5889c28e3",
+    "rtl/bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7",
+    "rtl/bldc_defs.svh": "412d65d916ca5472d1c292e55d65007ee67e1f31b1e3708d673dbd48fceb3733",
+    "sim/run.py": "4118acf0f3fd0854dc3e3a336e4b2d8e6165769127cde5d12c5ed9272c13a4f5",
+    "sim/tb_hall_speed.sv": "15075f68cca619d39586e6bc0ed99948afed43e6d18deaef27ad49d8c25c9a08",
+    "sim/tb_bldc_core.sv": "422b7de0e4cfbedfd2669c0ed60c3852ee411bb208ce9a0e2059a7145b9ac48a",
+    "sim/tb_joint.sv": "709a8c367ced327c57ecd4ead60b45ef03f2fb44df5bb5f5d57c060c65d57ac2"
+  }
+}

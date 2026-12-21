@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Standalone clock and PWM only. No CPU, data CDC or board test.",
+  "metrics": {
+    "clock_MHz": [
+      50,
+      18,
+      100
+    ],
+    "active_constraints": 12,
+    "slack_ns": {
+      "Setup": 0.412,
+      "Hold": 0.178,
+      "Recovery": 0.472,
+      "Removal": 0.278,
+      "MinPulse": 3.503
+    },
+    "violated_endpoints": {
+      "Setup": 0,
+      "Hold": 0
+    },
+    "resources_with_fixture": {
+      "Logic": 681,
+      "Register": 349,
+      "PLLA": 1
+    }
+  },
+  "sha256": {
+    "rtl/primer25k/bldc_pll_25k.v": "c9cc6126eee617e7b46d37c1fcc584d3f9c56b95fd334a2a33caab3f2e1bc5e3",
+    "rtl/primer25k/bldc_pwm_25k.sv": "f430212afbb2cd4d00a71d2b5b33fe5bc0abcc383aa41dfe0b136c714d9073c5",
+    "rtl/bldc_pwm_10khz.sv": "2937d27e202e9c99d2aad7cacc81de1266c0973939c837642f375c2e65b29ad0",
+    "rtl/bldc_pwm.sv": "7d210f331ec4a8b1bdca07bc2b01d23bdab1481824dcbefbfd3de129119b73a4",
+    "rtl/bldc_deadtime.sv": "ef17b328bde8e7c93dbf6d063a0b43daa499656a49e2ce7058f1eec7a19f1eab",
+    "sim/run_pll_pwm.py": "9539967f1f61f30e65954bee963fbc3e641117fc16fb6c5c6251715cf86b83f4",
+    "syn/pwm_25k.gprj": "a349be2bbf4ff58b3d6c668657c53e452e07e6ccdce026a470ec46c7ded728da",
+    "syn/pwm_25k.tcl": "bd246b34f0bb02c0bfd3ec80f64a9fb8829ac72b75d902602721906e431ec9f4",
+    "syn/pwm_25k.sdc": "8f6d4e9ebc6f0d2ea10a40687320887017f9f1710a77a868273172b197218517",
+    "syn/pwm_25k.cst": "ce0bb0b857d571907e799e77717d89be755369003c56071b7c9990d08b9da809",
+    "syn/bldc_pwm_25k_timing_top.sv": "aceab587660868aed55ff7d9276cf88eeec4511518805ab60ffa6f7507b99130"
+  },
+  "evidence_sha256": {
+    "build.log": "91920907ed8ef7849829696fd84d4ca3b6c1e9d708585895aa103a033bdc17aa",
+    "pwm_25k.rpt.txt": "4f13a1b22d02ea48480a5eb65cdb3ab6ce24c897ff56d208419803aa37e526d9",
+    "pwm_25k.tr": "377c4105fbb7ffc29883a43ef076bed769a99202ad8c07925887e8abc3e8c4cd"
+  }
+}

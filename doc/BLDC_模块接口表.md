@@ -1,5 +1,7 @@
 # BLDC 基础版模块接口表
 
+> 2026-12-13 增量见 [Core 与 Hall 联调](BLDC_Core与Hall联调.md)。固定 10 kHz Core 使用 K 代替 PSC、ARR，配置宽度为 91+DT_W。下文 110+DT_W 的旧配置包仍用于通用定时器和原 CDC 测试。接新 Core 时须显式指定宽度和字段布局。
+
 版本：V0.3 总体基线，含V0.4 CDC与V0.5 timer/PWM增量。更新日期：2026-12-10。
 
 本版以用户最后决定为准：**采用固件六步换相，不实现硬件换相表模块**。固件计算三相动作，硬件执行比较、死区、关断和保护。已实现[V0.4独立CDC](BLDC_CDC协议与验证.md)及[V0.5独立timer/PWM](BLDC_timer逐拍规格.md)；后者已仿真和独立综合。其余模块及完整系统不能视为已实现、综合通过或上板验证。
@@ -260,20 +262,24 @@ PWM相：hi_req=pwm_raw；lo_req=sync_rect_en ? ~pwm_raw : 0，复位/!run/STOP�
 
 收到kill后不得留有未来自动开通的旧目标。请求在等待中变化时重新判断，不能开启过期目标。零死区仍必须满足逻辑互斥；精确N周期含义由模块测试锁定。Break即刻禁止最终输出，状态机随后在M域回到idle；不能直接将输出重新接回残留状态。
 
-### 4.8 bldc_hall：同步、稳定判定和合法码检查（M）
+### 4.8 bldc_hall：输入同步与合法码检查（M）
+
+> 本节的稳定判定和滤波端口属于早期草案，尚待评审。当前固定载波实现已移除滤波端口，样本有效表示取得同步样本。具体行为见 [Core 与 Hall 联调](BLDC_Core与Hall联调.md)。
 
 | 信号 | 方向 | 位宽 | 含义 |
 |---|---|---|---|
 | hall_async_i | 入 | 3 | A域输入 |
-| cfg_apply_i / filter_ticks_next_i / valid_mask_next_i | 入 | 1/16/8 | 停机更新滤波与合法码集合 |
-| hall_state_o | 出 | 3 | 最近稳定确认的原始编码 |
-| hall_sample_valid_o | 出 | 1 | 已完成稳定采样；不等于编码合法 |
+| cfg_apply_i / valid_mask_next_i | 入 | 1/8 | 停机更新合法码集合 |
+| cfg_changed_o | 出 | 1 | 掩码与当前配置不同 |
+| hall_state_o | 出 | 3 | 最近发布的同步编码 |
+| hall_sample_valid_o | 出 | 1 | 已取得同步样本，与编码合法性分开 |
 | hall_code_valid_o | 出 | 1 | sample_valid且命中valid_mask |
-| hall_update_evt_o | 出 | 1 | 第一次取得稳定样本或稳定编码发生变化 |
+| hall_update_evt_o | 出 | 1 | 首次取得样本或同步编码发生变化 |
 | hall_seq_o | 出 | 16 | 每次上述事件递增，供固件关联换相命令 |
-| hall_invalid_o | 出 | 1 | 稳定样本存在但不在有效集合 |
+| hall_invalid_o | 出 | 1 | 已发布的样本不在有效集合 |
+| update_now_o / state_next_o / seq_next_o / code_valid_next_o | 出 | 1/3/16/1 | 供 Core 在发布沿核对换相命令 |
 
-不在此模块放六步换相表、实际方向推断或一错即停的顺序检查。顺序判定由固件依据实际映射和运行阶段完成。core/break在运行状态下处理稳定非法编码；未取得初始样本时保持禁止启动，不把它直接记作运行故障。
+顺序判定与六步换相表由固件管理。启动前需取得合法的同步样本。运行中只持续一拍的非法编码也会触发故障。
 
 ### 4.9 bldc_break：关断与故障锁存（M+A）
 
