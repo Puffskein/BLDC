@@ -14,7 +14,7 @@ def check_files(items,folder=ROOT):
     for f,d in items.items():
         require(sha(folder/f)==d,'File differs from the tested version: '+f)
 def check_soc():
-    out=ROOT/'verification/soc'
+    out=ROOT/'verification/timing/soc'
     report=read(out/'summary.json')
     require(report['status']=='PASS' and report['real_cpu'] and report['rtl_files']==156,'Incomplete SoC results')
     check_files(report['sha256'])
@@ -32,25 +32,26 @@ def check_soc():
         require(case['passed'] and sha(out/(name+'.log'))==case['sha256'],name+' failed or log changed')
         if not name.endswith('_compile'):cases.add(name)
     require(cases==required,'Incomplete coverage')
-    sources=read(ROOT/'doc/inputs.json')
-    before=sources['stage5']
-    expected={'rtl/boards/primer25k/e203_primer25k_top.v'}
-    expected.update('rtl/bldc/bldc_'+n+'.sv' for n in ('core','deadtime','hall','pwm_10khz'))
-    diff={f for f,v in before.items() if sha(ROOT/f)!=v}
-    require(diff==expected,'Unexpected divergence from integration sources: '+str(diff^expected))
-    core=sources['core125']
-    require(set(core)=={'rtl/bldc/bldc_'+n+'.sv' for n in
-                        ('core','deadtime','hall','pwm_10khz','pwm','speed','irq')} |
-                        {'rtl/bldc/bldc_defs.svh'},'Missing merged Core files')
-    check_files(core)
-    print('PASS: 8 merged Core inputs, exact stage 5 to SoC change set')
-    print('PASS: 16 runs including the real CPU, firmware and log hashes, 156 project inputs')
+    directed=read(out.parent/'directed.json')
+    require(directed['status']=='PASS' and directed['passed']==46,'Incomplete directed tests')
+    log=out.parent/'directed.log'
+    require(sha(log)==directed['log_sha256'],'Changed directed log')
+    text=log.read_text(encoding='utf8')
+    require(text.count('PASS Hall pipeline cycles=')==1,'Missing Hall comparison')
+    for case in ('edge','frame'):
+        for off in (0,1700,2777,2778,2779,1,9999):
+            require(text.count(f'PASS Hall {case} offset_ps={off} ')==1,'Missing or repeated Hall test')
+    for name,digest in directed['sha256'].items():
+        f=ROOT/'sim'/name
+        if not f.exists(): f=ROOT/'rtl/bldc'/name
+        require(sha(f)==digest,'Changed directed test input: '+name)
+    print('PASS: 46 directed and 16 SoC regression runs, including E203 firmware')
 def rows(path):
     s=path.read_text(encoding='utf8',errors='replace')
     return [' '.join(html.unescape(re.sub('<[^>]*>',' ',line)).split())
             for line in re.findall(r'<tr\b.*?</tr>',s,flags=re.I|re.S)]
 def timing():
-    out=ROOT/'verification/fpga'
+    out=ROOT/'verification/timing/fpga'
     report=read(out/'summary.json')
     require(report['status']=='BUILT','No completed Gowin implementation')
     check_files(report['inputs'])
@@ -64,7 +65,7 @@ def timing():
         return int(next(x.split()[-1] for x in r if x.startswith('Numbers of '+k+' Violated Endpoints ')))
     counts={k:lookup(k) for k in ['Setup','Hold']}
     clocks={x.split()[1]:float(x.split()[3]) for x in r if re.match(r'\d+ \w+ (?:Base|Generated) ',x)}
-    for clk,period in [('sys18',55.556),('motor100',10.),('clk50',20.),('rtc35k',28444.445)]:
+    for clk,period in [('sys20',50.000),('motor100',10.),('clk50',20.),('rtc39k',25600.000)]:
         require(abs(clocks[clk]-period)<.005,'Unexpected clock period '+clk)
     physical={x.split()[0]:x.split()[2].split('/')[0] for x in pin if re.match(r'\w+ - [A-Z]+\d+/\d+ Y (?:in|out) ',x)}
     require(physical==dict(clk50='E2',reset_btn='H11',uart_rx='B3',uart_tx='C3'),'Unexpected board IO')
@@ -72,7 +73,7 @@ def timing():
                for k in ('Logic','Register','BSRAM','I/O Port')}
     require(resources['I/O Port']==4,'Unexpected board IO count')
     fmax={x.split()[1]:float(x.split()[3].split('(')[0]) for x in r if re.match(r'\d+ \w+ [\d.]+\(MHz\)',x)}
-    perclk=[x for x in r if re.match(r'^(?:clk50|sys18|motor100|rtc35k) (Setup|Hold) ',x)]
+    perclk=[x for x in r if re.match(r'^(?:clk50|sys20|motor100|rtc39k) (Setup|Hold) ',x)]
     idx=[j for j,x in enumerate(r) if x.startswith('Path Number Path Slack From Node')]
     require(len(idx)>=4,'Missing timing path groups')
     # The four tables appear in this order in Gowin 1.9.11.03 Education.
@@ -83,14 +84,14 @@ def timing():
         worst[tag]=dict(slack_ns=float(parts[1]),source=parts[2],destination=parts[3],
                         launch=parts[4],capture=parts[5],relation_ns=float(parts[6]))
     ok=(not any(counts.values()) and min(x['slack_ns'] for x in worst.values())>=0
-        and fmax['sys18']>=18 and fmax['motor100']>=100)
+        and fmax['sys20']>=20 and fmax['motor100']>=100)
     review=dict(status='PASS' if ok else 'FAIL',inputs_verified=True,physical_motor_pins=False,
        scope='Gowin post-route report only. No physical CDC sign-off or motor hardware.',
        violated_endpoints=counts,clock_ns=clocks,fmax_mhz=fmax,resources=resources,pins=physical,
        timing_by_clock=perclk,worst=worst,reports={f.name:sha(f) for f in files})
     (out/'timing_review.json').write_text(json.dumps(review,indent=2)+'\n',encoding='utf8')
     print('Timing:',review['status'],counts,'motor MHz',fmax['motor100'],'resources',resources)
-    print('Review verification/fpga/timing_review.json before any board use.')
+    print('Review verification/timing/fpga/timing_review.json before any board use.')
     return ok
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)

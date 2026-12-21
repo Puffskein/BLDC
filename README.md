@@ -1,28 +1,33 @@
 # BLDC 实验工程
 
-## 2026-12-16 合并版 SoC 交接
+## Timing4 · E203 20 MHz 与电机域 100 MHz
 
-**本次要修改的完整工程在 [soc/e203_bldc_core125](soc/e203_bldc_core125/README.md)。** 这个分支从 `feat/soc` 建立，整合了 K 控制的 PWM 以及来自 `codex/main-hall` 的 Hall、测速、总线和中断工作。仓库根目录的 `rtl/` 和 `soc/e203/` 保留原有基线。调整整机时请进入 [SoC 的 rtl/bldc/](soc/e203_bldc_core125/rtl/bldc/)，不要递归导入不同版本的同名模块。
+完整 SoC 位于 [soc/e203_bldc_core125](soc/e203_bldc_core125/README.md)。从这个目录打开 [Gowin 工程](soc/e203_bldc_core125/gowin_prj/e203_bldc_soc.gprj)。仓库根目录的 `rtl/` 与 `soc/e203/` 保留原有独立基线，递归导入全仓库会引入同名模块。
 
-|要检查的内容|入口|
+本次交付用于 Tang Primer 25K 的片内 GPIO 回环和时序对照。板顶仅引出时钟、复位和串口。固件仍是 18 MHz 自检镜像，20 MHz 下的标准波特率和驱动板接口尚未适配。请勿用于驱动电机。
+
+| 内容 | 文件 |
 |---|---|
-|当前瓶颈和修改建议|[跨域分析与成熟方案对比](doc/BLDC_SoC_CDC瓶颈与成熟方案对比.md) · [整机验收记录](soc/e203_bldc_core125/doc/acceptance.md)|
-|完整 SoC|[四相邮箱](soc/e203_bldc_core125/rtl/bldc/bldc_cdc_mailbox.sv) · [Core](soc/e203_bldc_core125/rtl/bldc/bldc_core.sv) · [PWM](soc/e203_bldc_core125/rtl/bldc/bldc_pwm_10khz.sv) · [SDC](soc/e203_bldc_core125/gowin_prj/primer25k.sdc)|
-|单独复现|[Core 125 MHz 压力测试](integration/core125/README.md) · [18/100 MHz 双时钟外设基线](integration/periph18_100/README.md)|
+| 系统时钟与约束 | [PLLA](soc/e203_bldc_core125/rtl/boards/primer25k/clk_unit.v) · [SDC](soc/e203_bldc_core125/gowin_prj/primer25k.sdc) |
+| CPU 与外设 | [ICB 顶层](soc/e203_bldc_core125/rtl/bldc/bldc_icb.sv) · [寄存器和中断](soc/e203_bldc_core125/doc/registers.md) · [CDC 邮箱](soc/e203_bldc_core125/rtl/bldc/bldc_cdc_mailbox.sv) |
+| 电机域 | [Hall 预计算](soc/e203_bldc_core125/rtl/bldc/bldc_hall.sv) · [Core](soc/e203_bldc_core125/rtl/bldc/bldc_core.sv) · [PWM](soc/e203_bldc_core125/rtl/bldc/bldc_pwm_10khz.sv) |
+| 验证 | [测试、波形与时序判据](soc/e203_bldc_core125/README.md) · [独立边界测试](soc/e203_bldc_core125/boundary/tb_hall_boundary.sv) |
 
-16 组整机功能回归通过。整机时钟为 18 MHz 与 100 MHz，PWM 目标 10 kHz。独立 Core 在 125 MHz 下通过，整机主实验的电机域报告为 92.845 MHz，**整机时序未通过**。目前使用 GPIO 片内回环，未接出电机驱动引脚。
-
-在 Ubuntu 上可从仓库根目录核对本次归档。最后一条命令在当前版本应返回 2，表示时序检查发现违例。
+从仓库根目录开始。Windows 下可将 `python3` 换成 `python`。正常复测使用随包的固定镜像。
 
 ```bash
 cd soc/e203_bldc_core125
-python3 -B tools/prepare_primer25k.py --check
+python3 -B run_gowin.py --check
+python3 -B sim/run_timing.py --soc
 python3 -B tools/check_results.py
-python3 -B diagnostics/compare.py
-python3 -B tools/check_results.py --timing-only
+python3 -B boundary/run.py .
 ```
 
-修改 RTL 后可用 `python3 -B sim/run_checks.py --soc` 重跑 CPU 和外设回归。原版校验脚本还会核对归档来源，修改后如实报告和原始输入的差异。公开副本的 ELF 去除了本机调试路径，已重新核对 ELF 提取的 BIN 与 ITCM 的 ram.hex，二者均与原测试镜像逐字节相同。需要源码调试信息时可重新编译固件。
+功能验证包含 46 组定向测试、16 组整机及模块回归、20 组独立边界测试。上一次 20/100 MHz 布线截图显示 Setup、Hold 违例端点均为 0，最小 Setup 余量 0.045 ns。尚未核对该次虚拟机工程与本提交的逐文件一致性及完整时序报告。
+
+### 2026-12-16 合并版 SoC 历史基线
+
+提交 `d01fe7a` 使用 18/100 MHz，详见[当时的时序分析](doc/BLDC_SoC_CDC瓶颈与成熟方案对比.md)、[验收记录](soc/e203_bldc_core125/doc/acceptance.md)、[独立 Core 测试](integration/core125/README.md)和[双时钟外设基线](integration/periph18_100/README.md)。旧报告和旧版 `diagnostics/compare.py` 请在该提交下复核。
 
 ## 先前各阶段的记录
 

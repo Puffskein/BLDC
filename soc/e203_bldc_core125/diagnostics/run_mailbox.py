@@ -9,7 +9,7 @@ import run_checks as checks
 
 def main():
     src=checks.sources()
-    out=root/'verification/mailbox'
+    out=root/'verification/timing/mailbox'
     out.mkdir(parents=True,exist_ok=True)
     record=out/'summary.json'
     record.write_text('{"status":"RUNNING"}\n',encoding='utf8')

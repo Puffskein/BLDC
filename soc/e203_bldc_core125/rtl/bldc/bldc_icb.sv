@@ -25,7 +25,7 @@ module bldc_icb #(
     wire s_cmd_valid, m_cmd_valid;
     wire s_cmd_ready, m_cmd_ready;
     wire [2:0] s_cmd_opcode, m_cmd_opcode;
-    wire [31:0] s_cmd_arg, m_cmd_arg;
+    wire [24:0] s_cmd_arg, m_cmd_arg;
     wire s_cmd_done, m_cmd_done;
     wire [3:0] s_cmd_result, m_cmd_result;
     wire s_stop_req, m_stop_req;
@@ -59,7 +59,7 @@ module bldc_icb #(
         .snap_ready_i(s_snap_ready),
         .snap_done_i(s_snap_done),
         .snap_data_i(s_snap_data));
-    bldc_cdc #(.CFG_W(103), .SNAP_W(82)) u_cdc (
+    bldc_cdc #(.CFG_W(103), .SNAP_W(82), .CMD_ARG_W(25)) u_cdc (
         .clk_bus_i(clk_bus_i), .rst_bus_ni(rst_bus_ni),
         .clk_motor_i(clk_motor_i), .rst_motor_ni(rst_motor_ni),
         .safe_async_ni(safe_async_ni), .rst_bus_link_no(rst_b_n),
@@ -100,7 +100,10 @@ module bldc_icb #(
         .m_snap_data_i(m_snap_data));
     // The motor port is logical active-high. The separate board wrapper
     // owns polarity and the independent physical output interlock.
-    bldc_core #(.DT_W(12), .MIN_DEAD_TICKS(MIN_DEAD_TICKS),
+    // rst_m_n includes bus, motor and safety resets, released on clk_motor_i.
+    // Share it with the core. Raw safety remains an output interlock.
+    bldc_core #(.DT_W(12), .MIN_DEAD_TICKS(MIN_DEAD_TICKS), .LINK_RESET_SYNCED(1),
+        .CMD_PRECHECKED(1),
         .PHASE_TIMEOUT_TICKS(PHASE_TIMEOUT_TICKS), .TIMEOUT_TICKS(TIMEOUT_TICKS)) u_core (
         .clk_motor_i(clk_motor_i), .rst_motor_ni(rst_m_n), .safe_async_ni(safe_async_ni),
         .break_async_i(break_async_i), .hall_async_i(hall_async_i),
@@ -113,7 +116,7 @@ module bldc_icb #(
         .cmd_valid_i(m_cmd_valid),
         .cmd_ready_o(m_cmd_ready),
         .cmd_opcode_i(m_cmd_opcode),
-        .cmd_arg_i(m_cmd_arg),
+        .cmd_arg_i({7'b0, m_cmd_arg}),
         .cmd_done_o(m_cmd_done),
         .cmd_result_o(m_cmd_result),
         .stop_req_i(m_stop_req),

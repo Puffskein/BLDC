@@ -69,7 +69,7 @@ module tb_mailbox;
         `U.u_cfg.m_valid_o,`U.u_cfg.m_ready_i,`U.u_cfg.m_done_i,`U.u_cfg.ack_sync,
         `U.u_cfg.s_done_o,`U.u_cfg.s_data_i,`U.u_cfg.m_data_o,
         `U.u_cfg.m_result_i,`U.u_cfg.s_result_o);
-    mailbox_probe #(.DW(35),.RW(4),.ID(1)) cmd (
+    mailbox_probe #(.DW(28),.RW(4),.ID(1)) cmd (
         `U.u_cmd.s_clk_i,`U.u_cmd.m_clk_i,`U.u_cmd.s_valid_i,`U.u_cmd.s_ready_o,
         `U.u_cmd.m_valid_o,`U.u_cmd.m_ready_i,`U.u_cmd.m_done_i,`U.u_cmd.ack_sync,
         `U.u_cmd.s_done_o,`U.u_cmd.s_data_i,`U.u_cmd.m_data_o,

@@ -1,5 +1,7 @@
 # E203 搭载合并版 Core 的验证记录
 
+> 下文对应 `d01fe7a` 的 18 MHz 历史基线。当前工程使用 20 MHz，见 [Timing4 说明](../README.md)。
+
 2026 年 12 月 16 日。目标为 Tang Primer 25K，器件 GW5A-LV25MG121NC1/I0。采用 Gowin Education 1.9.11.03，板上输入 50 MHz，CPU 与总线 18 MHz，电机域 100 MHz。独立 Core 的 125 MHz 测试使用寄存器包围的测试顶层，本次接入完整 E203 且维持原 PLL。板顶有四个外部引脚，Hall、Break 和六路逻辑输出在片内回环。
 
 ## 功能通过

@@ -6,8 +6,7 @@ case "${1:-rtl}" in
     firmware) exec python3 -B tools/build_firmware.py ;;
     cpu)      exec python3 -B sim/run_checks.py --cpu-only ;;
     soc)
-        python3 -B tools/build_firmware.py
-        python3 -B sim/run_checks.py --soc
+        python3 -B sim/run_timing.py --soc
         exec python3 -B tools/check_results.py
         ;;
     check)    exec python3 -B tools/check_results.py ;;

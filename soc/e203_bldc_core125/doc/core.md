@@ -1,4 +1,4 @@
-# 100 MHz Core 与 18 MHz 寄存器之间的接口
+# 100 MHz Core 与 20 MHz 寄存器之间的接口
 
 本工程的 `rtl/bldc/bldc_core.sv` 沿用第 4 阶段协议。`rtl/bldc/bldc_icb.sv` 固定 DT_W=12、CFG=103、SNAP=82。总线偏移及软件访问顺序见[寄存器与 CDC](registers.md)。
 
@@ -19,7 +19,7 @@
 |snap_valid_i、snap_ready_o|入 1、出 1|请求锁存快照|
 |snap_done_o、snap_data_o|出 1、出 82|完成脉冲和冻结结果，直到下一次接收快照或复位|
 |stop_req_i、stop_ack_o|入 1、出 1|独立高电平请求，输出被禁止，采样后应答跟随请求。返回低后才结束一轮|
-|irq_motor_o|出 1|寄存后的电平请求，经 u_irq_cdc 两级同步后送到 18 MHz 域|
+|irq_motor_o|出 1|寄存后的电平请求，经 u_irq_cdc 两级同步后送到 20 MHz 域|
 |hi_on_o、lo_on_o|各出 3|[0]=U、[1]=V、[2]=W，1 表示请求导通。全 0 为芯片内部关闭状态。板级极性转换另做|
 
 - valid 与 ready 同时为 1 的沿接收。源端在该沿后撤回 valid，不能因等待 done 重复提交。ready 拉低时保持 valid 和数据。结果在下一笔完成前保持。复位取消在途事务，复位后不得等待旧完成。

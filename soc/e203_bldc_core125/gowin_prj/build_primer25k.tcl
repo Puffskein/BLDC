@@ -23,6 +23,9 @@ set_option -output_base_name e203_bldc_soc
 # This option frees configuration pins; it does not disable the E203 RTL CPU.
 set_option -use_cpu_as_gpio 1
 set_option -timing_driven 1
-set_option -place_option 1
-set_option -route_option 1
+# Compare the pinned settings with this tool version's defaults.
+if {![info exists ::env(BLDC_PNR_DEFAULTS)] || $::env(BLDC_PNR_DEFAULTS) ne "1"} {
+    set_option -place_option 1
+    set_option -route_option 1
+}
 run all

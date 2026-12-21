@@ -37,9 +37,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--soc',action='store_true',help='also execute the checked CPU image')
     parser.add_argument('--cpu-only',action='store_true',help='only the full CPU test')
+    parser.add_argument('--timing',action='store_true',help='isolated results plus CPU interrupt VCD')
     args=parser.parse_args()
     soc=args.soc or args.cpu_only
-    out=ROOT/'verification'/('cpu' if args.cpu_only else 'soc' if soc else 'rtl')
+    out=ROOT/'verification'/('timing/soc' if args.timing else 'cpu' if args.cpu_only else 'timing/soc_standalone' if soc else 'rtl')
     out.mkdir(parents=True,exist_ok=True)
     summary=out/'summary.json'
     data={'status':'RUNNING','real_cpu':soc,'physical_motor_pins':False,'tests':[]}
@@ -82,7 +83,11 @@ def main():
                     '-o','sim/build/'+top+'.vvp',*files])
             def simulate(top,marker,offset=None):
                 opt=[] if offset is None else ['+OFFSET_PS='+str(offset)]
+                if args.timing and top=='tb_soc_bldc':
+                    opt.append('+irq_wave')
                 run(top+('' if offset is None else '_'+str(offset)),['vvp','-i','build/'+top+'.vvp',*opt],marker,root/'sim')
+                if '+irq_wave' in opt:
+                    shutil.copyfile(root/'sim/cpu_irq.vcd',out/'cpu_irq.vcd')
             full=['-f','sim/build/sources.f']
             pll=['sim/primer25k/plla_test_model.v']
             if not args.cpu_only:

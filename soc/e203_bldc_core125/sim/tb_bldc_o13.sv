@@ -144,7 +144,7 @@ endmodule
 module tb_bldc_o13;
     reg clk=0, rst_n=0, motorclk=0, safety=1, brake=0;
     reg [2:0] hall=1;
-    always #27.778 clk=~clk;
+    always #25 clk=~clk;
     always #5 motorclk=~motorclk;
     wire [2:0] hi,lo;
     wire source40,ext_irq;

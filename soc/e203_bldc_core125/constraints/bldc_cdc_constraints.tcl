@@ -1,6 +1,7 @@
 # Gowin SUG940 set_false_path / set_max_delay / set_min_delay syntax.
-# INTEGRATION TEMPLATE, not a routed-design timing sign-off.
-# Source AFTER the real PLL/generated-clock constraints and endpoint map.
+# Optional exact-pin variant for an audited, post-synthesis map only.
+# The active primer25k.sdc uses scoped patterns from tools/cdc_sdc.py.
+# Replace that generated block when using this variant. Do not stack them.
 # No set_clock_groups -asynchronous and no clock-to-clock false paths.
 # A missing map is an ERROR, never a silently empty constraint.
 
@@ -25,15 +26,23 @@ foreach pair $bldc_sync_pairs {
     if {[llength $from_pin] != 1 || [llength $to_pin] != 1} {
         error "BLDC CDC: missing/ambiguous sync endpoint: $pair"
     }
-    # Only the asynchronous launch to FIRST-stage D is excepted.
-    # meta_q -> sync_q must retain ordinary local setup/hold analysis.
-    set_false_path -from $from_pin -to $to_pin
+    # Bound only the remote launch to FIRST-stage D. Never cut both clocks.
+    # Keep meta_q -> sync_q and all asynchronous controls normally timed.
+    if {[regexp {/(u_req_sync|u_stop_req|u_bus_up)/meta_q_s[0-9]+/D$} $to_name]} {
+        set limit 10.000
+    } elseif {[regexp {/(u_ack_sync|u_stop_ack|u_motor_up|u_irq_cdc)/meta_q_s[0-9]+/D$} $to_name]} {
+        set limit 50.000
+    } else {
+        error "BLDC CDC: review first-stage pin: $to_name"
+    }
+    set_max_delay -from $from_pin -to $to_pin $limit
+    set_min_delay -from $from_pin -to $to_pin 0.000
 }
 # Each bundle is {name launch_Q_pin_list capture_D_pin_list max_delay_ns}.
-# cfg: frozen B regs -> M active fields (all destinations, including fanout).
-# cmd: frozen B opcode/arg -> M consuming registers.
+# cfg: frozen B regs -> u_cfg/g_rx.data_q only.
+# cmd: frozen B opcode/arg -> u_cmd/g_rx.data_q only.
 # cfg_result / cmd_result / snapshot: M held result -> B result registers.
-# Conservative initial budgets for 18/100 MHz: B->M 10 ns, M->B 55.556 ns.
+# Conservative initial budgets for 20/100 MHz: B->M 10 ns, M->B 50.000 ns.
 # These are not measured slack. Recalculate on clock changes and confirm the
 # tool's clock-latency/uncertainty accounting in the detailed timing report.
 if {[llength $bldc_bundle_paths] != 5} { error "BLDC CDC: expected 5 data bundles" }
@@ -47,7 +56,7 @@ if {[lsort $names] ne [lsort {cfg cmd cfg_result cmd_result snapshot}]} {
 }
 foreach path $bldc_bundle_paths {
     lassign $path name launch capture budget
-    if {![string is double -strict $budget] || $budget > ([expr {$name in {cfg cmd} ? 10.0 : 55.556}])} {
+    if {![string is double -strict $budget] || $budget > ([expr {$name in {cfg cmd} ? 10.0 : 50.000}])} {
         error "BLDC CDC: invalid delay budget"
     }
     if {[llength $launch] == 0 || [llength $capture] == 0 || $budget <= 0} {

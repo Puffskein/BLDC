@@ -12,12 +12,14 @@ module bldc_regs (
     output reg cfg_valid_o, input wire cfg_ready_i, cfg_done_i,
     output reg [102:0] cfg_data_o, input wire [3:0] cfg_result_i,
     output reg cmd_valid_o, input wire cmd_ready_i, cmd_done_i,
-    output reg [2:0] cmd_opcode_o, output reg [31:0] cmd_arg_o,
+    output reg [2:0] cmd_opcode_o, output reg [24:0] cmd_arg_o,
     input wire [3:0] cmd_result_i,
     output reg snap_valid_o, input wire snap_ready_i, snap_done_i,
     input wire [81:0] snap_data_i,
     output reg stop_req_o, input wire stop_ack_i
 );
+    localparam integer DT_W = 12;
+    `include "bldc_defs.svh"
     localparam [11:0] ID=0, STATUS=4, FLAGS=8, RESULT=12,
         RATE=16, CCR_U=20, CCR_V=24, CCR_W=28, MODE=32, HALL_CFG=36,
         COMMIT=40, ARG=44, CMD=48, SNAP_REQ=52, STOP=56, SEQ=60, APPLIED=64,
@@ -140,7 +142,12 @@ module bldc_regs (
                 accept_seq<=accept_seq+1'b1; cfg_busy<=1; cfg_valid_o<=1;
             end
             if (command && !reject_cmd) begin
-                cmd_arg_o<=argument; cmd_opcode_o<=wd[2:0]; cmd_busy<=1; cmd_valid_o<=1;
+                // Validate all 32 ARG bits before narrowing. The readable
+                // shadow remains intact, even if the operation is invalid.
+                cmd_opcode_o <= checked_opcode(wd[2:0], argument);
+                cmd_arg_o <= argument[24:0];
+                cmd_busy <= 1;
+                cmd_valid_o <= 1;
             end
             if (request && !reject_snap) begin
                 snap_valid_o<=1; snap_busy<=1; snap_ok<=0;

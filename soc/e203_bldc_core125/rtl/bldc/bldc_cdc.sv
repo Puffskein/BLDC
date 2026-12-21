@@ -3,7 +3,8 @@
 module bldc_cdc #(
     parameter integer DT_W = 12,
     parameter integer CFG_W = 91 + DT_W,
-    parameter integer SNAP_W = 82
+    parameter integer SNAP_W = 82,
+    parameter integer CMD_ARG_W = 32
 ) (
     input wire clk_bus_i, rst_bus_ni, clk_motor_i, rst_motor_ni,
     input wire safe_async_ni,
@@ -16,10 +17,10 @@ module bldc_cdc #(
     output wire [CFG_W-1:0] m_cfg_data_o,
     input wire m_cfg_done_i, input wire [3:0] m_cfg_result_i,
     input wire s_cmd_valid_i, output wire s_cmd_ready_o,
-    input wire [2:0] s_cmd_opcode_i, input wire [31:0] s_cmd_arg_i,
+    input wire [2:0] s_cmd_opcode_i, input wire [CMD_ARG_W-1:0] s_cmd_arg_i,
     output wire s_cmd_done_o, output wire [3:0] s_cmd_result_o,
     output wire m_cmd_valid_o, input wire m_cmd_ready_i,
-    output wire [2:0] m_cmd_opcode_o, output wire [31:0] m_cmd_arg_o,
+    output wire [2:0] m_cmd_opcode_o, output wire [CMD_ARG_W-1:0] m_cmd_arg_o,
     input wire m_cmd_done_i, input wire [3:0] m_cmd_result_i,
     input wire s_stop_req_i, output wire s_stop_ack_o,
     output wire m_stop_req_o, input wire m_stop_ack_i,
@@ -32,7 +33,8 @@ module bldc_cdc #(
     wire reset_all_n = rst_bus_ni & rst_motor_ni & safe_async_ni;
     wire motor_up_bus, bus_up_motor;
     wire cfg_ready, cmd_ready, unused_snap_data;
-    wire [34:0] cmd_bundle;
+    localparam integer CMD_W = 3 + CMD_ARG_W;
+    wire [CMD_W-1:0] cmd_bundle;
     bldc_cdc_reset_sync u_bus_reset(clk_bus_i, reset_all_n, rst_bus_link_no);
     bldc_cdc_reset_sync u_motor_reset(clk_motor_i, reset_all_n, rst_motor_link_no);
     bldc_cdc_sync u_motor_up(clk_bus_i, rst_bus_link_no, rst_motor_link_no, motor_up_bus);
@@ -44,7 +46,7 @@ module bldc_cdc #(
     // Motor core must consume/abort old requests while stop is asserted.
     assign s_cfg_ready_o = cfg_ready && !s_stop_req_i;
     assign s_cmd_ready_o = cmd_ready && !s_stop_req_i;
-    bldc_cdc_mailbox #(.DATA_W(CFG_W), .RESULT_W(4)) u_cfg (
+    bldc_cdc_mailbox #(.DATA_W(CFG_W), .RESULT_W(4), .REGISTER_RX(1)) u_cfg (
         .s_clk_i(clk_bus_i), .s_rst_ni(rst_bus_link_no), .s_link_up_i(s_link_up_o),
         .s_valid_i(s_cfg_valid_i && !s_stop_req_i), .s_ready_o(cfg_ready),
         .s_data_i(s_cfg_data_i), .s_done_o(s_cfg_done_o), .s_result_o(s_cfg_result_o),
@@ -52,7 +54,7 @@ module bldc_cdc #(
         .m_valid_o(m_cfg_valid_o), .m_ready_i(m_cfg_ready_i), .m_data_o(m_cfg_data_o),
         .m_done_i(m_cfg_done_i), .m_result_i(m_cfg_result_i)
     );
-    bldc_cdc_mailbox #(.DATA_W(35), .RESULT_W(4)) u_cmd (
+    bldc_cdc_mailbox #(.DATA_W(CMD_W), .RESULT_W(4), .REGISTER_RX(1)) u_cmd (
         .s_clk_i(clk_bus_i), .s_rst_ni(rst_bus_link_no), .s_link_up_i(s_link_up_o),
         .s_valid_i(s_cmd_valid_i && !s_stop_req_i), .s_ready_o(cmd_ready),
         .s_data_i({s_cmd_opcode_i, s_cmd_arg_i}), .s_done_o(s_cmd_done_o), .s_result_o(s_cmd_result_o),

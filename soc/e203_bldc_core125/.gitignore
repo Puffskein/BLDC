@@ -1,4 +1,8 @@
-firmware/base/build/
+/firmware/base/build/*
+!/firmware/base/build/e203_bldc_soc.elf
+!/firmware/base/build/e203_bldc_soc.bin
+!/firmware/base/build/ram.hex
+!/firmware/base/build/primer25k_firmware.json
 sim/build/
 gowin_prj/impl/
 verification/
@@ -8,3 +12,5 @@ __pycache__/
 *.vvp
 *.vcd
 *.fs
+/boundary/run_*/
+*.pyc

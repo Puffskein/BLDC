@@ -3462,17 +3462,17 @@ sirv_gnrl_icb32towishb8 # (
   // O13, 0x1004_0000..0x1004_0fff. Signal names are inherited from
   // the E203 fabric. This slave speaks ICB directly with no AXI conversion.
   wire bldc_ok_n = safe_async_ni & rst_n & bus_rst_n;
-  wire bldc_bus_rst_n, bldc_motor_rst_n;
+  wire bldc_bus_rst_n;
   bldc_cdc_reset_sync u_bldc_bus_reset (
     // A link reset cannot cancel a response owned by the live ICB master.
     .clk_i(clk), .async_rst_ni(rst_n & bus_rst_n), .rst_no(bldc_bus_rst_n)
   );
-  bldc_cdc_reset_sync u_bldc_motor_reset (
-    .clk_i(clk_motor_i), .async_rst_ni(bldc_ok_n), .rst_no(bldc_motor_rst_n)
-  );
+  // No separate motor reset pin in this SoC. u_cdc/u_motor_reset is
+  // the single motor-domain release chain for the link and the core.
+  // The asynchronous safety input below still shuts off the output gate.
   bldc_icb u_bldc (
     .clk_bus_i(clk), .rst_bus_ni(bldc_bus_rst_n),
-    .clk_motor_i(clk_motor_i), .rst_motor_ni(bldc_motor_rst_n),
+    .clk_motor_i(clk_motor_i), .rst_motor_ni(1'b1),
     .icb_cmd_valid_i(expl_axi_icb_cmd_valid),
     .icb_cmd_ready_o(expl_axi_icb_cmd_ready),
     .icb_cmd_addr_i (expl_axi_icb_cmd_addr),

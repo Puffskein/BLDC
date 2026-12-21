@@ -5,12 +5,14 @@
 //   until s_done_o (which includes return-to-zero cleanup).
 // - Destination owns/freeze m_result_i at m_done_i and holds it until the
 //   next m_valid_o/m_ready_i acceptance. done itself is a LOCAL pulse.
-// - No full payload copy is made here. Bundled-data paths require explicit
+// - REGISTER_RX captures a frozen payload after the synchronized request.
+//   All bundled-data paths (including the return path) require explicit
 //   physical delay bounds; two-flop CONTROL synchronization is not enough.
 // - Either endpoint reset MUST reset both endpoints and their owners.
 module bldc_cdc_mailbox #(
     parameter integer DATA_W = 1,
-    parameter integer RESULT_W = 4
+    parameter integer RESULT_W = 4,
+    parameter integer REGISTER_RX = 0
 ) (
     input wire s_clk_i, s_rst_ni, s_link_up_i,
     input wire s_valid_i, output wire s_ready_o,
@@ -28,8 +30,33 @@ module bldc_cdc_mailbox #(
     bldc_cdc_sync u_req_sync(m_clk_i, m_rst_ni, req_q, req_sync);
     bldc_cdc_sync u_ack_sync(s_clk_i, s_rst_ni, ack_q, ack_sync);
     assign s_ready_o = s_link_up_i && (state_q == IDLE) && !s_done_o;
-    assign m_valid_o = m_link_up_i && req_sync && !active_q && !ack_q;
-    assign m_data_o = s_data_i;
+    wire offered = m_link_up_i && req_sync && !active_q && !ack_q;
+    generate if (REGISTER_RX != 0) begin : g_rx
+        // Sample only once per synchronized request. Keep the word through
+        // downstream processing (including a possible PWM frame wait).
+        (* syn_preserve = 1 *) reg [DATA_W-1:0] data_q;
+        reg valid_q;
+        // Reset only the ownership bit. Until valid_q, payload bits are
+        // don't-care (including stale data after reset). This avoids
+        // extra asynchronous reset loads across the two receiver banks.
+        always @(posedge m_clk_i)
+            if (offered && !valid_q) data_q <= s_data_i;
+        always @(posedge m_clk_i or negedge m_rst_ni) begin
+            if (!m_rst_ni) begin
+                valid_q <= 1'b0;
+            end else if (valid_q) begin
+                // STOP must let the core consume and abort the old request.
+                if (m_valid_o && m_ready_i) valid_q <= 1'b0;
+            end else if (offered) begin
+                valid_q <= 1'b1;
+            end
+        end
+        assign m_data_o = data_q;
+        assign m_valid_o = valid_q && m_link_up_i;
+    end else begin : g_direct
+        assign m_valid_o = offered;
+        assign m_data_o = s_data_i;
+    end endgenerate
 
     always @(posedge s_clk_i or negedge s_rst_ni) begin
         if (!s_rst_ni) begin

@@ -8,7 +8,7 @@ localparam [2:0] START=0, SET_PHASE=1, CLEAR_IRQ=2, CLEAR_FAULT=3, IRQ_MASK=4, S
 reg b=0, m=0, ben=1, men=1, rst=1, mrst=1, safe=1, brake=0;
 reg [2:0] hall=1;
 integer offset=0;
-always #27.778 if(ben) b=~b;
+always #25 if(ben) b=~b;
 initial begin
     if (!$value$plusargs("OFFSET_PS=%d",offset)) offset=0;
     #(offset*0.001);
@@ -52,7 +52,7 @@ end
 
 // Check the source contract independently of the mailbox internals.
 reg [102:0] frozen_cfg;
-reg [34:0] frozen_cmd;
+reg [27:0] frozen_cmd;
 reg [2:0] flight;
 always @(posedge b or negedge dut.rst_b_n) begin
     if (!dut.rst_b_n) flight=0;

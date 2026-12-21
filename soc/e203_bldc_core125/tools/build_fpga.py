@@ -33,7 +33,7 @@ def main():
         parser.error("Set BLDC_BUILD_ROOT to an existing ASCII directory")
     for folder in ("rtl", "firmware", "gowin_prj", "tools"):
         shutil.copytree(ROOT / folder, stage / folder, ignore=shutil.ignore_patterns("impl", "__pycache__"))
-    report = ROOT / "verification/fpga"
+    report = ROOT / "verification/timing/fpga"
     report.mkdir(parents=True, exist_ok=True)
     inputs = {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
               for folder in ("rtl", "gowin_prj") for p in sorted((ROOT/folder).rglob("*"))
@@ -60,8 +60,8 @@ def main():
         if bitstream.is_file():
             summary["bitstream_sha256"] = hashlib.sha256(bitstream.read_bytes()).hexdigest()
         if summary["status"] == "FAIL":
-            raise RuntimeError("Gowin failed; see verification/fpga/console.log")
-        print("BUILD COMPLETE: verification/fpga/impl; review timing and pins before programming")
+            raise RuntimeError("Gowin failed; see verification/timing/fpga/console.log")
+        print("BUILD COMPLETE: verification/timing/fpga/impl; review timing and pins before programming")
     except Exception as exc:
         summary.update(status="FAIL", error=str(exc))
         raise

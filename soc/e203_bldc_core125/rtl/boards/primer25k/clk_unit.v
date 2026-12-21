@@ -5,7 +5,7 @@ module clk_unit (
     output clkout_rtc,
     input  reset,             // Active LOW, matching e203_soc_demo
     input  clkin,             // 50 MHz oscillator
-    output clkout_system,     // 18 MHz CPU / ICB clock
+    output clkout_system,     // 20 MHz CPU / ICB clock
     output clkout_motor,    // 100 MHz motor clock
     output lock               // Qualified lock, synchronously released
 );
@@ -21,14 +21,14 @@ module clk_unit (
         .SSCMDSEL_FRAC(3'b0), .MDCLK(1'b0), .MDOPC(2'b0),
         .MDAINC(1'b0), .MDWDI(8'b0)
     );
-    // VCO = 50 / 1 * 1 * 18 = 900 MHz; CLKOUT0 = 900 / 50 = 18 MHz.
+    // VCO = 50 / 1 * 1 * 18 = 900 MHz; CLKOUT0 = 900 / 45 = 20 MHz.
     defparam pll.FCLKIN = "50";
     defparam pll.IDIV_SEL = 1;
     defparam pll.FBDIV_SEL = 1;
     defparam pll.MDIV_SEL = 18;
     defparam pll.MDIV_FRAC_SEL = 0;
     defparam pll.CLKFB_SEL = "INTERNAL";
-    defparam pll.ODIV0_SEL = 50;
+    defparam pll.ODIV0_SEL = 45;
     defparam pll.ODIV0_FRAC_SEL = 0;
     defparam pll.CLKOUT0_EN = "TRUE";
     defparam pll.CLKOUT1_EN = "TRUE";
@@ -79,7 +79,7 @@ module clk_unit (
     assign lock = release_pipe[2];
 
     // This is the EXISTING AON/RTC domain, not a LED scan clock.
-    // 18 MHz / 512 = 35156.25 Hz, matching the old 20K clock unit.
+    // 20 MHz / 512 = 39062.5 Hz for this timing-only experiment.
     reg [8:0] rtc_div = 0 /* synthesis syn_preserve=1 */;
     always @(posedge clkout_system or negedge lock) begin
         if (!lock) rtc_div <= 0;

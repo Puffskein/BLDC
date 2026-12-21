@@ -19,9 +19,9 @@ module tb_clock;
             repeat (100) @(posedge motorclk);
             if ($realtime - stamp != 1000.0) $fatal(1, "Motor cycle != 10 ns");
             @(posedge sysclk); stamp = $realtime;
-            repeat (18) @(posedge sysclk);
+            repeat (20) @(posedge sysclk);
             if ($realtime - stamp < 999.9 || $realtime - stamp > 1000.1)
-                $fatal(1, "System clock != 18 MHz");
+                $fatal(1, "System clock != 20 MHz");
         end
     endtask
 
@@ -47,7 +47,7 @@ module tb_clock;
         if (ready !== 0 || rtcclk !== 0) $fatal(1,"External reset did not assert");
         #50; reset_n=1;
         check_qualification();
-        $display("PASS: primer25k clock control: 18/100 MHz, power-up, >=2ms lock, /512 RTC, lock loss, reset");
+        $display("PASS: primer25k clock control: 20/100 MHz, power-up, >=2ms lock, /512 RTC, lock loss, reset");
         $display("NOTE: ideal PLL fixture only; vendor PLL/PnR/board checks still required.");
         $finish;
     end

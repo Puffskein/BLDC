@@ -26,22 +26,51 @@ module bldc_pwm_10khz #(
     output wire count_step_o,
     output wire [2:0] pwm_raw_o, hi_drive_o, lo_drive_o,
     output wire release_done_o, // release synchronized; trip may still be latched
-    input  wire [2:0] cancel_i  // synchronous cancellation in Core only
+    input  wire [2:0] cancel_i, // synchronous cancellation in Core only
+    output wire break_sync_o, bad_drive_o
 );
     localparam [1:0] RIGHT = 2'd1, CENTER = 2'd2;
     localparam [12:0] MODULUS = 13'd5000;
-    // Reset / loss of qualified clock also inhibits output. Async assertion,
-    // two-clock release, then an explicit clear and a fresh START edge.
-    wire safe_n = rst_motor_ni && !break_async_i;
-    (* ASYNC_REG = "TRUE" *) reg [1:0] release_q;
-    always @(posedge clk_motor_i or negedge safe_n) begin
-        if (!safe_n) release_q <= 0;
-        else release_q <= {release_q[0], 1'b1};
+    // Fast path. Even a pulse between edges or during clock stoppage
+    // holds the output gate closed. Only the release of this capture is
+    // synchronous. Its assertion must never enter ordinary control logic.
+    (* ASYNC_REG = "TRUE", syn_preserve = 1 *) reg [1:0] break_capture_q;
+    always @(posedge clk_motor_i or posedge break_async_i) begin
+        if (break_async_i) break_capture_q <= 2'b11;
+        else if (!rst_motor_ni) break_capture_q <= 0;
+        else break_capture_q <= {break_capture_q[0],1'b0};
     end
-    wire released_n = release_q[1];
-    assign release_done_o = released_n;
+
+    // Slow path. Synchronize the stretched level in BOTH directions before
+    // it affects the timer, configuration, status, phase or IRQ machinery.
+    (* ASYNC_REG = "TRUE", syn_preserve = 1 *) reg break_meta_q, break_sync_q;
+    reg [1:0] startup_q;
+    always @(posedge clk_motor_i or negedge rst_motor_ni) begin
+        if (!rst_motor_ni) begin
+            break_meta_q <= 0;
+            break_sync_q <= 0;
+            startup_q <= 0;
+        end else begin
+            break_meta_q <= break_capture_q[1];
+            break_sync_q <= break_meta_q;
+            startup_q <= {startup_q[0],1'b1};
+        end
+    end
+    assign break_sync_o = break_sync_q;
+    assign release_done_o = startup_q[1] && !break_sync_q;
     reg armed_q, run_q, previous_start_q, previous_clear_q, configured_q;
     wire start_cfg_ok;
+    wire arm_pulse = release_done_o && clear_trip_i && !previous_clear_q &&
+                     !start_i && !run_q;
+    // This dedicated latch alone has the asynchronous Break inhibit.
+    // Its output is used ONLY at the six final drive gates. A CLEAR during
+    // capture cannot re-arm it, even before the synchronous fault arrives.
+    wire fast_reset_n = rst_motor_ni && !break_capture_q[1];
+    (* syn_preserve = 1 *) reg fast_armed_q;
+    always @(posedge clk_motor_i or negedge fast_reset_n)
+        if (!fast_reset_n) fast_armed_q <= 0;
+        else if (arm_pulse) fast_armed_q <= 1;
+
     // Sample even while tripped, including the two release clocks. A CLEAR
     // held across reset/Break or rejected alongside START must not retry.
     // A fresh pulse on the first eligible clock must still be recognized.
@@ -49,21 +78,27 @@ module bldc_pwm_10khz #(
         if (!rst_motor_ni) previous_clear_q <= 1'b1;
         else previous_clear_q <= clear_trip_i;
 
-    always @(posedge clk_motor_i or negedge released_n) begin
-        if (!released_n) begin
+    always @(posedge clk_motor_i or negedge rst_motor_ni) begin
+        if (!rst_motor_ni) begin
+            armed_q <= 0;
+            run_q <= 0;
+            previous_start_q <= 1;
+        end else if (!release_done_o) begin
             armed_q <= 0;
             run_q <= 0;
             previous_start_q <= 1;
         end else begin
             previous_start_q <= start_i;
             // Core keeps its fault stop asserted during a qualified clear.
-            if (clear_trip_i && !previous_clear_q && !start_i && !run_q) armed_q <= 1;
+            if (arm_pulse) armed_q <= 1;
             if (stop_i) run_q <= 0;
             else if (armed_q && start_cfg_ok && start_i && !previous_start_q)
                 run_q <= 1;
         end
     end
-    assign trip_o = !safe_n || !armed_q;
+    // These status signals describe local control, which intentionally
+    // trails the immediate electrical inhibit by the synchronization delay.
+    assign trip_o = break_sync_q || !armed_q;
     assign running_o = run_q && !stop_i && !trip_o;
 
     // Store B = R - (5000-K) as a 14-bit two's complement value.
@@ -82,7 +117,7 @@ module bldc_pwm_10khz #(
     wire frame_end = count_step_o && last_slot;
     // Consume a still-valid transaction with a rejection on STOP or trip so
     // it cannot apply later as a stale request. Reset flushes the interface.
-    assign cfg_ready_o = released_n && (stop_i || !run_q || frame_end);
+    assign cfg_ready_o = release_done_o && (stop_i || !run_q || frame_end);
     wire take_cfg = cfg_valid_i && cfg_ready_o;
     wire [15:0] twice_rate = {2'b00, rate_code_i, 1'b0};
     wire [15:0] arr_next = (align_i == CENTER) ? {3'b0, rate_code_i} :
@@ -183,7 +218,10 @@ module bldc_pwm_10khz #(
         );
     end
     // Logical 1 means conduct. The board wrapper owns the final HIN/LIN polarity.
-    assign hi_drive_o = running_o ? hi_dead : 3'b000;
-    assign lo_drive_o = running_o ? lo_dead : 3'b000;
+    // Check the synchronous deadtime outputs before the asynchronous gate.
+    assign bad_drive_o = |(hi_dead & lo_dead);
+    wire output_enable = rst_motor_ni && !break_async_i && fast_armed_q && running_o;
+    assign hi_drive_o = output_enable ? hi_dead : 3'b000;
+    assign lo_drive_o = output_enable ? lo_dead : 3'b000;
 endmodule
 `default_nettype wire
