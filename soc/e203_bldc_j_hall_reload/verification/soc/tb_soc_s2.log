@@ -1,0 +1,8 @@
+loading firmware from simulator
+
+RESET top=2104550.000 ns next_motor=2104555.000 ns gap=5.000 ns (ideal clocks)
+RESET join=2104625.000 ns meta=2104635.000 ns motor=2104645.000 ns (ideal RTL)
+UART decoder armed after SoC reset at 2146175000
+claim40=1 hall=001 pending=0004 t=2178925000
+PASS: S2 SoC GPIO3=0 trip=1 no_restart=1 claim=40
+sim/tb_soc_bldc.sv:103: $finish called at 2178926000 (1ps)

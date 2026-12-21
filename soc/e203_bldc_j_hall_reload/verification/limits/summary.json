@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "rtl/bldc/bldc_pwm.sv": "89290202bbbe8d5ce86790a63dfae8e7078e3cec64150924158bef03bdeb84b9",
+    "rtl/bldc/bldc_pwm_10khz.sv": "a0be44e02545ec3540f2aec515944f6250cd39a96bbbd2c0e7051df073a6e125",
+    "rtl/bldc/bldc_deadtime.sv": "8034cc56dfd45b54dec7f8a2d27af03d213b227f7af6d689d49ebdcd9944508a",
+    "diagnostics/tb_limits.sv": "243f63e5f9116235cfdf3314c8a8bebfcf5de38e2f1027d8fa0656c656669a10",
+    "verification/limits/test.log": "339032d7df407c2cb12122bd6794d4c2f3c074772dde3602d117acaa16b68075"
+  }
+}

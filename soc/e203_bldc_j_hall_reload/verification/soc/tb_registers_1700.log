@@ -1,0 +1,5 @@
+PASS 16 byte masks, invalid accesses, legacy RATE, held valid, response replacement
+PASS all 103 bits, error results, applied sequence and high fields
+ICB accepted=1355 responded=1355 cancelled=0 motor CFG=104 CMD=3 SNAP=0
+PASS registers W1C races, reject+done, bitwalk=103
+sim/tb_registers.sv:81: $finish called at 206550000 (1ps)

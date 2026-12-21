@@ -1,0 +1,30 @@
+Slack 1.212
+Data Arrival Time 10.409
+Data Required Time 11.621
+From u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_3_s1
+To u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/compare/ccr_u_q_5_s0
+Launch Clk motor100:[R]
+Latch Clk motor100:[R]
+AT DELAY TYPE RF FANOUT LOC NODE
+0.000 0.000 active clock edge time
+0.000 0.000 motor100
+0.000 0.000 tCL RR 751 PLL_L[1] u_soc/clk_unit/pll/CLKOUT1
+1.921 1.921 tNET RR 1 R13C6[2][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_3_s1/CLK
+2.303 0.382 tC2Q RR 3 R13C6[2][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_3_s1/Q
+2.688 0.385 tNET RR 1 R14C8[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n728_s1/I3
+3.103 0.415 tINS RR 4 R14C8[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n728_s1/F
+3.458 0.355 tNET RR 1 R13C6[1][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n728_s0/I2
+3.919 0.461 tINS RR 8 R13C6[1][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n728_s0/F
+4.462 0.542 tNET RR 1 R13C10[3][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/remaining_q_13_s7/I2
+4.959 0.498 tINS RR 11 R13C10[3][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/remaining_q_13_s7/F
+5.357 0.397 tNET RR 1 R13C13[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/hall_fault_s2/I1
+5.647 0.290 tINS RF 2 R13C13[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/hall_fault_s2/F
+6.293 0.646 tNET FF 1 R14C7[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/hall_fault_s0/I2
+6.791 0.498 tINS FR 4 R14C7[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/hall_fault_s0/F
+6.931 0.140 tNET RR 1 R14C7[1][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/cmd_check_3_s7/I1
+7.447 0.516 tINS RR 6 R14C7[1][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/cmd_check_3_s7/F
+7.612 0.165 tNET RR 1 R14C6[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/forward_cfg_s5/I2
+8.109 0.498 tINS RR 12 R14C6[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/forward_cfg_s5/F
+8.679 0.570 tNET RR 1 R15C9[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/bank_apply_4_s2/I3
+8.944 0.265 tINS RR 17 R15C9[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/bank_apply_4_s2/F
+10.409 1.465 tNET RR 1 R15C14[3][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/compare/ccr_u_q_5_s0/CE

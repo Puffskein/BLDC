@@ -1,0 +1,254 @@
+{
+  "constraints": {
+    "pairs": 22,
+    "missing": [],
+    "inactive": [],
+    "pulse_width_ns": 3.502,
+    "pnr_warnings": []
+  },
+  "status": "PASS",
+  "clocks": {
+    "clk50": 20.0,
+    "sys20": 50.0,
+    "motor100": 10.0,
+    "rtc39k": 25600.0
+  },
+  "fmax": {
+    "clk50": 221.193,
+    "sys20": 26.684,
+    "motor100": 108.688,
+    "rtc39k": 1402.739
+  },
+  "violated_endpoints": {
+    "Setup": 0,
+    "Hold": 0
+  },
+  "pins": {
+    "clk50": "E2",
+    "reset_btn": "H11",
+    "break_btn": "H10",
+    "uart_rx": "B3",
+    "uart_tx": "C3",
+    "adc_nsel_o": "F5",
+    "adc_sck_o": "A11",
+    "hall_pad_i[0]": "H5",
+    "hall_pad_i[1]": "H8",
+    "hall_pad_i[2]": "G7",
+    "adc_din_i[0]": "L5",
+    "adc_din_i[1]": "K11",
+    "adc_din_i[2]": "E11",
+    "hin_pad[0]": "G10",
+    "hin_pad[1]": "G11",
+    "hin_pad[2]": "D10",
+    "lin_pad[0]": "D11",
+    "lin_pad[1]": "B10",
+    "lin_pad[2]": "B11"
+  },
+  "resources": {
+    "Logic": 10965,
+    "Register": 5468,
+    "BSRAM": 18,
+    "I/O Port": 19,
+    "PLLA": 1
+  },
+  "worst": {
+    "setup": {
+      "ns": 0.799,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_9_s0/D",
+      "launch": "motor100:[R]",
+      "capture": "motor100:[R]"
+    },
+    "motor": {
+      "ns": 0.799,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_9_s0/D",
+      "launch": "motor100:[R]",
+      "capture": "motor100:[R]"
+    },
+    "cpu": {
+      "ns": 12.525,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_1_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_srams/u_e203_dtcm_ram/u_e203_dtcm_gnrl_ram/u_sirv_sim_ram_dtcm/mem_r_C_mem_r_C_0_0_s/CEB",
+      "launch": "sys20:[R]",
+      "capture": "sys20:[R]"
+    },
+    "motor_to_sys": {
+      "ns": 4.89,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_0_s1/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_10_s0/D",
+      "launch": "motor100:[R]",
+      "capture": "sys20:[R]"
+    },
+    "sys_to_motor": {
+      "ns": 6.686,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_reset/release_q_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_up/meta_q_s0/D",
+      "launch": "sys20:[R]",
+      "capture": "motor100:[R]"
+    },
+    "hold": {
+      "ns": 0.275,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_snap/req_q_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_snap/req_q_s0/D",
+      "launch": "sys20:[R]",
+      "capture": "sys20:[R]"
+    },
+    "recovery": {
+      "ns": 1.67,
+      "source": "u_soc/reset_count_11_s1/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_meta_q_s0/CLEAR",
+      "launch": "sys20:[F]",
+      "capture": "motor100:[R]"
+    },
+    "removal": {
+      "ns": 0.395,
+      "source": "u_soc/clk_unit/release_pipe_2_s0/Q",
+      "destination": "u_soc/clk_unit/rtc_div_0_s0/CLEAR",
+      "launch": "sys20:[R]",
+      "capture": "sys20:[R]"
+    }
+  },
+  "within_reported_motor_paths": {
+    "hall_to_cancel": null,
+    "hall_to_counter": null,
+    "hall_to_irq": {
+      "ns": 3.177,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/hall_sync_q_0_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_irq/pending_o_1_s0/D",
+      "launch": "motor100:[R]",
+      "capture": "motor100:[R]"
+    },
+    "hall_all": {
+      "ns": 2.689,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/filter_ticks_q_0_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/consecutive_q_15_s0/D",
+      "launch": "motor100:[R]",
+      "capture": "motor100:[R]"
+    },
+    "deadtime_all": {
+      "ns": 1.485,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[0].dt/drive_q_0_s0/D",
+      "launch": "motor100:[R]",
+      "capture": "motor100:[R]"
+    },
+    "counter_all": {
+      "ns": 0.799,
+      "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+      "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_9_s0/D",
+      "launch": "motor100:[R]",
+      "capture": "motor100:[R]"
+    }
+  },
+  "printed_motor_paths": 450,
+  "timing_models": [
+    "Setup Delay Model Slow 0.855V 0C C1/I0",
+    "Hold Delay Model Fast 0.945V 85C C1/I0"
+  ],
+  "hashes": {
+    "e203_bldc_soc_tr_content.html": "c7c2bc50eb657e79afb857939ded9b660bd05cad80704c93f000a9883e55b099",
+    "e203_bldc_soc.pin.html": "b5b74a74d5171c6eefba3ae728a4c1aae0c2e75de039f701269f0270ea8ab7d0",
+    "e203_bldc_soc.rpt.txt": "e4ad0bab6b052ccd7f6b463193790305364a3cc00b58844d9d98ce88a8e3cd79"
+  },
+  "bank_pins": {
+    "drivers": {
+      "u_core/u_pwm/bank_apply_2_s2/F": {
+        "fanout": 15,
+        "loads_seen": 15,
+        "groups": [
+          "arr_q"
+        ],
+        "max_net_ns": 0.59
+      },
+      "u_core/u_pwm/bank_apply_5_s2/F": {
+        "fanout": 17,
+        "loads_seen": 17,
+        "groups": [
+          "compare/ccr_v_q"
+        ],
+        "max_net_ns": 0.712
+      },
+      "u_core/u_pwm/bank_apply_4_s2/F": {
+        "fanout": 17,
+        "loads_seen": 17,
+        "groups": [
+          "compare/ccr_u_q"
+        ],
+        "max_net_ns": 0.707
+      },
+      "u_core/u_pwm/bank_apply_3_s2/F": {
+        "fanout": 15,
+        "loads_seen": 15,
+        "groups": [
+          "sync_rect_q",
+          "dead_q",
+          "align_q"
+        ],
+        "max_net_ns": 0.545
+      },
+      "u_core/u_pwm/bank_apply_6_s2/F": {
+        "fanout": 17,
+        "loads_seen": 17,
+        "groups": [
+          "compare/ccr_w_q"
+        ],
+        "max_net_ns": 0.636
+      },
+      "u_core/u_pwm/bank_apply_0_s2/F": {
+        "fanout": 13,
+        "loads_seen": 13,
+        "groups": [
+          "rate_q"
+        ],
+        "max_net_ns": 0.35
+      },
+      "u_core/u_pwm/bank_apply_1_s2/F": {
+        "fanout": 13,
+        "loads_seen": 13,
+        "groups": [
+          "skip_q"
+        ],
+        "max_net_ns": 0.547
+      }
+    },
+    "observed_pins": 107,
+    "peak_fanout": 17,
+    "location_sample_sha256": "3b8d872e9207d274fde090bf79d031b630c13bf2cb83dd66ea06a026d71b1ab8"
+  },
+  "reset_nets": {
+    "u_cdc/u_motor_reset/release_q_s0/Q": {
+      "fanout": 633,
+      "location": "R26C78[1][B]",
+      "arcs": 818,
+      "longest_ns": 2.974
+    },
+    "u_core/u_hall/filter_ticks_q_0_s0/Q": {
+      "fanout": 2,
+      "location": "R25C75[0][A]",
+      "arcs": 23,
+      "longest_ns": 1.349
+    },
+    "u_core/u_hall/hall_sync_q_0_s0/Q": {
+      "fanout": 20,
+      "location": "R2C61[0][A]",
+      "arcs": 38,
+      "longest_ns": 1.142
+    },
+    "u_core/u_hall/consecutive_q_0_s0/Q": {
+      "fanout": 4,
+      "location": "R23C76[0][B]",
+      "arcs": 16,
+      "longest_ns": 1.822
+    }
+  },
+  "under_0p5ns": 0,
+  "under_1ns": 10,
+  "meets_target": false,
+  "reset_registers": {
+    "sync_ff": 2,
+    "hall_ff": "102(102)",
+    "pwm_ff": "241(142)",
+    "sha256": "91e01e8ad5aa12fcae9a1904042cac2cab877f11d8d1525eb7972fe95e01c106"
+  }
+}

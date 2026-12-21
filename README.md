@@ -1,5 +1,15 @@
 # BLDC 实验工程
 
+## J 版 · 19 脚 SoC 与时序对照
+
+[工程与复现步骤](soc/e203_bldc_j_hall_reload/README.md) · [H/J 时序报告](soc/e203_bldc_j_hall_reload/doc/performance.md) · [19 脚 Gowin 工程](soc/e203_bldc_j_hall_reload/board19/e203_bldc_soc.gprj)
+
+J 版在 H 版基础上调整 Hall 有效性判断与 PWM 并行重载。20 MHz CPU 和 100 MHz 电机域的五组完整输出布局布线均通过 STA，其中两组的最小 Setup 余量达到 1 ns。归档顶层默认禁用功率输出，固件用于自检。尚未验证实物驱动板和电机。
+
+本分支保留 PR #9 合并后的 Timing4 工程。J 版沿用自身验证过的固件及测试，未移植 Timing4 在 bc915dd 中新增的固件和串口测试改动。请选择一个工程单独编译。
+
+发布副本将报告和 ELF 调试段中的本机目录替换为通用路径，并更新相关校验值。RTL、固件源码、BIN、ram.hex 和时序数据均与本地 J 版一致。
+
 ## Timing4 · E203 20 MHz 与电机域 100 MHz
 
 完整 SoC 位于 [soc/e203_bldc_core125](soc/e203_bldc_core125/README.md)。从这个目录打开 [Gowin 工程](soc/e203_bldc_core125/gowin_prj/e203_bldc_soc.gprj)。仓库根目录的 `rtl/` 与 `soc/e203/` 保留原有独立基线，递归导入全仓库会引入同名模块。

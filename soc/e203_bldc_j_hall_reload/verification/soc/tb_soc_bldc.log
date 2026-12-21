@@ -1,0 +1,16 @@
+loading firmware from simulator
+
+RESET top=2104550.000 ns next_motor=2104555.000 ns gap=5.000 ns (ideal clocks)
+RESET join=2104625.000 ns meta=2104635.000 ns motor=2104645.000 ns (ideal RTL)
+UART decoder armed after SoC reset at 2146175000
+claim40=1 hall=001 pending=0001 t=2277075000
+claim40=2 hall=011 pending=0002 t=2294025000
+claim40=3 hall=010 pending=0002 t=2313575000
+claim40=4 hall=110 pending=0003 t=2378175000
+claim40=5 hall=100 pending=0002 t=2398775000
+claim40=6 hall=101 pending=0002 t=2419375000
+claim40=7 hall=001 pending=0003 t=2478475000
+claim40=8 hall=001 pending=0004 t=2499225000
+PASS: E203 BLDC CPU UART=BLDC_OK O13=233 traps=8 claims=8 completes=8 frames=3 Hall=6 phases=7 sectors=111111 max_phase_ticks=908 Break=1 WFI=1
+sim/tb_soc_bldc.sv:223: $finish called at 3320075000 (1ps)
+BLDC_OK

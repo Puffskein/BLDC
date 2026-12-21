@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "sha256": {
+    "bldc_cdc.sv": "4e4fc979cad639896783a71d8af98e00b0840566e045b913a7519362abeb3723",
+    "bldc_cdc_mailbox.sv": "7050c25eee7718b462075009aef095259ee686231d5e89a30448ca98bfb73850",
+    "bldc_cdc_sync.sv": "a26d52120110e9358d23aeaaec0454310ace33cefa80faf2d1734598d205c47e",
+    "bldc_core.sv": "17b64b741405591f389746fce516108919367db35b8d92fa8e6518adb179385f",
+    "bldc_deadtime.sv": "8034cc56dfd45b54dec7f8a2d27af03d213b227f7af6d689d49ebdcd9944508a",
+    "bldc_defs.svh": "6685c44f07c17233da458f59ff861e26625786e3a656912806a61afef472fbd9",
+    "bldc_hall.sv": "c490d4141cfd0b8a183138fdb5d62017d60aef8fe1cde81ee089303be0ff6210",
+    "bldc_icb.sv": "ccd092ab47470d7c6c425716fbc4510cf106efe8f033e9be5706b4688e325e7c",
+    "bldc_irq.sv": "7f9286dd04196ecbd5f0483e49bc93afabe5777b589be3da2f717fe506eebf7b",
+    "bldc_pwm.sv": "89290202bbbe8d5ce86790a63dfae8e7078e3cec64150924158bef03bdeb84b9",
+    "bldc_pwm_10khz.sv": "a0be44e02545ec3540f2aec515944f6250cd39a96bbbd2c0e7051df073a6e125",
+    "bldc_regs.sv": "d3998a0f80ff9a8b981fb5011b9fa96d41c28495a99317de91e56ad21eb06a32",
+    "bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7",
+    "master.svh": "64af86775dc3471a2e4b7d17c1f9016b8f3b5bca8cf66bdfc5401f2dd96abb62",
+    "bldc_hall_timing3.sv": "5311e60e89328c0915ee67eb51f367dee106d0dd38da05d679c876020fedd392",
+    "tb_timing.sv": "cc7e76a79cc9e6aebd4b47498e8d0722e026ab8a7805a5ea89ac48a7dac1f46c",
+    "tb_joint.sv": "639df247a2056a3f705d10d53a699705b9bf540e702c70b5decd20d14160732f",
+    "tb_break_focus.sv": "2f0b0c0d0659539b0ec93dde40ff26a445037c810229971e416719649adac80e",
+    "tb_rx_frame.sv": "9c620e73173042cdb94e87f7ae321f8ef365d69dd55b682da8788f06e77aa709",
+    "tb_cmd_format.sv": "e1667b59595a137835335b83cedd1e53feb8864201bde0b5543222b05ed4f3b8",
+    "tb_hall_pipeline.sv": "06dff42ca84c0de3ed12502cdf2168398d676744e2d81ea26d78e2762381a352",
+    "tb_hall_edge.sv": "395a7077570310e8e1662b958e52950334e2e9af64cc86bbd565660d2f9dc689",
+    "tb_hall_frame.sv": "4ee61ef23e2f32a8ef8fb5ff0a60b8cbedcb766b0cb9dc2b69311d739f78431b"
+  },
+  "passed": 46,
+  "log_sha256": "8e08ecc04d73b0fb322721463ddcede924b21580d485d98a5a77ed6f1da8a9b1"
+}

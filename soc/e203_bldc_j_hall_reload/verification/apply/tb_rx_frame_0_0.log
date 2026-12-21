@@ -1,0 +1,4 @@
+ICB accepted=63 responded=63 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=0 capture=F_delta_0 take=F_delta_1 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208850000 (1ps)
+LOCKSTEP checked=20851 committed=2 vetoed=0

@@ -1,0 +1,5 @@
+PASS O13 claim=40 cause=0001 clear/complete, no duplicate
+PASS O13 claim=40 cause=0002 clear/complete, no duplicate
+PASS O13 claim=40 cause=0004 clear/complete, no duplicate
+PASS O13+PLIC PWM/Hall/Break interrupts=3 PPI accepted=101 responded=100 cancelled=1
+sim/tb_bldc_o13.sv:276: $finish called at 132800000 (1ps)

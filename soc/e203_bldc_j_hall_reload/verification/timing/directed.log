@@ -1,0 +1,206 @@
+RX load K=3750 t=             4005000
+RX taken K=3750 t=             4015000
+ICB accepted=120 responded=120 cancelled=0 motor CFG=1 CMD=9 SNAP=3
+PASS timing offset_ps=0 RX, Break E1-E4, SNAP, IRQ, reset release
+tb_timing.sv:124: $finish called at 19500000 (1ps)
+RX load K=3750 t=             3847000
+RX taken K=3750 t=             3857000
+ICB accepted=115 responded=115 cancelled=0 motor CFG=1 CMD=9 SNAP=3
+PASS timing offset_ps=1700 RX, Break E1-E4, SNAP, IRQ, reset release
+tb_timing.sv:124: $finish called at 18700000 (1ps)
+RX load K=3750 t=             3848000
+RX taken K=3750 t=             3858000
+ICB accepted=115 responded=115 cancelled=0 motor CFG=1 CMD=9 SNAP=3
+PASS timing offset_ps=2777 RX, Break E1-E4, SNAP, IRQ, reset release
+tb_timing.sv:124: $finish called at 18700000 (1ps)
+RX load K=3750 t=             3848000
+RX taken K=3750 t=             3858000
+ICB accepted=115 responded=115 cancelled=0 motor CFG=1 CMD=9 SNAP=3
+PASS timing offset_ps=2778 RX, Break E1-E4, SNAP, IRQ, reset release
+tb_timing.sv:124: $finish called at 18700000 (1ps)
+RX load K=3750 t=             3848000
+RX taken K=3750 t=             3858000
+ICB accepted=115 responded=115 cancelled=0 motor CFG=1 CMD=9 SNAP=3
+PASS timing offset_ps=2779 RX, Break E1-E4, SNAP, IRQ, reset release
+tb_timing.sv:124: $finish called at 18700000 (1ps)
+PASS A Break + pending CFG + queued START + STOP, RESULT=44 APPLIED=1, IRQ cleared alone
+PASS B motor reset + held Break, no replay, fault re-latched, IRQ after unmask, no auto-run
+PASS C Break delta_from_F_ns=-33 K=5000 APPLIED=1 fault=1 run=0
+PASS C Break delta_from_F_ns=-3 K=4000 APPLIED=2 fault=1 run=0
+PASS C Break delta_from_F_ns=2 K=4000 APPLIED=2 fault=1 run=0
+ICB accepted=342 responded=342 cancelled=0 motor CFG=8 CMD=24 SNAP=4
+PASS joint offset_ps=0
+tb_joint.sv:128: $finish called at 350600000 (1ps)
+PASS A Break + pending CFG + queued START + STOP, RESULT=44 APPLIED=1, IRQ cleared alone
+PASS B motor reset + held Break, no replay, fault re-latched, IRQ after unmask, no auto-run
+PASS C Break delta_from_F_ns=-33 K=5000 APPLIED=1 fault=1 run=0
+PASS C Break delta_from_F_ns=-3 K=4000 APPLIED=2 fault=1 run=0
+PASS C Break delta_from_F_ns=2 K=4000 APPLIED=2 fault=1 run=0
+ICB accepted=319 responded=319 cancelled=0 motor CFG=8 CMD=24 SNAP=4
+PASS joint offset_ps=1700
+tb_joint.sv:128: $finish called at 347600000 (1ps)
+PASS A Break + pending CFG + queued START + STOP, RESULT=44 APPLIED=1, IRQ cleared alone
+PASS B motor reset + held Break, no replay, fault re-latched, IRQ after unmask, no auto-run
+PASS C Break delta_from_F_ns=-33 K=5000 APPLIED=1 fault=1 run=0
+PASS C Break delta_from_F_ns=-3 K=4000 APPLIED=2 fault=1 run=0
+PASS C Break delta_from_F_ns=2 K=4000 APPLIED=2 fault=1 run=0
+ICB accepted=319 responded=319 cancelled=0 motor CFG=8 CMD=24 SNAP=4
+PASS joint offset_ps=2777
+tb_joint.sv:128: $finish called at 347600000 (1ps)
+PASS A Break + pending CFG + queued START + STOP, RESULT=44 APPLIED=1, IRQ cleared alone
+PASS B motor reset + held Break, no replay, fault re-latched, IRQ after unmask, no auto-run
+PASS C Break delta_from_F_ns=-33 K=5000 APPLIED=1 fault=1 run=0
+PASS C Break delta_from_F_ns=-3 K=4000 APPLIED=2 fault=1 run=0
+PASS C Break delta_from_F_ns=2 K=4000 APPLIED=2 fault=1 run=0
+ICB accepted=319 responded=319 cancelled=0 motor CFG=8 CMD=24 SNAP=4
+PASS joint offset_ps=2778
+tb_joint.sv:128: $finish called at 347600000 (1ps)
+PASS A Break + pending CFG + queued START + STOP, RESULT=44 APPLIED=1, IRQ cleared alone
+PASS B motor reset + held Break, no replay, fault re-latched, IRQ after unmask, no auto-run
+PASS C Break delta_from_F_ns=-33 K=5000 APPLIED=1 fault=1 run=0
+PASS C Break delta_from_F_ns=-3 K=4000 APPLIED=2 fault=1 run=0
+PASS C Break delta_from_F_ns=2 K=4000 APPLIED=2 fault=1 run=0
+ICB accepted=319 responded=319 cancelled=0 motor CFG=8 CMD=24 SNAP=4
+PASS joint offset_ps=2779
+tb_joint.sv:128: $finish called at 347600000 (1ps)
+PASS trip isolation, stopped clock, held CLEAR, fresh CLEAR+START, CLEAR+Break, bounce and reset overlap
+tb_break_focus.sv:55: $finish called at 910000 (1ps)
+ICB accepted=63 responded=63 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=0 capture=F_delta_0 take=F_delta_1 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208850000 (1ps)
+ICB accepted=63 responded=63 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=0 capture=F_delta_-1 take=F_delta_0 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208850000 (1ps)
+ICB accepted=63 responded=63 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=0 capture=F_delta_-2 take=F_delta_-1 apply=F_delta_0 once
+tb_rx_frame.sv:70: $finish called at 108850000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=1700 capture=F_delta_0 take=F_delta_1 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=1700 capture=F_delta_-1 take=F_delta_0 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=1700 capture=F_delta_-2 take=F_delta_-1 apply=F_delta_0 once
+tb_rx_frame.sv:70: $finish called at 108550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=2777 capture=F_delta_0 take=F_delta_1 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=2777 capture=F_delta_-1 take=F_delta_0 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=2777 capture=F_delta_-2 take=F_delta_-1 apply=F_delta_0 once
+tb_rx_frame.sv:70: $finish called at 108550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=2778 capture=F_delta_0 take=F_delta_1 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=2778 capture=F_delta_-1 take=F_delta_0 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=2778 capture=F_delta_-2 take=F_delta_-1 apply=F_delta_0 once
+tb_rx_frame.sv:70: $finish called at 108550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=2779 capture=F_delta_0 take=F_delta_1 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=2779 capture=F_delta_-1 take=F_delta_0 apply=F_delta_10000 once
+tb_rx_frame.sv:70: $finish called at 208550000 (1ps)
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS RX frame offset_ps=2779 capture=F_delta_-2 take=F_delta_-1 apply=F_delta_0 once
+tb_rx_frame.sv:70: $finish called at 108550000 (1ps)
+ICB accepted=724 responded=724 cancelled=0 motor CFG=2 CMD=85 SNAP=1
+PASS CMD offset_ps=0 formats=64 STOP overrides invalid, IRQ set wins, SW_FAULT cancels CFG at F
+tb_cmd_format.sv:101: $finish called at 305550000 (1ps)
+ICB accepted=643 responded=643 cancelled=0 motor CFG=2 CMD=85 SNAP=1
+PASS CMD offset_ps=1700 formats=64 STOP overrides invalid, IRQ set wins, SW_FAULT cancels CFG at F
+tb_cmd_format.sv:101: $finish called at 293700000 (1ps)
+ICB accepted=643 responded=643 cancelled=0 motor CFG=2 CMD=85 SNAP=1
+PASS CMD offset_ps=2777 formats=64 STOP overrides invalid, IRQ set wins, SW_FAULT cancels CFG at F
+tb_cmd_format.sv:101: $finish called at 293700000 (1ps)
+ICB accepted=643 responded=643 cancelled=0 motor CFG=2 CMD=85 SNAP=1
+PASS CMD offset_ps=2778 formats=64 STOP overrides invalid, IRQ set wins, SW_FAULT cancels CFG at F
+tb_cmd_format.sv:101: $finish called at 293700000 (1ps)
+ICB accepted=643 responded=643 cancelled=0 motor CFG=2 CMD=85 SNAP=1
+PASS CMD offset_ps=2779 formats=64 STOP overrides invalid, IRQ set wins, SW_FAULT cancels CFG at F
+tb_cmd_format.sv:101: $finish called at 293700000 (1ps)
+PASS Hall pipeline cycles=162126 modes=2 masks=256 jitter=12000 max_N=65535 seq_wrap=1
+tb_hall_pipeline.sv:153: $finish called at 1621260000 (1ps)
+ICB accepted=852 responded=852 cancelled=0 motor CFG=12 CMD=53 SNAP=20
+PASS Hall edge offset_ps=0 stale+invalid W1C deadtime Break SNAP(E,E+1,E+2)
+tb_hall_edge.sv:179: $finish called at 136950000 (1ps)
+ICB accepted=806 responded=806 cancelled=0 motor CFG=12 CMD=53 SNAP=20
+PASS Hall edge offset_ps=1700 stale+invalid W1C deadtime Break SNAP(E,E+1,E+2)
+tb_hall_edge.sv:179: $finish called at 129850000 (1ps)
+ICB accepted=806 responded=806 cancelled=0 motor CFG=12 CMD=53 SNAP=20
+PASS Hall edge offset_ps=2777 stale+invalid W1C deadtime Break SNAP(E,E+1,E+2)
+tb_hall_edge.sv:179: $finish called at 129850000 (1ps)
+ICB accepted=806 responded=806 cancelled=0 motor CFG=12 CMD=53 SNAP=20
+PASS Hall edge offset_ps=2778 stale+invalid W1C deadtime Break SNAP(E,E+1,E+2)
+tb_hall_edge.sv:179: $finish called at 129850000 (1ps)
+ICB accepted=806 responded=806 cancelled=0 motor CFG=12 CMD=53 SNAP=20
+PASS Hall edge offset_ps=2779 stale+invalid W1C deadtime Break SNAP(E,E+1,E+2)
+tb_hall_edge.sv:179: $finish called at 129850000 (1ps)
+ICB accepted=806 responded=806 cancelled=0 motor CFG=12 CMD=53 SNAP=20
+PASS Hall edge offset_ps=1 stale+invalid W1C deadtime Break SNAP(E,E+1,E+2)
+tb_hall_edge.sv:179: $finish called at 129850000 (1ps)
+ICB accepted=806 responded=806 cancelled=0 motor CFG=12 CMD=53 SNAP=20
+PASS Hall edge offset_ps=9999 stale+invalid W1C deadtime Break SNAP(E,E+1,E+2)
+tb_hall_edge.sv:179: $finish called at 129850000 (1ps)
+Hall frame N=4 invalid=1 glitch=0 F=10777 veto=1 rate=5000
+Hall frame N=4 invalid=0 glitch=0 F=21657 veto=0 rate=3750
+Hall frame N=4 invalid=1 glitch=1 F=32537 veto=0 rate=3750
+Hall frame N=1 invalid=1 glitch=0 F=43417 veto=1 rate=5000
+Hall frame N=1 invalid=0 glitch=0 F=54297 veto=0 rate=3750
+ICB accepted=405 responded=405 cancelled=0 motor CFG=10 CMD=25 SNAP=5
+PASS Hall frame offset_ps=0 invalid veto, legal apply, final mismatch, bypass
+tb_hall_frame.sv:77: $finish called at 544250000 (1ps)
+Hall frame N=4 invalid=1 glitch=0 F=10746 veto=1 rate=5000
+Hall frame N=4 invalid=0 glitch=0 F=21581 veto=0 rate=3750
+Hall frame N=4 invalid=1 glitch=1 F=32431 veto=0 rate=3750
+Hall frame N=1 invalid=1 glitch=0 F=43281 veto=1 rate=5000
+Hall frame N=1 invalid=0 glitch=0 F=54116 veto=0 rate=3750
+ICB accepted=378 responded=378 cancelled=0 motor CFG=10 CMD=25 SNAP=5
+PASS Hall frame offset_ps=1700 invalid veto, legal apply, final mismatch, bypass
+tb_hall_frame.sv:77: $finish called at 542450000 (1ps)
+Hall frame N=4 invalid=1 glitch=0 F=10746 veto=1 rate=5000
+Hall frame N=4 invalid=0 glitch=0 F=21581 veto=0 rate=3750
+Hall frame N=4 invalid=1 glitch=1 F=32431 veto=0 rate=3750
+Hall frame N=1 invalid=1 glitch=0 F=43281 veto=1 rate=5000
+Hall frame N=1 invalid=0 glitch=0 F=54116 veto=0 rate=3750
+ICB accepted=378 responded=378 cancelled=0 motor CFG=10 CMD=25 SNAP=5
+PASS Hall frame offset_ps=2777 invalid veto, legal apply, final mismatch, bypass
+tb_hall_frame.sv:77: $finish called at 542450000 (1ps)
+Hall frame N=4 invalid=1 glitch=0 F=10746 veto=1 rate=5000
+Hall frame N=4 invalid=0 glitch=0 F=21581 veto=0 rate=3750
+Hall frame N=4 invalid=1 glitch=1 F=32431 veto=0 rate=3750
+Hall frame N=1 invalid=1 glitch=0 F=43281 veto=1 rate=5000
+Hall frame N=1 invalid=0 glitch=0 F=54116 veto=0 rate=3750
+ICB accepted=378 responded=378 cancelled=0 motor CFG=10 CMD=25 SNAP=5
+PASS Hall frame offset_ps=2778 invalid veto, legal apply, final mismatch, bypass
+tb_hall_frame.sv:77: $finish called at 542450000 (1ps)
+Hall frame N=4 invalid=1 glitch=0 F=10746 veto=1 rate=5000
+Hall frame N=4 invalid=0 glitch=0 F=21581 veto=0 rate=3750
+Hall frame N=4 invalid=1 glitch=1 F=32431 veto=0 rate=3750
+Hall frame N=1 invalid=1 glitch=0 F=43281 veto=1 rate=5000
+Hall frame N=1 invalid=0 glitch=0 F=54116 veto=0 rate=3750
+ICB accepted=378 responded=378 cancelled=0 motor CFG=10 CMD=25 SNAP=5
+PASS Hall frame offset_ps=2779 invalid veto, legal apply, final mismatch, bypass
+tb_hall_frame.sv:77: $finish called at 542450000 (1ps)
+Hall frame N=4 invalid=1 glitch=0 F=10746 veto=1 rate=5000
+Hall frame N=4 invalid=0 glitch=0 F=21581 veto=0 rate=3750
+Hall frame N=4 invalid=1 glitch=1 F=32431 veto=0 rate=3750
+Hall frame N=1 invalid=1 glitch=0 F=43281 veto=1 rate=5000
+Hall frame N=1 invalid=0 glitch=0 F=54116 veto=0 rate=3750
+ICB accepted=378 responded=378 cancelled=0 motor CFG=10 CMD=25 SNAP=5
+PASS Hall frame offset_ps=1 invalid veto, legal apply, final mismatch, bypass
+tb_hall_frame.sv:77: $finish called at 542450000 (1ps)
+Hall frame N=4 invalid=1 glitch=0 F=10746 veto=1 rate=5000
+Hall frame N=4 invalid=0 glitch=0 F=21581 veto=0 rate=3750
+Hall frame N=4 invalid=1 glitch=1 F=32431 veto=0 rate=3750
+Hall frame N=1 invalid=1 glitch=0 F=43281 veto=1 rate=5000
+Hall frame N=1 invalid=0 glitch=0 F=54116 veto=0 rate=3750
+ICB accepted=378 responded=378 cancelled=0 motor CFG=10 CMD=25 SNAP=5
+PASS Hall frame offset_ps=9999 invalid veto, legal apply, final mismatch, bypass
+tb_hall_frame.sv:77: $finish called at 542450000 (1ps)

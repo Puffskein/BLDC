@@ -1,0 +1,33 @@
+WAVE pwm=0 sink=1 K=2500 align=0 high_ticks=1997 DT=3 sync=1
+WAVE pwm=1 sink=2 K=2500 align=0 high_ticks=3997 DT=3 sync=1
+WAVE pwm=2 sink=0 K=2500 align=0 high_ticks=7997 DT=3 sync=1
+WAVE pwm=0 sink=2 K=3750 align=0 high_ticks=1950 DT=50 sync=1
+WAVE pwm=1 sink=0 K=3750 align=0 high_ticks=3950 DT=50 sync=1
+WAVE pwm=2 sink=1 K=3750 align=0 high_ticks=7950 DT=50 sync=1
+WAVE pwm=0 sink=1 K=5000 align=0 high_ticks=1900 DT=100 sync=1
+WAVE pwm=1 sink=2 K=5000 align=0 high_ticks=3900 DT=100 sync=1
+WAVE pwm=2 sink=0 K=5000 align=0 high_ticks=7900 DT=100 sync=1
+WAVE pwm=0 sink=1 K=2500 align=1 high_ticks=1997 DT=3 sync=1
+WAVE pwm=1 sink=2 K=2500 align=1 high_ticks=3997 DT=3 sync=1
+WAVE pwm=2 sink=0 K=2500 align=1 high_ticks=7997 DT=3 sync=1
+WAVE pwm=0 sink=2 K=3750 align=1 high_ticks=1950 DT=50 sync=1
+WAVE pwm=1 sink=0 K=3750 align=1 high_ticks=3950 DT=50 sync=1
+WAVE pwm=2 sink=1 K=3750 align=1 high_ticks=7950 DT=50 sync=1
+WAVE pwm=0 sink=1 K=5000 align=1 high_ticks=1900 DT=100 sync=1
+WAVE pwm=1 sink=2 K=5000 align=1 high_ticks=3900 DT=100 sync=1
+WAVE pwm=2 sink=0 K=5000 align=1 high_ticks=7900 DT=100 sync=1
+WAVE pwm=0 sink=1 K=2500 align=2 high_ticks=1997 DT=3 sync=1
+WAVE pwm=1 sink=2 K=2500 align=2 high_ticks=3997 DT=3 sync=1
+WAVE pwm=2 sink=0 K=2500 align=2 high_ticks=7997 DT=3 sync=1
+WAVE pwm=0 sink=2 K=3750 align=2 high_ticks=1950 DT=50 sync=1
+WAVE pwm=1 sink=0 K=3750 align=2 high_ticks=3950 DT=50 sync=1
+WAVE pwm=2 sink=1 K=3750 align=2 high_ticks=7950 DT=50 sync=1
+WAVE pwm=0 sink=1 K=5000 align=2 high_ticks=1900 DT=100 sync=1
+WAVE pwm=1 sink=2 K=5000 align=2 high_ticks=3900 DT=100 sync=1
+WAVE pwm=2 sink=0 K=5000 align=2 high_ticks=7900 DT=100 sync=1
+WAVE pwm=0 sink=2 K=5000 align=0 high_ticks=1950 DT=50 sync=0
+TRIP kind=0 stopped clocks, no restart, explicit re-arm required
+TRIP kind=1 stopped clocks, no restart, explicit re-arm required
+TRIP kind=2 stopped clocks, no restart, explicit re-arm required
+PASS PWM PADS enable=0 cycles=840000 frames=84 measured_periods=56 dead_gaps=144
+board19/tb_pwm_pads.sv:271: $finish called at 15019810000 (1ps)

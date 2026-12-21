@@ -1,0 +1,7 @@
+loading firmware from simulator
+
+UART transition during SoC reset at 51990000 reset_n=0 tx=0
+UART decoder armed after SoC reset at 2196340000
+claim40=1 hall=001 pending=0004 t=2229090000
+PASS: S2 SoC GPIO3=0 trip=1 no_restart=1 claim=40
+board19/tb_external.sv:126: $finish called at 2229091000 (1ps)

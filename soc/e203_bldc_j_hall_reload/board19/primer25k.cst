@@ -1,0 +1,47 @@
+// Tang Primer 25K Dock 60033 + course BLDC board v1.0.
+// Only for e203_primer25k_pwm_top. Default has no active bridge drivers.
+IO_LOC "clk50" E2;
+IO_PORT "clk50" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "reset_btn" H11;
+IO_PORT "reset_btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "break_btn" H10;
+IO_PORT "break_btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "uart_rx" B3;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "uart_tx" C3;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// Left: Dock J6 to driver J8, pins 5,7,9,11. Hall A,B,C and ADC_NSELO.
+IO_LOC "hall_pad_i[0]" H5;
+IO_PORT "hall_pad_i[0]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "hall_pad_i[1]" H8;
+IO_PORT "hall_pad_i[1]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "hall_pad_i[2]" G7;
+IO_PORT "hall_pad_i[2]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "adc_nsel_o" F5;
+IO_PORT "adc_nsel_o" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+
+// Center: Dock J5 to driver J9, pins 5,7,9,11. Data 0,1,2 and ADC_SCKO.
+IO_LOC "adc_din_i[0]" L5;
+IO_PORT "adc_din_i[0]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "adc_din_i[1]" K11;
+IO_PORT "adc_din_i[1]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "adc_din_i[2]" E11;
+IO_PORT "adc_din_i[2]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "adc_sck_o" A11;
+IO_PORT "adc_sck_o" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+
+// Right: Dock J4 to driver J7. GPIO readback plus static tri-state. 4 mA is provisional.
+// HIN U,V,W = 12,11,10. LIN U,V,W = 9,8,7.
+IO_LOC "hin_pad[0]" G10;
+IO_PORT "hin_pad[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+IO_LOC "hin_pad[1]" G11;
+IO_PORT "hin_pad[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+IO_LOC "hin_pad[2]" D10;
+IO_PORT "hin_pad[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+IO_LOC "lin_pad[0]" D11;
+IO_PORT "lin_pad[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+IO_LOC "lin_pad[1]" B10;
+IO_PORT "lin_pad[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+IO_LOC "lin_pad[2]" B11;
+IO_PORT "lin_pad[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;

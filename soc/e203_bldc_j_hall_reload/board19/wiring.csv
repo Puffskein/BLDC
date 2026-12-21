@@ -1,0 +1,37 @@
+﻿照片位置,黑色Dock插座,绿色功率板排针,双方针号,功率板网络,FPGA球位,FPGA方向,用途,板级适配信号,FPGA侧参考点,隔离另一侧测试点,Bank,IO名称,核心板J1针号,实验四复用,旧程序风险,CST 端口,默认状态
+左,J6,J8,1,VDD_FPGA,,电源,Dock 3.3 V 供隔离器逻辑侧,,,,,,,,,,
+左,J6,J8,2,VDD_FPGA,,电源,Dock 3.3 V 供隔离器逻辑侧,,,,,,,,,,
+左,J6,J8,3,GND_FPGA,,地,Dock 逻辑地,,,,,,,,,,
+左,J6,J8,4,GND_FPGA,,地,Dock 逻辑地,,,,,,,,,,
+左,J6,J8,5,HAL_IN_A,H5,输入,霍尔 A,hall_pad_i[0],R49 排针侧,TP21,1,IOT61A,4,led_seg[0],旧程序可能与板端输出争用,hall_pad_i[0],输入
+左,J6,J8,6,NC,J5,未接,功率板无连接,,,,1,IOT61B,6,led_seg[1],,,
+左,J6,J8,7,HAL_IN_B,H8,输入,霍尔 B,hall_pad_i[1],R50 排针侧,TP22,1,IOT66A,12,led_seg[2],旧程序可能与板端输出争用,hall_pad_i[1],输入
+左,J6,J8,8,NC,H7,未接,功率板无连接,,,,1,IOT66B,14,led_seg[3],,,
+左,J6,J8,9,HAL_IN_C,G7,输入,霍尔 C,hall_pad_i[2],R51 排针侧,TP23,1,IOT68A,16,led_seg[4],旧程序可能与板端输出争用,hall_pad_i[2],输入
+左,J6,J8,10,NC,G8,未接,功率板无连接,,,,1,IOT68B,18,led_seg[5],,,
+左,J6,J8,11,ADC_NSELO,F5,输出,ADC 片选，低有效,adc_nsel_o,U4.11 / R52,TP24,1,IOT72A,20,led_seg[6],旧程序可能误选 ADC,adc_nsel_o,固定高
+左,J6,J8,12,NC,G5,未接,功率板无连接,,,,1,IOT72B,22,led_seg[7],,,
+中,J5,J9,1,VDD_FPGA,,电源,Dock 3.3 V 供隔离器逻辑侧,,,,,,,,,,
+中,J5,J9,2,VDD_FPGA,,电源,Dock 3.3 V 供隔离器逻辑侧,,,,,,,,,,
+中,J5,J9,3,GND_FPGA,,地,Dock 逻辑地,,,,,,,,,,
+中,J5,J9,4,GND_FPGA,,地,Dock 逻辑地,,,,,,,,,,
+中,J5,J9,5,ADC_DIN0,L5,输入,U 相电流串行数据,adc_din_i[0],R46 排针侧,TP26,1,IOT63A,8,led_cc[3],旧程序可能与板端输出争用,adc_din_i[0],输入
+中,J5,J9,6,NC,K5,未接,功率板无连接,,,,1,IOT63B,10,led_cc[2],,,
+中,J5,J9,7,ADC_DIN1,K11,输入,V 相电流串行数据,adc_din_i[1],R47 排针侧,TP27,7,IOT11A,46,led_cc[1],旧程序可能与板端输出争用,adc_din_i[1],输入
+中,J5,J9,8,NC,L11,未接,功率板无连接,,,,7,IOT11B,48,led_cc[0],,,
+中,J5,J9,9,ADC_DIN2,E11,输入,W 相电流串行数据,adc_din_i[2],R48 排针侧,TP28,6,IOL3A,52,key_inc_n,,adc_din_i[2],输入
+中,J5,J9,10,NC,E10,未接,功率板无连接,,,,6,IOL3B,54,key_dec_n,,,
+中,J5,J9,11,ADC_SCKO,A11,输出,ADC 串行时钟,adc_sck_o,U9.11 / R53,TP25,6,IOL14A,56,,,adc_sck_o,固定低
+中,J5,J9,12,NC,A10,未接,功率板无连接,,,,6,IOL14B,58,,,,
+右,J4,J7,1,VDD_FPGA,,电源,Dock 3.3 V 供隔离器逻辑侧,,,,,,,,,,
+右,J4,J7,2,VDD_FPGA,,电源,Dock 3.3 V 供隔离器逻辑侧,,,,,,,,,,
+右,J4,J7,3,GND_FPGA,,地,Dock 逻辑地,,,,,,,,,,
+右,J4,J7,4,GND_FPGA,,地,Dock 逻辑地,,,,,,,,,,
+右,J4,J7,5,NC,C11,未接,功率板无连接,,,,6,IOL5A,51,,,,
+右,J4,J7,6,NC,C10,未接,功率板无连接,,,,6,IOL5B,53,,,,
+右,J4,J7,7,W_L,B11,输出,W 相下桥臂控制,lin_o[2],U8.5 / R54,TP13,6,IOL12A,55,,,lin_pad[2],高阻，仅回读
+右,J4,J7,8,V_L,B10,输出,V 相下桥臂控制,lin_o[1],U8.4 / R55,TP12,6,IOL12B,57,,,lin_pad[1],高阻，仅回读
+右,J4,J7,9,U_L,D11,输出,U 相下桥臂控制,lin_o[0],U8.3 / R56,TP11,6,IOL9A,47,,,lin_pad[0],高阻，仅回读
+右,J4,J7,10,W_H,D10,输出,W 相上桥臂控制,hin_o[2],U7.5 / R59,TP10,6,IOL9B,49,,,hin_pad[2],高阻，仅回读
+右,J4,J7,11,V_H,G11,输出,V 相上桥臂控制,hin_o[1],U7.4 / R58,TP9,7,IOT7A,41,,,hin_pad[1],高阻，仅回读
+右,J4,J7,12,U_H,G10,输出,U 相上桥臂控制,hin_o[0],U7.3 / R57,TP8,7,IOT7B,43,,,hin_pad[0],高阻，仅回读

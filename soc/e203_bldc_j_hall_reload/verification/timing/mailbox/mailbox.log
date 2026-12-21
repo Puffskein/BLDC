@@ -1,0 +1,51 @@
+loading firmware from simulator
+
+RESET top=2104550.000 ns next_motor=2104555.000 ns gap=5.000 ns (ideal clocks)
+RESET join=2104625.000 ns meta=2104635.000 ns motor=2104645.000 ns (ideal RTL)
+UART decoder armed after SoC reset at 2146175000
+MAILBOX id=1 n=1 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=0 n=1 data_ps=90000 req_ps=40000 result_ps=140000 total_ps=400000
+MAILBOX id=2 n=1 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+MAILBOX id=1 n=2 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=3 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=4 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=5 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+claim40=1 hall=001 pending=0001 t=2277075000
+MAILBOX id=2 n=2 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+MAILBOX id=1 n=6 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=7 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+claim40=2 hall=011 pending=0002 t=2294025000
+MAILBOX id=2 n=3 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+MAILBOX id=1 n=8 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=9 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+claim40=3 hall=010 pending=0002 t=2313575000
+MAILBOX id=2 n=4 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+MAILBOX id=1 n=10 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=11 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+claim40=4 hall=110 pending=0003 t=2378175000
+MAILBOX id=2 n=5 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+MAILBOX id=1 n=12 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=13 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+claim40=5 hall=100 pending=0002 t=2398775000
+MAILBOX id=2 n=6 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+MAILBOX id=1 n=14 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=15 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+claim40=6 hall=101 pending=0002 t=2419375000
+MAILBOX id=2 n=7 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+MAILBOX id=1 n=16 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=17 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+claim40=7 hall=001 pending=0003 t=2478475000
+MAILBOX id=2 n=8 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+MAILBOX id=1 n=18 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=19 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+claim40=8 hall=001 pending=0004 t=2499225000
+MAILBOX id=2 n=9 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+MAILBOX id=1 n=20 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=1 n=21 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
+MAILBOX id=2 n=10 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+PASS: E203 BLDC CPU UART=BLDC_OK O13=233 traps=8 claims=8 completes=8 frames=3 Hall=6 phases=7 sectors=111111 max_phase_ticks=908 Break=1 WFI=1
+sim/tb_soc_bldc.sv:223: $finish called at 3320075000 (1ps)
+DRAIN id=0 n=1 active=0
+DRAIN id=1 n=21 active=0
+DRAIN id=2 n=10 active=0
+BLDC_OK
