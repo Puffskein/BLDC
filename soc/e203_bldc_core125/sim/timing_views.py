@@ -153,5 +153,5 @@ def draw(out, cpu=False):
     h1{margin-bottom:6px}nav{display:flex;flex-wrap:wrap;gap:6px 18px}a{color:#136365}
     section{margin:32px 0;background:white;padding-bottom:18px;border-radius:8px;overflow:hidden}
     img{width:100%;display:block}section p,small{margin:10px 2.5%}code{overflow-wrap:anywhere}</style>
-    <h1>BLDC 时序仿真</h1><p>20 MHz 总线与 100 MHz 电机时钟。点击波形可查看原图。图 05 与 08 为整机仿真，图 09 逐拍对照两个版本的 Hall，其余使用 ICB 测试主机。保留原 18 MHz 固件作时序对照，测试台按实际分频解码 UART，时间以各自 VCD 为准。数字仿真无法测出器件亚稳态或板级关断时间。</p>"""
+    <h1>BLDC 时序仿真</h1><p>20 MHz 总线与 100 MHz 电机时钟。点击波形可查看原图。图 05 与 08 为整机仿真，图 09 逐拍对照两个版本的 Hall，其余使用 ICB 测试主机。自检固件按 20 MHz 编译，测试台按 115200 波特解码 UART 并检查发送位宽，时间以各自 VCD 为准。数字仿真无法测出器件亚稳态或板级关断时间。</p>"""
     (out/"index.html").write_text(html+"<nav>"+nav+"</nav>"+cards+"</html>",encoding="utf8")

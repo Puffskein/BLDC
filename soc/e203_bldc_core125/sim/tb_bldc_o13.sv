@@ -243,8 +243,8 @@ module tb_bldc_o13;
         consume_ok(32'h424c4402,1);
         issue(BASE+1,1); consume_error(2);
         issue(BASE+'hffc,1); consume_error(3);
-        wdata=155; issue(32'h10013018,0); consume_ok(0,0);
-        issue(32'h10013018,1); consume_ok(155,1);
+        wdata=173; issue(32'h10013018,0); consume_ok(0,0);
+        issue(32'h10013018,1); consume_ok(173,1);
         wdata=32'ha5a55a5a; issue(32'h1001200c,0); consume_ok(0,0);
         issue(32'h1001200c,1); consume_ok(32'ha5a55a5a,1);
         // Master reset cancels a stalled O13 response.

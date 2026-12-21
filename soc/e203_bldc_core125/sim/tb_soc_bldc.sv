@@ -7,7 +7,10 @@
 module tb_soc_bldc;
     reg clk50=0, reset_btn=1;
     wire tx;
-    e203_primer25k_top dut(.clk50(clk50),.reset_btn(reset_btn),.uart_rx(1'b1),.uart_tx(tx));
+    reg rx=1;
+    wire rx_valid=`P.u_sirv_uart0_top.u_sirv_uart.rxq_io_deq_valid;
+    wire [7:0] rx_byte=`P.u_sirv_uart0_top.u_sirv_uart.rxq_io_deq_bits;
+    e203_primer25k_top dut(.clk50(clk50),.reset_btn(reset_btn),.uart_rx(rx),.uart_tx(tx));
     always #10 clk50=~clk50;
     initial begin #2000; reset_btn=0; end
     integer claims=0,completes=0,traps=0,reads=0,writes=0,rsp=0,rtc=0;
@@ -75,7 +78,8 @@ module tb_soc_bldc;
         $dumpfile("cpu_irq.vcd");
         $dumpvars(0, rst_sysclk, rst_mclk, rst_top_n, first_motor_after_top, rst_join_n, rst_meta_n, rst_motor_n,
                   gpio_break, gates, fault_break, pending_break, irq_motor,
-                  irq_cpu, pending, clear_break, traps, claims, completes, clears);
+                  irq_cpu, pending, clear_break, traps, claims, completes, clears,
+                  tx, rx, rx_valid, rx_byte);
     end
     function automatic [5:0] action(input [2:0] h);
         case (h)
@@ -158,8 +162,32 @@ module tb_soc_bldc;
     always @(posedge dut.break_async_i) begin
         #1; if ({hi,lo}!==0) $fatal(1,"Break did not shut off");
     end
-    // STA comparison only: original 18 MHz ROM, same UART divisor, *actual* 20 MHz clock.
-    localparam realtime BIT_NS=156.0*1000000000.0/20000000.0;
+    // Decode as a 115200-baud host, independent of the firmware's integer divisor.
+    localparam realtime BIT_NS=1000000000.0/115200.0;
+    // 'B' (0x42), LSB first: start and data bit 0 low, then data bit 1 high.
+    // Two bit times must each span exactly 174 CPU clocks of 50 ns.
+    realtime uart_start, uart_bit_ns;
+    initial begin
+        wait(!reset_btn);
+        @(negedge tx); uart_start=$realtime;
+        @(posedge tx); uart_bit_ns=($realtime-uart_start)/2.0;
+        if (uart_bit_ns != 8700.0) $fatal(1,"UART bit width %0.3f ns",uart_bit_ns);
+        $display("UART TX bit=%0.3f ns baud=%0.2f host=115200",uart_bit_ns,1.0e9/uart_bit_ns);
+    end
+    // Exercise the board RX pin at host rate once the firmware has enabled UART.
+    // The diagnostic firmware leaves received data in the FIFO.
+    localparam [7:0] RX_TEST = 8'ha5;
+    initial begin : host_tx
+        integer bit_idx;
+        wait(!reset_btn);
+        @(negedge tx);
+        #(BIT_NS/3);
+        rx=0;
+        for (bit_idx=0; bit_idx<8; bit_idx=bit_idx+1) begin
+            #(BIT_NS); rx=RX_TEST[bit_idx];
+        end
+        #(BIT_NS); rx=1;
+    end
     string expected="BLDC_OK\015\012";
     integer j,k;
     reg [7:0] c;
@@ -172,6 +200,8 @@ module tb_soc_bldc;
             #(BIT_NS);
             if (tx!==1 || c!==expected[j]) $fatal(1,"UART mismatch %0d got=%h",j,c);
         end
+        if (rx_valid!==1 || rx_byte!==RX_TEST) $fatal(1,"UART RX FIFO valid=%b data=%h",rx_valid,rx_byte);
+        $display("UART RX host=115200 FIFO=%h",rx_byte);
         repeat(500) @(posedge bclk);
         if (traps!=8 || claims!=8 || completes!=8 || clears!=9 || pending_claim ||
             !reads || !writes || reads+writes!=rsp || frames<2 ||

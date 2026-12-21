@@ -3,10 +3,15 @@
 #define _HBIRD_E200_H
 #include <stdint.h>
 
-// The hardware RTC is exactly 18 MHz / 512 = 35156.25 Hz.
-// RTC_FREQ is the inherited integer-frequency API.
-#define RTC_FREQ          35156
-#define SYSTEM_CLK_FREQ   18000000
+// Primer 25K CLKOUT0 drives the CPU, ICB and UART.
+#define SYSTEM_CLK_FREQ   20000000
+#define RTC_DIVIDER       512
+// The RTC is exactly 39062.5 Hz (25.6 us/tick). The BSP API returns whole Hz.
+#define RTC_FREQ          (SYSTEM_CLK_FREQ / RTC_DIVIDER)
+
+// The UART counts down through zero. Round clocks per bit before subtracting 1.
+#define BOARD_UART_BAUD   115200
+#define BOARD_UART_DIV    ((SYSTEM_CLK_FREQ + BOARD_UART_BAUD / 2) / BOARD_UART_BAUD - 1)
 
 void write_hex(int fd, unsigned long int hex);
 #endif

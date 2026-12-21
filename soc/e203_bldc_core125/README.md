@@ -1,15 +1,23 @@
 # BLDC125 · Timing4　20 MHz 系统与 Hall 预计算
 
-**适用范围为 RTL 仿真和 Gowin 时序对照。** 请勿下载到开发板。此包继承 Timing3 的片内 GPIO 自检顶层，未引出功率级引脚，仍使用按 18 MHz 编译的原始 ITCM 镜像。系统实际为 20 MHz，原 UART 分频 156 对应约 128205 波特，测试台按该位宽解码。标准 115200 波特通信和真实驱动板尚未验收。
+**适用范围为 RTL 仿真和 Gowin 时序对照。** 请勿下载到开发板。本版使用 20 MHz 自检固件。顶层仍为片内 GPIO 回环，仅引出时钟、复位和串口。实板串口、调速命令及功率驱动接口尚未验收。
 
 ## 仓库目录与运行入口
 
 在仓库根目录执行 `cd soc/e203_bldc_core125`，下面所有命令均相对于本目录。Windows 下可用 `python` 代替 `python3`。软件接口见[寄存器表](doc/registers.md)和[电机域接口](doc/core.md)。
 
-- `rtl/`、`gowin_prj/` 和 `firmware/` 保持 Timing4 发布包的设计输入，含 156 个设计源、头文件、PLL、CST、SDC 和经校验的 ITCM 镜像。工程使用 `gowin_prj/primer25k.sdc`。不要再叠加可选的 `constraints/` 端点模板。
+- `rtl/`、`gowin_prj/` 和 `firmware/` 包含本次验证的设计输入，含 156 个设计源、头文件、PLL、CST、SDC 和经校验的 ITCM 镜像。工程使用 `gowin_prj/primer25k.sdc`。不要再叠加可选的 `constraints/` 端点模板。
 - `sim/`、`boundary/`、`diagnostics/` 为仿真输入。Ubuntu 可用 `bash build_ubuntu.sh soc` 运行 46+16 组并校验，再用 `python3 -B boundary/run.py .` 独立检查边界。可另用 `python3 -B diagnostics/run_mailbox.py` 观测一次 CPU 自检的 CFG、CMD 和 SNAP 传输。
 - 复测写入 `verification/timing/` 和 `boundary/run_*/`。仓库已跟踪的早期 `verification/` 记录、`doc/inputs.json`、`diagnostics/compare.py` 对应旧基线 `d01fe7a`。在旧提交中复核该组历史记录。当前 [SHA256SUMS](SHA256SUMS) 校验本目录源码及配套输入，不把既有归档当成本轮结果。
 - `run_gowin.py --check` 校验工程文件清单和输入的哈希。实际布局布线需要本机安装 Gowin，使用下方命令或 GUI 运行。
+
+## 20 MHz 自检固件
+
+[板级配置](firmware/base/src/bsp/hbird-e200/env/board.h) 与 CLKOUT0 一致。CPU、ICB 和 UART 使用 20 MHz。RTC 按 512 分频，每拍 25.6 µs，实际为 39062.5 Hz。BSP 的 `RTC_FREQ` 整数接口返回 39062 Hz。Hall 测速使用独立的 100 MHz 电机时钟，换算不受本次修改影响。
+
+UART 目标为 115200 8N1。每位的时钟数取最近整数 174，写入 DIV=173。发送位宽为 8700 ns，实际约 114942.53 波特，偏差约 −0.22%。[整机测试](sim/tb_soc_bldc.sv) 按主机标称速率解码 `BLDC_OK`，另测首字节的位宽，并从 RX 引脚送入 0xA5 检查接收 FIFO。固件尚未解析串口命令。日志见 `verification/timing/soc/tb_soc_bldc.log`。
+
+随包提供重编的 ITCM 镜像。修改固件时使用带 Newlib Nano 的 RISC-V GCC，在本目录运行 `python3 -B tools/build_firmware.py`，再执行下方整机回归。发布镜像使用 xPack 13.3.0-2，ELF 已移除调试信息。更换 `ram.hex` 后需重新综合、布局布线并核查时序。重新编译后，文件摘要可能与发布清单不同。
 
 ## 在高云打开
 
@@ -35,7 +43,7 @@ python3 -B run_gowin.py
 
 ## 相比 Timing3 改动的两份综合 RTL
 
-基线为 BLDC125_Timing3_20MHz_STA。PLLA、SDC、CST、固件、PWM、死区、测速、IRQ、跨域邮箱、BREAK、RESET 均保持原版。没有新增时序例外。两处代码改动如下。
+基线为 BLDC125_Timing3_20MHz_STA。PLLA、SDC、CST、PWM、死区、测速、IRQ、跨域邮箱、BREAK、RESET 均保持原版。没有新增时序例外。两处代码改动如下。
 
 1. [bldc_hall.sv](rtl/bldc/bldc_hall.sv) 在保存候选值时预存两位。候选编码是否合法存入 `candidate_valid_q`，相对已发布相位是否变化存入 `candidate_changed_q`。滤波长度 N≥2 时，仍在最后一拍检查采样匹配及次数是否足够。N=0 或 1 时直接使用当前的同步样本。确认后消费变化标志，复位和重配清空预存结果。两级输入同步器保持原样。
 2. [bldc_core.sv](rtl/bldc/bldc_core.sv) 改为使用 Hall 新增的组合输出 `valid_after_edge_o`。稳定同码时，合法性掩码没有改变，查表的值必然与已发布值相同。因此可按采样是否通过滤波直接选择合法性，无须等相位变化判断结束再送到故障与 PWM 配置仲裁。未确认或重配当拍保持原有判断。原 `candidate_valid_o` 保留实时查表语义。
@@ -58,7 +66,7 @@ python3 -B sim/run_timing.py --soc
 python3 -B tools/check_results.py
 ```
 
-打开本地生成的 `verification/timing/index.html`。每张图有对应的 SVG、VCD 和 GTKWave 预设。控制台中的 CPU 18 MHz 来自原固件校验，时钟配置由 tb_clock 及整机测试另行检查。
+打开本地生成的 `verification/timing/index.html`。每张图有对应的 SVG、VCD 和 GTKWave 预设。时钟配置由 tb_clock 和整机测试分别检查。串口波形位于 soc/cpu_irq.vcd，可查看 tx、rx、rx_valid 和 rx_byte。
 
 | 测试 | 验证内容 |
 |---|---|
@@ -87,7 +95,7 @@ python3 -B tools/check_results.py
 | 对照记录 | sys20 Fmax | motor100 Fmax | motor100 Setup 违例端点 | 最差 Setup |
 |---|---:|---:|---:|---:|
 | Hall 优化前的 20 MHz 报告 | 20.159 MHz | 98.334 MHz | 4 | −0.169 ns |
-| 最近一次 20 MHz 布线截图 | 21.711 MHz | 100.452 MHz | 0 | +0.045 ns |
+| 更新固件前的 20 MHz 布线截图 | 21.711 MHz | 100.452 MHz | 0 | +0.045 ns |
 
 后一张截图中四个时钟的 Setup 和 Hold 端点违例数均为 0。没有同轮完整报告与虚拟机输入清单，尚无法将截图与这份仓库源码逐文件对应。重新实现后需复查下列项目。
 

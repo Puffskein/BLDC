@@ -17,7 +17,7 @@ def run(script, *args):
 
 
 def preflight():
-    print("STA comparison only. CPU 20 MHz, motor 100 MHz. Frozen 18 MHz control ROM. Do not program a board.", flush=True)
+    print("Internal GPIO diagnostics. CPU 20 MHz, motor 100 MHz. UART target 115200 baud. Do not program a board.", flush=True)
     if not PROJECT.is_file():
         raise SystemExit("Extract the entire archive before running. Missing: " + str(PROJECT))
     items = ET.parse(PROJECT).find("FileList")

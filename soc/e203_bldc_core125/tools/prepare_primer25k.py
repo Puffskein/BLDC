@@ -17,6 +17,11 @@ FW = ROOT / "firmware/base"
 DEBUG = FW / "build"
 MANIFEST = DEBUG / "primer25k_firmware.json"
 ITCM_BYTES = 16384
+CPU_HZ = 20_000_000
+RTC_DIVIDER = 512
+UART_BAUD = 115_200
+CLOCKS = {"cpu_hz": CPU_HZ, "rtc_hz": CPU_HZ / RTC_DIVIDER, "uart_baud": UART_BAUD,
+          "uart_div": (CPU_HZ + UART_BAUD // 2) // UART_BAUD - 1}
 
 
 def digest(path):
@@ -32,8 +37,10 @@ def source_hashes():
 
 def validate_contract():
     board = (FW / "src/bsp/hbird-e200/env/board.h").read_text(encoding="utf-8")
-    if not re.search(r"^#define\s+SYSTEM_CLK_FREQ\s+18000000\s*$", board, re.MULTILINE):
-        raise ValueError("Expected an 18 MHz CPU; review clocks and UART divisor.")
+    for name, value in (("SYSTEM_CLK_FREQ", CPU_HZ), ("RTC_DIVIDER", RTC_DIVIDER),
+                        ("BOARD_UART_BAUD", UART_BAUD)):
+        if not re.search(rf"^#define\s+{name}\s+{value}\s*$", board, re.MULTILINE):
+            raise ValueError(f"Expected {name}={value} in board.h for the Primer 25K.")
     cfg = (ROOT / "rtl/core/config.v").read_text(encoding="utf-8")
     if not re.search(r"^`define\s+E203_CFG_ITCM_ADDR_WIDTH\s+14\s*$", cfg, re.MULTILINE):
         raise ValueError("Expected 16 KiB ITCM; review firmware image sizing.")
@@ -73,14 +80,15 @@ def main():
     expected_hex = padded_hex(binary)
     if prepare:
         (DEBUG / "ram.hex").write_text(expected_hex, encoding="ascii", newline="\n")
-        manifest = {"board": "Tang Primer 25K", "cpu_hz": 18000000,
-                    "rtc_hz": 35156.25, "firmware_bytes": len(binary),
+        manifest = {"board": "Tang Primer 25K", **CLOCKS, "firmware_bytes": len(binary),
                     "sources": source_hashes(),
                     "artifacts": {name: digest(DEBUG / name) for name in
                                   ("e203_bldc_soc.elf", "e203_bldc_soc.bin", "ram.hex")}}
         MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     else:
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        if any(manifest.get(key) != value for key, value in CLOCKS.items()):
+            raise ValueError("Firmware clock or UART settings do not match this board.")
         if manifest.get("sources") != source_hashes():
             raise ValueError("Firmware sources/build rules changed. Rebuild with tools/build_firmware.py.")
         for name in ("e203_bldc_soc.elf", "e203_bldc_soc.bin", "ram.hex"):
@@ -88,7 +96,9 @@ def main():
                 raise ValueError(f"Firmware artifact changed: {name}. Rebuild with tools/build_firmware.py.")
         if (DEBUG / "ram.hex").read_text(encoding="ascii") != expected_hex:
             raise ValueError("ram.hex does not match the padded firmware binary")
-    print(f"FIRMWARE CHECK PASS: {len(binary)} bytes, 2048 x 64-bit ITCM words, CPU 18 MHz")
+    print(f"FIRMWARE CHECK PASS: {len(binary)} bytes, 2048 x 64-bit ITCM words, "
+          f"CPU {CPU_HZ // 1_000_000} MHz, RTC {CLOCKS['rtc_hz']} Hz, "
+          f"UART {UART_BAUD} baud (DIV={CLOCKS['uart_div']})")
 
 
 if __name__ == "__main__":
