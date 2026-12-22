@@ -1,0 +1,15 @@
+Break asserted 35 ns before F | gates=0 | running_at_1ns=1 | fault_at_F-1 | cfg_result=4 | K=5000
+APPLIED=1, after explicit clear, fresh SET_PHASE + START without COMMIT: running=0 K=5000
+ICB accepted=91 responded=91 cancelled=0 motor CFG=2 CMD=6 SNAP=2
+Break asserted 25 ns before F | gates=0 | running_at_1ns=1 | fault_at_F0 | cfg_result=4 | K=5000
+APPLIED=1, after explicit clear, fresh SET_PHASE + START without COMMIT: running=0 K=5000
+ICB accepted=182 responded=182 cancelled=0 motor CFG=4 CMD=12 SNAP=4
+Break asserted 15 ns before F | gates=0 | running_at_1ns=1 | fault_at_F1 | cfg_result=0 | K=3750
+APPLIED=2, after explicit clear, fresh SET_PHASE + START without COMMIT: running=1 K=3750
+ICB accepted=273 responded=273 cancelled=0 motor CFG=6 CMD=18 SNAP=6
+Break asserted 5 ns before F | gates=0 | running_at_1ns=1 | fault_at_F2 | cfg_result=0 | K=3750
+APPLIED=2, after explicit clear, fresh SET_PHASE + START without COMMIT: running=1 K=3750
+ICB accepted=364 responded=364 cancelled=0 motor CFG=8 CMD=24 SNAP=8
+PASS: Break frame review
+tb_break_frame_review.sv:50: $finish called at 452700000 (1ps)
+LOCKSTEP checked=45178 committed=6 vetoed=2

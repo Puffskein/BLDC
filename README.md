@@ -1,5 +1,13 @@
 # BLDC 实验工程
 
+## J 版与 UART 命令
+
+从 [J 版工程](soc/e203_bldc_j_hall_reload/README.md) 开始。这里把本地 Timing4 的 [串口命令解析](soc/e203_bldc_j_hall_reload/doc/uart.md) 接到 `feat/soc-j-hall-reload` 的 `0a0134e`。J 版的 Hall 判断、PWM 重载、S2 急停、时钟与引脚约束保持原样。旧版 `soc/e203_bldc_core125` 独立保留。
+
+- 验证电脑与 E203 的收发选 [5 脚自检](soc/e203_bldc_j_hall_reload/gowin_prj/e203_bldc_soc.gprj)。等待 `BLDC_OK` 后用 115200 8N1 逐行发送 `RPM 1200`、`STATUS`、`STOP`。
+- 验证外部 Hall 和 S2 选 [19 脚工程](soc/e203_bldc_j_hall_reload/board19/e203_bldc_soc.gprj)。自检需要指定的外部输入序列，六路功率输出默认高阻。两个工程只打开一个。
+- 当前固件只保存目标转速，尚未实现软启动或速度闭环。[H/J 时序报告](soc/e203_bldc_j_hall_reload/doc/performance.md) 使用合并前的镜像。新镜像已做功能仿真，尚未重新布局布线或上板。
+
 ## Timing4 · E203 20 MHz 与电机域 100 MHz
 
 完整 SoC 位于 [soc/e203_bldc_core125](soc/e203_bldc_core125/README.md)。从这个目录打开 [Gowin 工程](soc/e203_bldc_core125/gowin_prj/e203_bldc_soc.gprj)。仓库根目录的 `rtl/` 与 `soc/e203/` 保留原有独立基线，递归导入全仓库会引入同名模块。

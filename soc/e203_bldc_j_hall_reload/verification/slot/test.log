@@ -1,0 +1,2 @@
+PASS SLOT frames=36 ticks=360000 skipped=89352 alignments=3 duties=0/half/full
+tb_slot.sv:59: $finish called at 3600360000 (1ps)

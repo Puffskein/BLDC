@@ -1,0 +1,2 @@
+FATAL: tb_hall_flush.sv:24: Hall behavior differs from H at                64000
+       Time: 64026  Scope: tb_hall_flush.verify

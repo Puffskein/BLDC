@@ -1,0 +1,19 @@
+{
+  "tC2Q": 0.382,
+  "tNET": 5.674,
+  "tINS": 3.447,
+  "logic_levels": 8,
+  "longest_net_ns": 2.713,
+  "reported_motor_paths": 450,
+  "under_100ps": 0,
+  "under_500ps": 105,
+  "hall_to_pwm_under_500ps": 0,
+  "warning_counts": {
+    "EX2629": 13,
+    "EX3858": 1,
+    "EX1998": 127,
+    "EX2565": 2,
+    "EX0211": 100,
+    "NL0002": 279
+  }
+}

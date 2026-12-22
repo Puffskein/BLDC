@@ -1,0 +1,2 @@
+PASS: PWM E vs F ticks=300195 frames=30 cases=15
+compare_pwm.sv:70: $finish called at 3001951000 (1ps)

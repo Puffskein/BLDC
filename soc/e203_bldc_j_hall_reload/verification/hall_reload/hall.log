@@ -1,0 +1,2 @@
+PASS HALL_RESET ticks=8448 checks=19200 flushes=768 published=384
+tb_hall_flush.sv:79: $finish called at 109843968 (1ps)

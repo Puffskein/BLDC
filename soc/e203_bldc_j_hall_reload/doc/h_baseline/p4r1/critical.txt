@@ -1,0 +1,32 @@
+Slack 0.264
+Data Arrival Time 11.387
+Data Required Time 11.651
+From u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0
+To u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/cfg_result_o_1_s1
+Launch Clk motor100:[R]
+Latch Clk motor100:[R]
+AT DELAY TYPE RF FANOUT LOC NODE
+0.000 0.000 active clock edge time
+0.000 0.000 motor100
+0.000 0.000 tCL RR 720 PLL_L[1] u_soc/clk_unit/pll/CLKOUT1
+1.922 1.922 tNET RR 1 R11C70[3][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/CLK
+2.304 0.382 tC2Q RR 603 R11C70[3][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q
+4.817 2.512 tNET RR 1 R16C86[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/hall_fault_s8/I3
+5.338 0.521 tINS RR 3 R16C86[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/hall_fault_s8/F
+6.071 0.732 tNET RR 1 R13C83[1][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/hall_fault_s1/I2
+6.333 0.262 tINS RR 1 R13C83[1][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/hall_fault_s1/F
+6.964 0.631 tNET RR 1 R8C80[3][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_new_1_s0/I0
+7.486 0.521 tINS RR 4 R8C80[3][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_new_1_s0/F
+7.841 0.355 tNET RR 1 R5C80[1][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n299_s9/I1
+8.103 0.262 tINS RR 3 R5C80[1][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n299_s9/F
+8.266 0.162 tNET RR 1 R5C79[2][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n299_s5/I2
+8.782 0.516 tINS RR 2 R5C79[2][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n299_s5/F
+8.942 0.160 tNET RR 1 R6C79[2][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n300_s6/I3
+9.458 0.516 tINS RR 2 R6C79[2][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n300_s6/F
+9.808 0.350 tNET RR 1 R5C78[2][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n281_s3/I0
+10.269 0.461 tINS RR 2 R5C78[2][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n281_s3/F
+10.427 0.157 tNET RR 1 R6C78[2][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n287_s2/I0
+10.689 0.262 tINS RR 2 R6C78[2][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/n287_s2/F
+10.694 0.005 tNET RR 1 R6C78[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/cfg_result_o_1_s3/I3
+11.192 0.498 tINS RR 4 R6C78[3][B] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/cfg_result_o_1_s3/F
+11.387 0.195 tNET RR 1 R6C79[2][A] u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/cfg_result_o_1_s1/CE

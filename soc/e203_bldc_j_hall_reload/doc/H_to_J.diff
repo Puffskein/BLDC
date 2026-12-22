@@ -1,0 +1,104 @@
+--- a/rtl/bldc/bldc_hall.sv
++++ b/rtl/bldc/bldc_hall.sv
+@@ -57,7 +57,10 @@
+ 
+     // For N >= 2 the last sample must still match the saved candidate.
+     // N = 0 or 1 has no previous sample to rely on. Bypass both caches.
+-    wire ready = rst_motor_ni && filled_q[1] && !reconfigure;
++    // filled_q is asynchronously cleared by reset and flushed on rearm.
++    // Only two fresh synchronizer samples can make this data path ready.
++    // Keep the shared reset off the combinational fault/commit path.
++    wire ready = filled_q[1] && !reconfigure;
+     wire accept_direct = ready && bypass_q;
+     wire accept_filtered = ready && !bypass_q && enough_q && candidate_matches;
+     assign hall_change_now_o = (accept_direct && different_now) ||
+--- a/rtl/bldc/bldc_pwm_10khz.sv
++++ b/rtl/bldc/bldc_pwm_10khz.sv
+@@ -206,6 +206,56 @@
+         end
+     end
+ 
++    // Form two next states independently. The live commit verdict is
++    // only a final select. Neither path anticipates a grant or a Hall veto.
++    wire incoming_down = align_i == RIGHT;
++    wire [15:0] incoming_count = incoming_down ? arr_next : 16'd0;
++    wire [13:0] incoming_bias = {1'b0, rate_code_i} - {1'b0, MODULUS};
++    wire [30:0] proposed;
++    wire [1:0] reload_limits;
++    generate if (FROZEN_CFG != 0) begin : g_preload
++        // Same sample edge and payload contract as g_frozen.limits_q.
++        // No enable from cfg_valid_i: its first edge may already commit.
++        reg [30:0] proposed_q;
++        (* syn_preserve = 1 *) reg [1:0] legal_q;
++        always @(posedge clk_motor_i or negedge rst_motor_ni) begin
++            if (!rst_motor_ni) begin
++                proposed_q <= 0;
++                legal_q <= 0;
++            end else begin
++                proposed_q <= {incoming_down, incoming_count, incoming_bias};
++                legal_q <= {2{limits_now}};
++            end
++        end
++        assign proposed = proposed_q;
++        assign reload_limits = legal_q;
++    end else begin : g_immediate
++        // Standalone mode still allows a same-edge parameter change.
++        assign proposed = {incoming_down, incoming_count, incoming_bias};
++        assign reload_limits = {2{limits_now}};
++    end endgenerate
++
++    // In parallel compute the exact H state for no commit (including
++    // rejected or cancelled writes, stopped reload, skip and frame wrap).
++    wire reload_window = !running_o || frame_end;
++    wire old_down = align_q == RIGHT;
++    wire [15:0] old_count = old_down ? arr_q : 16'd0;
++    wire [13:0] old_bias = {1'b0, rate_q} - {1'b0, MODULUS};
++    wire [15:0] step_count = count_down_o ? count_o - 16'd1 : count_o + 16'd1;
++    wire turn_down = count_step_o && align_q == CENTER && count_o == arr_q - 16'd1;
++    (* syn_keep = 1 *) wire [15:0] retained_count;
++    (* syn_keep = 1 *) wire [13:0] retained_bias;
++    (* syn_keep = 1 *) wire retained_down;
++    assign retained_count = reload_window ? old_count :
++                            count_step_o ? step_count : count_o;
++    assign retained_down = reload_window ? old_down : (count_down_o || turn_down);
++    assign retained_bias = reload_window ? old_bias :
++                           count_step_o ? biased_q - {1'b0,skip_q} :
++                                          biased_q + {1'b0,rate_q};
++    // One local copy per group, both equal to apply. write_window already
++    // enforces frame alignment, release_done, armed and the live STOP veto.
++    (* syn_keep = 1 *) wire [1:0] reload_select;
++    assign reload_select = reload_limits & {2{cfg_valid_i && write_window}};
+     always @(posedge clk_motor_i or negedge rst_motor_ni) begin
+         if (!rst_motor_ni) begin
+             count_o <= 0;
+@@ -214,27 +264,9 @@
+             period_evt_o <= 0;
+         end else begin
+             period_evt_o <= frame_end;
+-            // The timer reload window is independent of the transaction.
+-            // In that window, armed && !stop implies ready. The late
+-            // transaction verdict only selects old or new reload data.
+-            if (!running_o || frame_end) begin
+-                if (cfg_valid_i && cfg_ok && release_done_o) begin
+-                    biased_q <= {1'b0, rate_code_i} - {1'b0, MODULUS};
+-                    count_down_o <= align_i == RIGHT;
+-                    count_o <= (align_i == RIGHT) ? arr_next : 16'd0;
+-                end else begin
+-                    biased_q <= {1'b0, rate_q} - {1'b0, MODULUS};
+-                    count_down_o <= align_q == RIGHT;
+-                    count_o <= (align_q == RIGHT) ? arr_q : 16'd0;
+-                end
+-            end else if (count_step_o) begin
+-                biased_q <= biased_q - {1'b0, skip_q};
+-                count_o <= count_down_o ? count_o - 16'd1 : count_o + 16'd1;
+-                if (align_q == CENTER && count_o == arr_q - 16'd1)
+-                    count_down_o <= 1;
+-            end else begin
+-                biased_q <= biased_q + {1'b0, rate_q};
+-            end
++            count_o <= reload_select[0] ? proposed[29:14] : retained_count;
++            count_down_o <= reload_select[0] ? proposed[30] : retained_down;
++            biased_q <= reload_select[1] ? proposed[13:0] : retained_bias;
+         end
+     end
+ 
