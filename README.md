@@ -1,14 +1,12 @@
 # BLDC 实验工程
 
-## J 版 · 19 脚 SoC 与时序对照
+## J 版与 UART 命令
 
-[工程与复现步骤](soc/e203_bldc_j_hall_reload/README.md) · [H/J 时序报告](soc/e203_bldc_j_hall_reload/doc/performance.md) · [19 脚 Gowin 工程](soc/e203_bldc_j_hall_reload/board19/e203_bldc_soc.gprj)
+从 [J 版工程](soc/e203_bldc_j_hall_reload/README.md) 开始。这里把本地 Timing4 的 [串口命令解析](soc/e203_bldc_j_hall_reload/doc/uart.md) 接到 `feat/soc-j-hall-reload` 的 `0a0134e`。J 版的 Hall 判断、PWM 重载、S2 急停、时钟与引脚约束保持原样。旧版 `soc/e203_bldc_core125` 独立保留。
 
-J 版在 H 版基础上调整 Hall 有效性判断与 PWM 并行重载。20 MHz CPU 和 100 MHz 电机域的五组完整输出布局布线均通过 STA，其中两组的最小 Setup 余量达到 1 ns。归档顶层默认禁用功率输出，固件用于自检。尚未验证实物驱动板和电机。
-
-本分支保留 PR #9 合并后的 Timing4 工程。J 版沿用自身验证过的固件及测试，未移植 Timing4 在 bc915dd 中新增的固件和串口测试改动。请选择一个工程单独编译。
-
-发布副本将报告和 ELF 调试段中的本机目录替换为通用路径，并更新相关校验值。RTL、固件源码、BIN、ram.hex 和时序数据均与本地 J 版一致。
+- 验证电脑与 E203 的收发选 [5 脚自检](soc/e203_bldc_j_hall_reload/gowin_prj/e203_bldc_soc.gprj)。等待 `BLDC_OK` 后用 115200 8N1 逐行发送 `RPM 1200`、`STATUS`、`STOP`。
+- 验证外部 Hall 和 S2 选 [19 脚工程](soc/e203_bldc_j_hall_reload/board19/e203_bldc_soc.gprj)。自检需要指定的外部输入序列，六路功率输出默认高阻。两个工程只打开一个。
+- 当前固件只保存目标转速，尚未实现软启动或速度闭环。[H/J 时序报告](soc/e203_bldc_j_hall_reload/doc/performance.md) 使用合并前的镜像。新镜像已做功能仿真，尚未重新布局布线或上板。
 
 ## Timing4 · E203 20 MHz 与电机域 100 MHz
 

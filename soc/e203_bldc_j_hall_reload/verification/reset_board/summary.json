@@ -161,13 +161,13 @@
     "board19/e203_primer25k_pwm_top.v": "659332dcda4bc875d01bc276966e0c96c4c5cea649ebd7af7438211dd90185fa",
     "sim/primer25k/plla_test_model.v": "c323c1fd1825a698d390390a0af1cf65d4b4a95834f05697dfaf15ea096c53b8",
     "diagnostics/tb_board_reset.sv": "f3f3cd782ec5ab3282a5ed71b1483bf3c2d67672df5a3f2949ab2dc183cb5942",
-    "firmware/base/build/ram.hex": "b33b74cf1934f528cfa2d58ff7b94bdc873d138b26277a2b1db1633ddcc9d197",
+    "firmware/base/build/ram.hex": "8d1a2a075708f3266e523a352e360f92f8b0caa57bcde60ac2ee3d271b7f295a",
     "rtl/bldc/bldc_defs.svh": "6685c44f07c17233da458f59ff861e26625786e3a656912806a61afef472fbd9",
     "diagnostics/run_board_reset.py": "4c5e97c481c1980476df81da062b0729e019293ad62f62407dc1d46a7090e128"
   },
   "logs": {
     "compile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "button": "0fab5ba56a810cd844bf845d524484bc4bcb5e4beb9d045c5736578b8deab3b6",
-    "lock": "7a742e130305507272c94d48ad167f43c9c747a1a450a6cd40a8e24fb6a67b84"
+    "button": "5137dae2d30d6cdbaaa5982b75ddaf0d828669dddcd9c62c291ac2d1615f90c0",
+    "lock": "2ce19ca18cc0f454e24b6931ea1659e27810b262b230781056f8ad8352647d86"
   }
 }

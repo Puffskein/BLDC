@@ -5,6 +5,7 @@
 #include <encoding.h>
 #include "bldc.h"
 #include "timer_wait.h"
+#include "uart_command.h"
 
 extern void trap_entry(void);
 static volatile uint32_t events_done, next_cause, expected_hall, last_seq, speed_samples;
@@ -78,9 +79,57 @@ static void select_sector(uint32_t s)
     last_seq=seq;
 }
 
+/* One producer (UART0 ISR), one consumer (foreground with MIE masked).
+ * With RX watermark zero, IP.RXWM reports nonempty without popping.
+ * Only this ISR reads RXFIFO, once per available byte. */
+enum { RX_SIZE = 64 };
+static volatile uint8_t rx_ring[RX_SIZE];
+static volatile unsigned rx_head, rx_tail, rx_lost;
+
+static void uart_rx_irq(void)
+{
+    while (UART0_REG(UART_REG_IP) & UART_IP_RXWM) {
+        uint32_t word = UART0_REG(UART_REG_RXFIFO);
+        if (rx_head - rx_tail == RX_SIZE) {
+            rx_lost = 1;
+        } else {
+            rx_ring[rx_head % RX_SIZE] = (uint8_t)word;
+            ++rx_head;
+        }
+    }
+}
+
+static int uart_next(void)
+{
+    for (;;) {
+        uintptr_t prev = irq_lock();
+        if (rx_lost) {
+            rx_tail = rx_head;
+            rx_lost = 0;
+            irq_restore(prev);
+            return -1;
+        }
+        if (rx_head != rx_tail) {
+            int byte = rx_ring[rx_tail % RX_SIZE];
+            ++rx_tail;
+            irq_restore(prev);
+            return byte;
+        }
+        // MEIE wakes E203 even with global MIE masked. Restore MIE to
+        // service the pending interrupt before inspecting the queue again.
+        CPU_WAIT();
+        irq_restore(prev);
+    }
+}
+
 void handle_m_ext_interrupt(void)
 {
     uint32_t id = PLIC_WORD(0x200004);
+    if (id == PLIC_INT_UART0_BASE) {
+        uart_rx_irq();
+        PLIC_WORD(0x200004) = id;
+        return;
+    }
     check(id==40,0x50);
     uint32_t s = snapshot(), cause=next_cause;
     uint32_t pending=BLDC(SNAP1);
@@ -111,6 +160,72 @@ static void await_event(unsigned n)
     stop_with_error(0x60+n);
 }
 
+static void put_number(uint32_t n)
+{
+    char buf[11];
+    char *p = buf + sizeof(buf);
+    *--p = 0;
+    do {
+        *--p = (char)('0' + n % 10u);
+        n /= 10u;
+    } while (n);
+    puts_uart(p);
+}
+
+/* After the diagnostic sequence, Break stays asserted. Only this foreground
+ * task can issue SNAP and STOP. No UART command starts or rearms the bridge. */
+static void console(void)
+{
+    struct uart_line line = {0};
+    uint32_t target_rpm = 0, value = 0;
+    PLIC_WORD(0x2004) = 0;  // self-test IRQ 40 has been serviced and masked
+    PLIC_WORD(4u * PLIC_INT_UART0_BASE) = 1;
+    PLIC_WORD(0x2000) = 1u << PLIC_INT_UART0_BASE;
+    UART0_REG(UART_REG_IE) = UART_IP_RXWM; // RX watermark = 0
+    set_csr(mie,MIE_MEIE);
+    set_csr(mstatus,MSTATUS_MIE);
+    puts_uart("BLDC_OK\r\n");
+
+    for (;;) {
+        enum uart_cmd op = uart_feed(&line, uart_next(), &value);
+        if (op == UART_RPM && value == 0) op = UART_STOP;
+        switch (op) {
+        case UART_NONE:
+            break;
+        case UART_RPM:
+            target_rpm = value;
+            puts_uart("OK RPM ");
+            put_number(target_rpm);
+            puts_uart("\r\n");
+            break;
+        case UART_STATUS: {
+            uint32_t s = snapshot();
+            puts_uart("TARGET=");
+            put_number(target_rpm);
+            puts_uart(" RUN=");
+            put_number((s >> 21) & 1u);
+            puts_uart(" FAULT=");
+            put_number((s >> 24) & 15u);
+            puts_uart("\r\n");
+            break;
+        }
+        case UART_STOP:
+            target_rpm = 0;
+            submit(STOP,1,8);
+            check(!(snapshot() & (1u << 21)),0x81);
+            puts_uart("OK STOP\r\n");
+            break;
+        case UART_HELP:
+            puts_uart("RPM 0..65535 | STATUS | STOP | HELP\r\n");
+            break;
+        case UART_BAD_RANGE: puts_uart("ERR RANGE\r\n"); break;
+        case UART_TOO_LONG:  puts_uart("ERR LONG\r\n"); break;
+        case UART_RX_LOST:   puts_uart("ERR RX\r\n"); break;
+        case UART_BAD_CMD:   puts_uart("ERR CMD\r\n"); break;
+        }
+    }
+}
+
 int main(void)
 {
     clear_csr(mstatus, MSTATUS_MIE);
@@ -122,7 +237,7 @@ int main(void)
     GPIO_REG(GPIO_INPUT_EN)=IOF0_UART0_MASK | 0x3f00u;
     GPIO_REG(GPIO_IOF_SEL)=0;
     GPIO_REG(GPIO_IOF_EN)=IOF0_UART0_MASK;
-    UART0_REG(UART_REG_DIV)=SYSTEM_CLK_FREQ/115200u-1u;
+    UART0_REG(UART_REG_DIV)=BOARD_UART_DIV;
     UART0_REG(UART_REG_TXCTRL)=UART_TXEN;
     UART0_REG(UART_REG_RXCTRL)=UART_RXEN;
     UART0_REG(UART_REG_IE)=0;
@@ -174,6 +289,5 @@ int main(void)
     submit(STOP,1,8);
     check((snapshot()&0x01e00000u)==0x01800000u,7);
     check(!(GPIO_REG(GPIO_INPUT_VAL)&0x3f00u),8);
-    puts_uart("BLDC_OK\r\n");
-    for (;;) CPU_WAIT();
+    console();
 }

@@ -44,10 +44,11 @@ def main():
                 top='tb_external'
                 files=['sim/timescale.v']+[f for f in sources() if not f.endswith('/e203_primer25k_top.v')]
                 files+=['board19/e203_primer25k_pwm_top.v']
-                data['inputs']['board19/tb_external.sv']=sha(w/'board19/tb_external.sv')
+                for name in ('board19/tb_external.sv','sim/uart_console.svh'):
+                    data['inputs'][name]=sha(w/name)
                 if not vendor: files+=['sim/primer25k/plla_test_model.v']
             for f in files+[str(fw),'rtl/bldc/bldc_defs.svh','board19/run.py']:
-                data['inputs'][f]=sha(w/f)
+                data['inputs'][Path(f).as_posix()]=sha(w/f)
             (w/'test.f').write_text('\n'.join(files)+'\n')
             # Tests share read-only RTL and firmware. Each executable and log is distinct.
             jobs=[]

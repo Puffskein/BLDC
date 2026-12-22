@@ -84,6 +84,14 @@ def simulate(with_waves=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--waves", action="store_true")
+    parser.add_argument('--soc',action='store_true',help='run J SoC tests including UART, then draw all timing views')
+    parser.add_argument('--render-only',action='store_true',help='use existing VCD files')
     args = parser.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
-    simulate(args.waves)
+    if not args.render_only:
+        simulate(args.waves or args.soc)
+        if args.soc:
+            subprocess.run([sys.executable,'-B',str(SIM/'run_checks.py'),'--soc'],cwd=SOC,check=True)
+    if args.soc or args.render_only:
+        from timing_views import draw
+        draw(OUT,cpu=args.soc)

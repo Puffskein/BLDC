@@ -2,7 +2,7 @@ loading firmware from simulator
 
 RESET top=2104550.000 ns next_motor=2104555.000 ns gap=5.000 ns (ideal clocks)
 RESET join=2104625.000 ns meta=2104635.000 ns motor=2104645.000 ns (ideal RTL)
-UART decoder armed after SoC reset at 2146175000
+UART decoder armed after SoC reset at 2163425000
 MAILBOX id=1 n=1 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=0 n=1 data_ps=90000 req_ps=40000 result_ps=140000 total_ps=400000
 MAILBOX id=2 n=1 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
@@ -10,42 +10,65 @@ MAILBOX id=1 n=2 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=3 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=4 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=5 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
-claim40=1 hall=001 pending=0001 t=2277075000
+claim40=1 hall=001 pending=0001 t=2294325000
 MAILBOX id=2 n=2 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
 MAILBOX id=1 n=6 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=7 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
-claim40=2 hall=011 pending=0002 t=2294025000
+claim40=2 hall=011 pending=0002 t=2311375000
 MAILBOX id=2 n=3 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
 MAILBOX id=1 n=8 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=9 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
-claim40=3 hall=010 pending=0002 t=2313575000
+claim40=3 hall=010 pending=0002 t=2331025000
 MAILBOX id=2 n=4 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
 MAILBOX id=1 n=10 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=11 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
-claim40=4 hall=110 pending=0003 t=2378175000
+claim40=4 hall=110 pending=0003 t=2395725000
 MAILBOX id=2 n=5 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
 MAILBOX id=1 n=12 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=13 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
-claim40=5 hall=100 pending=0002 t=2398775000
+claim40=5 hall=100 pending=0002 t=2416425000
 MAILBOX id=2 n=6 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
 MAILBOX id=1 n=14 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=15 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
-claim40=6 hall=101 pending=0002 t=2419375000
+claim40=6 hall=101 pending=0002 t=2437125000
 MAILBOX id=2 n=7 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
 MAILBOX id=1 n=16 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=17 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
-claim40=7 hall=001 pending=0003 t=2478475000
+claim40=7 hall=001 pending=0003 t=2495825000
 MAILBOX id=2 n=8 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
 MAILBOX id=1 n=18 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=19 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
-claim40=8 hall=001 pending=0004 t=2499225000
+claim40=8 hall=001 pending=0004 t=2516675000
 MAILBOX id=2 n=9 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
 MAILBOX id=1 n=20 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=1 n=21 data_ps=90000 req_ps=40000 result_ps=160000 total_ps=400000
 MAILBOX id=2 n=10 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
-PASS: E203 BLDC CPU UART=BLDC_OK O13=233 traps=8 claims=8 completes=8 frames=3 Hall=6 phases=7 sectors=111111 max_phase_ticks=908 Break=1 WFI=1
-sim/tb_soc_bldc.sv:223: $finish called at 3320075000 (1ps)
+UART TX bit=8700.000 ns baud=114942.53 host=115200
+UART reply verified: BLDC_OK
+UART reply verified: OK RPM 1200
+UART reply verified: ERR RANGE
+MAILBOX id=2 n=11 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+UART reply verified: TARGET=1200 RUN=0 FAULT=1
+MAILBOX id=2 n=12 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+UART reply verified: OK STOP
+MAILBOX id=2 n=13 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+UART reply verified: TARGET=0 RUN=0 FAULT=1
+UART reply verified: ERR CMD
+UART reply verified: RPM 0..65535 | STATUS | STOP | HELP
+MAILBOX id=2 n=14 data_ps=80000 req_ps=30000 result_ps=120000 total_ps=350000
+UART reply verified: OK STOP
+UART RX bytes=52 claim3=52 complete3=52 STOP=2 SNAP=4
+PASS: E203 BLDC CPU UART=BLDC_OK O13=265 traps=60 claims=8 completes=8 frames=3 Hall=6 phases=7 sectors=111111 max_phase_ticks=918 Break=1 WFI=1
+sim/tb_soc_bldc.sv:185: $finish called at 20051825000 (1ps)
 DRAIN id=0 n=1 active=0
 DRAIN id=1 n=21 active=0
-DRAIN id=2 n=10 active=0
+DRAIN id=2 n=14 active=0
 BLDC_OK
+OK RPM 1200
+ERR RANGE
+TARGET=1200 RUN=0 FAULT=1
+OK STOP
+TARGET=0 RUN=0 FAULT=1
+ERR CMD
+RPM 0..65535 | STATUS | STOP | HELP
+OK STOP

@@ -659,7 +659,8 @@
       "E"
     ],
     "firmware/base/src/bsp/hbird-e200/env/board.h": [
-      "E"
+      "E",
+      "Timing4 UART"
     ],
     "firmware/base/src/bsp/hbird-e200/env/encoding.h": [
       "Timing4",
@@ -671,7 +672,8 @@
     ],
     "firmware/base/src/bsp/hbird-e200/env/init.c": [
       "Timing4",
-      "E"
+      "E",
+      "Timing4 UART"
     ],
     "firmware/base/src/bsp/hbird-e200/env/init.h": [
       "Timing4",
@@ -791,7 +793,8 @@
     ],
     "firmware/base/src/main.c": [
       "Timing4",
-      "E"
+      "E",
+      "Timing4 UART"
     ],
     "firmware/base/src/timer_wait.h": [
       "Timing4",
@@ -808,6 +811,12 @@
     ],
     "gowin_prj/primer25k.sdc": [
       "F"
+    ],
+    "firmware/base/src/uart_command.c": [
+      "Timing4 UART"
+    ],
+    "firmware/base/src/uart_command.h": [
+      "Timing4 UART"
     ]
   },
   "integrated": {
@@ -980,10 +989,10 @@
     "firmware/base/src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.h": "31aeacca4d666188785f18669bfafbccafa1e25db5d4a3055308aefa3c24eb04",
     "firmware/base/src/bsp/hbird-e200/drivers/plic/plic_driver.c": "9ac22c52370e911e49d061762f46c18daad4a914e441eec4a31711916a0c3877",
     "firmware/base/src/bsp/hbird-e200/drivers/plic/plic_driver.h": "0391d2e5499250f87f328cd5a4037d664581f9f1f848423450b8a59ee6bd7128",
-    "firmware/base/src/bsp/hbird-e200/env/board.h": "3d6e18696c7b12250887d20617371fe4e9588a4495d9b75cf095fd70a18f60e8",
+    "firmware/base/src/bsp/hbird-e200/env/board.h": "a8183d0e04f2222350b10a6758f14ad5de18531b065873e559ba8e60fb8a181a",
     "firmware/base/src/bsp/hbird-e200/env/encoding.h": "bf71949a2a7eac40fc2638598e73a589565b217f40272c516dbebb8c3ee93b15",
     "firmware/base/src/bsp/hbird-e200/env/entry.S": "1c48864bd57acf17be3f2d683d53cbdc79d6774419b88b23ff1a847879fcbd71",
-    "firmware/base/src/bsp/hbird-e200/env/init.c": "6249af3f3be130b9f4273748666b4b9af74f85edaaa0f96d4c9e49ac74189807",
+    "firmware/base/src/bsp/hbird-e200/env/init.c": "1a33992e1259286a9a50d3f5c665a83ea9777045258508e11fc1204e9713cd6e",
     "firmware/base/src/bsp/hbird-e200/env/init.h": "f71790e6b3b0bc064711758c7ad6a972554164bab0a644491a1c4abf30a5e0d6",
     "firmware/base/src/bsp/hbird-e200/env/link_flash.lds": "d1fcf95bd63b1cbde99166e1ac61b7710753f98fb05daf7db79224c1cb9716db",
     "firmware/base/src/bsp/hbird-e200/env/link_flashxip.lds": "6f0cd86e39adbf85c0859706a87597e1c1f463cd9ef17f13d09462d2021bc8be",
@@ -1013,16 +1022,27 @@
     "firmware/base/src/bsp/hbird-e200/stubs/stub.h": "64374ef819b0dea83f3baf25906aef8a136b4225f8badde2e73c8c7ec7075530",
     "firmware/base/src/bsp/hbird-e200/stubs/write.c": "db8fea36d0cc1d3cfc0e0f68486a6f612e28994d015255a18edf453ff0d09c12",
     "firmware/base/src/bsp/hbird-e200/stubs/write_hex.c": "2f9f444eaa18b60d09b52a99abee4ff745b12c7de9d6edd1648377ce51bb74a1",
-    "firmware/base/src/main.c": "39350b2e4c9f1701ef5ff29a2431752e900992d5b9c86af6955e118e03aefd20",
+    "firmware/base/src/main.c": "53418ebdd7bca5acbad4121acc6e52fb54f1ff674161218b76f44b8207b537a1",
     "firmware/base/src/timer_wait.h": "297fa58292da2fa02249cd1f99e8f448bab6bd1b55f4d4f8fc76f988cce17a79",
     "gowin_prj/build_primer25k.tcl": "9a966d9aec817546d4a17e2ea2ef1b40d022f4e88badad795520ee9743b6f948",
     "gowin_prj/e203_bldc_soc.gprj": "1659a0bc14f65d8ddd8e60c5b141493c9dda58f15eb1d7ddc62ce5afcd07e954",
     "gowin_prj/primer25k.cst": "37830290005ce097c664b0559d45655f907581d48a9dd30dad7ddf86260cecfe",
-    "gowin_prj/primer25k.sdc": "82a2a59a9a98516c7f5d7aedf285af1af030961fc488b7cbea15515cb0f15abf"
+    "gowin_prj/primer25k.sdc": "82a2a59a9a98516c7f5d7aedf285af1af030961fc488b7cbea15515cb0f15abf",
+    "firmware/base/src/uart_command.c": "2e6f8591cc31ca81a3ebf396b08cad715e81ad98ffe663c26868b807d891f218",
+    "firmware/base/src/uart_command.h": "f751ad4247272e0c5b4dbcc8ce59067933ca4ff3f731786e0eb7e0944f2b13ba"
   },
   "parent": "E203_BLDC_H_Apply_19pin",
   "parent_hall_sha256": "98803a8845c6f295b6be8c0d892dae212f7d97efd39b87599d950627e34a51da",
   "e_hall_sha256": "2e8822f05d3ab22cb3c06dfd8302a656bfe96806cac7db0c92ae28f2ac32488e",
   "parent_archive_sha256": "61d38d53aa7fd20b27937a8adb152513ea05425b114eacd02473583c3059d94a",
-  "parent_manifest_sha256": "e8fec5e4df92d8962d28795531b04ce4320baae9382e25ee58939eae7c454772"
+  "parent_manifest_sha256": "e8fec5e4df92d8962d28795531b04ce4320baae9382e25ee58939eae7c454772",
+  "uart_merge": {
+    "base": "0a0134e3d34fe26dc971ba660ac2ba6864476f2c",
+    "source": "Timing4 bc915dd with local uart_command firmware",
+    "original_inputs": {
+      "firmware/base/src/main.c": "39350b2e4c9f1701ef5ff29a2431752e900992d5b9c86af6955e118e03aefd20",
+      "firmware/base/src/bsp/hbird-e200/env/board.h": "3d6e18696c7b12250887d20617371fe4e9588a4495d9b75cf095fd70a18f60e8",
+      "firmware/base/src/bsp/hbird-e200/env/init.c": "6249af3f3be130b9f4273748666b4b9af74f85edaaa0f96d4c9e49ac74189807"
+    }
+  }
 }

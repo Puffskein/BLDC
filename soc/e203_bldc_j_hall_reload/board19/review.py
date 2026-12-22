@@ -191,7 +191,11 @@ def main():
         baseline=read(h/'summary.json')['inputs']
         require((h/'used.tcl').read_bytes()==(base/'used.tcl').read_bytes(),'H vs J strategy mismatch')
         delta={n for n,h in baseline.items() if files.get(n)!=h}
-        expected=base_files
+        # This branch changes the ITCM image as well as the two J RTL files.
+        # check_inputs already matches ram.hex to the current working tree.
+        expected=base_files | {'firmware/base/build/ram.hex'}
+        require(files['firmware/base/build/ram.hex']==read(ROOT/'firmware/base/build/primer25k_firmware.json')['artifacts']['ram.hex'],
+                'UART firmware mismatch')
         require(set(files)==set(baseline) and delta==expected,'unexpected H input change '+str(delta^expected))
         d=extract(base,'drive19')
         d['reset_registers']=reset_registers(case)

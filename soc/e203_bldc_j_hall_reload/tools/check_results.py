@@ -13,6 +13,15 @@ def read(p):
 def check_files(items,folder=ROOT):
     for f,d in items.items():
         require(sha(folder/f)==d,'File differs from the tested version: '+f)
+def check_uart(log):
+    text=log.read_text(encoding='utf8')
+    expected=['BLDC_OK','OK RPM 1200','ERR RANGE','TARGET=1200 RUN=0 FAULT=1',
+              'OK STOP','TARGET=0 RUN=0 FAULT=1','ERR CMD',
+              'RPM 0..65535 | STATUS | STOP | HELP','OK STOP']
+    require(re.findall(r'UART reply verified: ([^\r\n]+)',text)==expected,'UART response sequence '+str(log))
+    require(re.search(r'UART RX bytes=52 claim3=([1-9][0-9]*) complete3=\1 STOP=2 SNAP=4',text),
+            'UART accounting '+str(log))
+
 def check_soc():
     out=ROOT/'verification/soc'
     report=read(out/'summary.json')
@@ -33,6 +42,7 @@ def check_soc():
         if not name.endswith('_compile'):cases.add(name)
     require(cases==required,'Incomplete coverage')
     check_files(read(ROOT/'doc/lineage.json')['integrated'])
+    check_uart(out/'tb_soc_bldc.log')
     print('PASS: CPU, S2, 23 SoC/RTL tests and source, log and firmware hashes')
 
 def rows(path):
@@ -56,6 +66,7 @@ def check_all():
             if name in ['external_pads','external_soc']:
                 runs={'pads0','pads1'} if name=='external_pads' else {'cpu0','cpu1','s2','invalid'}
                 require(set(d['logs'])==runs|{'compile0','compile1'},name)
+                if name=='external_soc': check_uart(folder/'cpu0.log')
                 for k,digest in d['logs'].items():
                     require(sha(folder/(k+'.log'))==digest,k)
             if name=='compat':
@@ -71,7 +82,7 @@ def check_all():
             require(sha((v/key).with_suffix('.log'))==d['log_sha256'],key)
         else:
             require(sha(v/'boundary_f/cases.log')==d['cases_sha256'],key)
-    print('PASS: pads + external Hall SoC, Timing4, boundaries, mailbox, PWM and Break')
+    print('PASS: pads + external Hall SoC, J UART, boundaries, mailbox, PWM and Break')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

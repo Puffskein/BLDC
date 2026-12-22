@@ -1,16 +1,17 @@
 {
   "status": "PASS",
   "logs": {
-    "compile0": "eacc0338ea2e02a44a21a9c39b017fa26f747d44279d8127d4eae25a3d01f92a",
-    "compile1": "eacc0338ea2e02a44a21a9c39b017fa26f747d44279d8127d4eae25a3d01f92a",
-    "invalid": "e32b94909f3e607f3a852991868f6f6915a5822053307e912c73ef03f297bff1",
-    "s2": "a98cdb76100f628780af4099af3dc10713e66a0e488140610c51026034595506",
-    "cpu0": "fdde087ab6fafb2d30b37605093b87b041af5d3446f6065850a3f1c039224cdb",
-    "cpu1": "a4fd4439852e8c62c10490434caea752bc4ad804fa5fa2854b582e1639d45913"
+    "compile0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "invalid": "4c29cd9d0e5f9babff4df2013e40487db05e52ad2131782e84d3c624a3871882",
+    "s2": "3e037c6ffe9127fdccf3d8ad68a22bf3292f77c0d58271beba1f55ab1bab05bc",
+    "cpu1": "4fbf338501b621a06d426b545765202d696e682359b1d07ece766bd799ad6326",
+    "cpu0": "d9200f25a83565ffd2f6aac52aa4c9d8fe1bb6d9f919772169820f5faa454d1d"
   },
-  "model": "GW5A",
+  "model": "fixture",
   "inputs": {
-    "board19/tb_external.sv": "356ef368904b75babbf9b251d371b8bdc6510333160c21ed9d073d57b806e03a",
+    "board19/tb_external.sv": "bc3c264ae368bdd5533b90b9958ea16ad4913e8b90db008e8124801300e1919d",
+    "sim/uart_console.svh": "675ed291ac4dd3453f7c068cdd06111702ddf26e1c00f96bc137822462dcc2a9",
     "sim/timescale.v": "374d1af4c8f848ba02157a653b2fd8cf30f6d59eaaa6d220455fed5c157823e7",
     "rtl/core/config.v": "bc8de5c5e57c75d6d170c14a4579c2ddef2c74363e86a62c1da3359c68d2b3bb",
     "rtl/core/e203_biu.v": "acccdc4e6590258b05eff74fa8d96d38d0a514dbb9c77e57247399053432962b",
@@ -169,9 +170,10 @@
     "rtl/bldc/bldc_regs.sv": "d3998a0f80ff9a8b981fb5011b9fa96d41c28495a99317de91e56ad21eb06a32",
     "rtl/bldc/bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7",
     "board19/e203_primer25k_pwm_top.v": "659332dcda4bc875d01bc276966e0c96c4c5cea649ebd7af7438211dd90185fa",
-    "firmware\\base\\build\\ram.hex": "b33b74cf1934f528cfa2d58ff7b94bdc873d138b26277a2b1db1633ddcc9d197",
+    "sim/primer25k/plla_test_model.v": "c323c1fd1825a698d390390a0af1cf65d4b4a95834f05697dfaf15ea096c53b8",
+    "firmware/base/build/ram.hex": "8d1a2a075708f3266e523a352e360f92f8b0caa57bcde60ac2ee3d271b7f295a",
     "rtl/bldc/bldc_defs.svh": "6685c44f07c17233da458f59ff861e26625786e3a656912806a61afef472fbd9",
-    "board19/run.py": "b7a4bea25d930868e550a7969a5e4925e9c795660924785ab506b41d8b33ec8f"
+    "board19/run.py": "a9dc6bdbe2016b5c75bd381602b32bfa1be8b2f127ce9945fc18dd8679f8d1d8"
   },
-  "model_sha": "202f65ccf77126d04e47db36c95e237e48522f3a105a3e64d9fcbf4e3b782f27"
+  "model_sha": null
 }

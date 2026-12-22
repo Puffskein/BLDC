@@ -66,6 +66,11 @@ def critical(here,report):
 def main():
     checks()
     if '--functional' in sys.argv:return
+    # Keep archived J timing results distinct from runs with a new ITCM image.
+    image='firmware/base/build/ram.hex'
+    for case in CASES:
+        require(read(destination(case)/'summary.json')['inputs'][image]==sha(ROOT/image),
+                'Firmware changed since the '+case+' run. Rerun sweep and review before comparing.')
     base=ROOT/'verification/fpga_f'
     report=read(base/'review.json')
     require(list(report)==list(CASES),'incomplete sweep')

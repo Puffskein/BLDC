@@ -6,200 +6,200 @@
     {
       "name": "tb_board_io_compile",
       "passed": true,
-      "seconds": 0.265,
+      "seconds": 0.048,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_board_io",
       "passed": true,
-      "seconds": 2.516,
+      "seconds": 0.491,
       "sha256": "3c1ec171a86e286d07c7c288a2cab109d06d9da2d357137ddb194caf3704bf36"
     },
     {
       "name": "tb_s2_trip_compile",
       "passed": true,
-      "seconds": 0.531,
+      "seconds": 0.069,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_s2_trip",
       "passed": true,
-      "seconds": 0.391,
+      "seconds": 0.072,
       "sha256": "f940c0933957f68255f66ef1a02a147f9f1dd71b13963f2e53e8779dc94b72cc"
     },
     {
       "name": "tb_clock_compile",
       "passed": true,
-      "seconds": 0.25,
+      "seconds": 0.064,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_clock",
       "passed": true,
-      "seconds": 2.657,
+      "seconds": 0.534,
       "sha256": "e88fb0f1c32056ed8d18764db794c6030716976b7af0b7b6683d528df64ddb90"
     },
     {
       "name": "tb_wakeup_compile",
       "passed": true,
-      "seconds": 0.328,
+      "seconds": 0.056,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_wakeup",
       "passed": true,
-      "seconds": 0.109,
+      "seconds": 0.02,
       "sha256": "4f145d8d76d80801eab6fdda8f3e8a6beee429c36d412eea5e6f9dc76cf009bc"
     },
     {
       "name": "tb_clint_compile",
       "passed": true,
-      "seconds": 0.359,
+      "seconds": 0.054,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_clint",
       "passed": true,
-      "seconds": 0.125,
+      "seconds": 0.021,
       "sha256": "dfd8e288bedafeff014142a02b7669c2afdc18dcfbc12a53298267a1d89cdf97"
     },
     {
       "name": "tb_registers_compile",
       "passed": true,
-      "seconds": 0.391,
+      "seconds": 0.062,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_registers_1700",
       "passed": true,
-      "seconds": 2.0,
+      "seconds": 0.377,
       "sha256": "9ab834b22110a9a2629d0022af49bebb02693f6d4af54300a4124f688de84517"
     },
     {
       "name": "tb_peripheral_compile",
       "passed": true,
-      "seconds": 0.359,
+      "seconds": 0.065,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_peripheral_0",
       "passed": true,
-      "seconds": 2.469,
+      "seconds": 0.481,
       "sha256": "b5ed14889de7486681f9f2c6cef34f37efc9cd0a89367ad325a0b1fad862ea24"
     },
     {
       "name": "tb_peripheral_1",
       "passed": true,
-      "seconds": 2.484,
+      "seconds": 0.484,
       "sha256": "00b4898d06d280c06480861647c4882aabcb8d6dcde7e2a7c8caab933cdeb933"
     },
     {
       "name": "tb_peripheral_1700",
       "passed": true,
-      "seconds": 2.484,
+      "seconds": 0.481,
       "sha256": "62192cab6b6290a6d798efa8ccee84ebc60adbb63f2757be5f7c7318adb49645"
     },
     {
       "name": "tb_peripheral_2777",
       "passed": true,
-      "seconds": 2.579,
+      "seconds": 0.482,
       "sha256": "588e29dee6fd5c99eebd15825661681109b4a6f0148ecc9ac5c1e43ba6349eb2"
     },
     {
       "name": "tb_peripheral_2778",
       "passed": true,
-      "seconds": 2.453,
+      "seconds": 0.483,
       "sha256": "22c2fc0840e5cc04aec4b52ac4fdfb21177739f0a4ac30f675546e9d277abfd3"
     },
     {
       "name": "tb_peripheral_2779",
       "passed": true,
-      "seconds": 2.469,
+      "seconds": 0.479,
       "sha256": "1bd75b24bb5f291fc7f793c9a3b75f6c4b70c0bea5d210cc69b0213c91fd7df3"
     },
     {
       "name": "tb_peripheral_9999",
       "passed": true,
-      "seconds": 2.469,
+      "seconds": 0.478,
       "sha256": "cd9dd510bde39da179475f0259f46c817a232dff73e552d4cec1068916fc3b55"
     },
     {
       "name": "tb_reset_compile",
       "passed": true,
-      "seconds": 0.391,
+      "seconds": 0.063,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_reset_0",
       "passed": true,
-      "seconds": 1.719,
+      "seconds": 0.333,
       "sha256": "e08f9de75d5486937f4310e0d3f1e2f693ca5d3363b8f4e5e25532d998dd14e7"
     },
     {
       "name": "tb_reset_1",
       "passed": true,
-      "seconds": 1.672,
+      "seconds": 0.315,
       "sha256": "62ae77b242afa5b3f5d6ea2272de6cda6c0cd66e98f1625b6cad01e9f5bb30b4"
     },
     {
       "name": "tb_reset_1700",
       "passed": true,
-      "seconds": 1.687,
+      "seconds": 0.314,
       "sha256": "bff36d4a9833a6bc720f8e03085eeb0d49235a89ab4704fe615cc546ff6964f7"
     },
     {
       "name": "tb_reset_2777",
       "passed": true,
-      "seconds": 1.656,
+      "seconds": 0.313,
       "sha256": "2808d13509a684b4b126c3da81f534cd0bc497b479a87758943c60296e0ee3fb"
     },
     {
       "name": "tb_reset_2778",
       "passed": true,
-      "seconds": 1.641,
+      "seconds": 0.314,
       "sha256": "259f7bf0d88a64d175077654a0a34c99df566390742027a360195043ea6c35a7"
     },
     {
       "name": "tb_reset_2779",
       "passed": true,
-      "seconds": 1.672,
+      "seconds": 0.365,
       "sha256": "661ae53bb45e1432fd950851fcf529e4e712fdf94ff841ff705b354c91bb1b56"
     },
     {
       "name": "tb_reset_9999",
       "passed": true,
-      "seconds": 1.672,
+      "seconds": 0.317,
       "sha256": "c29ca4f5246135089e2b7b86f1195c848d786ff463c015be4d453f4a2d1638e9"
     },
     {
       "name": "tb_bldc_o13_compile",
       "passed": true,
-      "seconds": 5.563,
+      "seconds": 0.596,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_bldc_o13",
       "passed": true,
-      "seconds": 5.156,
+      "seconds": 0.757,
       "sha256": "b26ad24b29e295fa564af24fb63d808fbe50c4700f7bc2a290306e002ca4eb6e"
     },
     {
       "name": "tb_soc_bldc_compile",
       "passed": true,
-      "seconds": 9.313,
+      "seconds": 0.854,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "tb_soc_bldc",
       "passed": true,
-      "seconds": 167.844,
-      "sha256": "099594ab12d30eb4e2c6587c13054c9b25b4efeabeac621e242ce2c253dd45cb"
+      "seconds": 245.238,
+      "sha256": "de8cf96a7c5a452d8a29b07854b76ad196e44595fd9d5ba9fd258070419bfe78"
     },
     {
       "name": "tb_soc_s2",
       "passed": true,
-      "seconds": 64.156,
-      "sha256": "e6167bd8b0d6259db6a1918fc751480f65973873287281da5cc348c685fe8cbc"
+      "seconds": 11.928,
+      "sha256": "0d83e8dc15167f6857c9304a71753921736bc239dab133c3dfdc66dfb8ce1fe2"
     }
   ],
   "rtl_files": 157,
@@ -369,8 +369,8 @@
     "sim/primer25k/tb_board_io.sv": "1172709bc3072ddfd43af13df70b32081a5356cdef607e9b5dd22cd46b0947de",
     "sim/primer25k/tb_clock.sv": "49e6be1aa169351361dc2c2b2168b664541e0e342937a9871d2285152cbf25b3",
     "sim/primer25k/tb_s2_trip.sv": "bb8fadd4fbbdebb560f8147f86a7b0c4d4d36c7a865ede86ff0b66d0c5d78cc8",
-    "sim/run_checks.py": "28bb2b2661954b25e03737adf2dc6263c14c801a077748ebd3f26eb283f29103",
-    "sim/run_timing.py": "9d4d120d3633022ddaf5cbdc5f9b6f6073632cec84b95ed9575846e9d6c979b3",
+    "sim/run_checks.py": "7bedb64116d41cf377509efc17f25930a0ece7fec33b6e6f086e8b52b2956bd9",
+    "sim/run_timing.py": "edb8d0aba4f04e4ebb7904833f4408fad7f62aa12071cfd1c72fe2d50d0bf35c",
     "sim/tb_bldc_o13.sv": "164e3ee60a353b5d153ce20a264bf14d6488e24070044bc6972da75a131e1aad",
     "sim/tb_break_focus.sv": "2f0b0c0d0659539b0ec93dde40ff26a445037c810229971e416719649adac80e",
     "sim/tb_break_frame_review.sv": "71358b878f55fa1552cb6c9a5fc3547290309888fad29dfffa6f834692a3f175",
@@ -383,9 +383,12 @@
     "sim/tb_registers.sv": "04d3ff1bba393c0defc1416b52c8ebe070ddab43488e26b790d03e291662f2a0",
     "sim/tb_reset.sv": "dfb87d10891e5f76a4875b0d03cc495530b3723579cdd8bc0412134864cddb0b",
     "sim/tb_rx_frame.sv": "9c620e73173042cdb94e87f7ae321f8ef365d69dd55b682da8788f06e77aa709",
-    "sim/tb_soc_bldc.sv": "4cf333d7b15b97e975479758d7ce1d2521c8f192907f4c5b158f42059af612e7",
+    "sim/tb_soc_bldc.sv": "c87984aa00790e8116d9dd1df7c0c76e3fd4d99a5e9c6930f7339379e44f187f",
     "sim/tb_timing.sv": "cc7e76a79cc9e6aebd4b47498e8d0722e026ab8a7805a5ea89ac48a7dac1f46c",
     "sim/timescale.v": "374d1af4c8f848ba02157a653b2fd8cf30f6d59eaaa6d220455fed5c157823e7",
+    "sim/timing_views.py": "1095ea3ceb24814e7eec919d94e7d61776911079d79b7de2630d25ef7cac9c79",
+    "sim/uart_console.svh": "675ed291ac4dd3453f7c068cdd06111702ddf26e1c00f96bc137822462dcc2a9",
+    "sim/wave_svg.py": "19a1c86e59f0749b05c67fad9c76685a4b27d75c9c4097a5c27aaff3ba795221",
     "sim/wfi/tb_clint.sv": "e53f45083e8bbed87103fcbce2e25a6f49fa760ccbd326ff4dc97bcbb00bb66d",
     "sim/wfi/tb_wakeup.sv": "4293c09a82f2313ff8c659291bbb31409391f919abc1d880025207cb4b21a6c7",
     "firmware/base/src/bldc.h": "caa2037f68cfec138f43e575b1cfebe35e4dc83db3f7178d27da08e31e3d0def",
@@ -393,11 +396,11 @@
     "firmware/base/src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.h": "31aeacca4d666188785f18669bfafbccafa1e25db5d4a3055308aefa3c24eb04",
     "firmware/base/src/bsp/hbird-e200/drivers/plic/plic_driver.c": "9ac22c52370e911e49d061762f46c18daad4a914e441eec4a31711916a0c3877",
     "firmware/base/src/bsp/hbird-e200/drivers/plic/plic_driver.h": "0391d2e5499250f87f328cd5a4037d664581f9f1f848423450b8a59ee6bd7128",
-    "firmware/base/src/bsp/hbird-e200/env/board.h": "3d6e18696c7b12250887d20617371fe4e9588a4495d9b75cf095fd70a18f60e8",
+    "firmware/base/src/bsp/hbird-e200/env/board.h": "a8183d0e04f2222350b10a6758f14ad5de18531b065873e559ba8e60fb8a181a",
     "firmware/base/src/bsp/hbird-e200/env/common.mk": "071220c6132c1125907882762f47189e1a392fec9bbadb5c9949b743012974f5",
     "firmware/base/src/bsp/hbird-e200/env/encoding.h": "bf71949a2a7eac40fc2638598e73a589565b217f40272c516dbebb8c3ee93b15",
     "firmware/base/src/bsp/hbird-e200/env/entry.S": "1c48864bd57acf17be3f2d683d53cbdc79d6774419b88b23ff1a847879fcbd71",
-    "firmware/base/src/bsp/hbird-e200/env/init.c": "6249af3f3be130b9f4273748666b4b9af74f85edaaa0f96d4c9e49ac74189807",
+    "firmware/base/src/bsp/hbird-e200/env/init.c": "1a33992e1259286a9a50d3f5c665a83ea9777045258508e11fc1204e9713cd6e",
     "firmware/base/src/bsp/hbird-e200/env/init.h": "f71790e6b3b0bc064711758c7ad6a972554164bab0a644491a1c4abf30a5e0d6",
     "firmware/base/src/bsp/hbird-e200/env/link_flash.lds": "d1fcf95bd63b1cbde99166e1ac61b7710753f98fb05daf7db79224c1cb9716db",
     "firmware/base/src/bsp/hbird-e200/env/link_flashxip.lds": "6f0cd86e39adbf85c0859706a87597e1c1f463cd9ef17f13d09462d2021bc8be",
@@ -430,8 +433,10 @@
     "firmware/base/src/bsp/hbird-e200/stubs/write.c": "db8fea36d0cc1d3cfc0e0f68486a6f612e28994d015255a18edf453ff0d09c12",
     "firmware/base/src/bsp/hbird-e200/stubs/write_hex.c": "2f9f444eaa18b60d09b52a99abee4ff745b12c7de9d6edd1648377ce51bb74a1",
     "firmware/base/src/bsp/hbird-e200/tools/openocd_upload.sh": "31b78239eb359f8e4fd6f8e3987f6b08b4cb72df2657150bc7c846c30b554ffd",
-    "firmware/base/src/main.c": "39350b2e4c9f1701ef5ff29a2431752e900992d5b9c86af6955e118e03aefd20",
+    "firmware/base/src/main.c": "53418ebdd7bca5acbad4121acc6e52fb54f1ff674161218b76f44b8207b537a1",
     "firmware/base/src/timer_wait.h": "297fa58292da2fa02249cd1f99e8f448bab6bd1b55f4d4f8fc76f988cce17a79",
+    "firmware/base/src/uart_command.c": "2e6f8591cc31ca81a3ebf396b08cad715e81ad98ffe663c26868b807d891f218",
+    "firmware/base/src/uart_command.h": "f751ad4247272e0c5b4dbcc8ce59067933ca4ff3f731786e0eb7e0944f2b13ba",
     "gowin_prj/build_primer25k.ps1": "693ff85b2502f7e6842b12a52cae939d0e9984082b2079f036cdb0b930c0571b",
     "gowin_prj/build_primer25k.tcl": "9a966d9aec817546d4a17e2ea2ef1b40d022f4e88badad795520ee9743b6f948",
     "gowin_prj/e203_bldc_soc.gprj": "1659a0bc14f65d8ddd8e60c5b141493c9dda58f15eb1d7ddc62ce5afcd07e954",
@@ -439,9 +444,10 @@
     "gowin_prj/primer25k.sdc": "82a2a59a9a98516c7f5d7aedf285af1af030961fc488b7cbea15515cb0f15abf",
     "tools/build_firmware.py": "ebdced8c12815aa1e5912c99839975df110516750ebacc73c35897581581b0bd",
     "tools/build_fpga.py": "93525af655728a1a228b398e22d4ade92df3d8905bd64c3deb58e96653b9b24d",
-    "tools/check_results.py": "127332fcbbce4d659df34322cf498b65ee71e727b5f7d28deb9f272f8f9dbd2f",
-    "tools/prepare_primer25k.py": "bec08ab7f1449a064f3b24352aa7a34ed32bbffa1fa7705677fab37b92514304",
+    "tools/check_results.py": "83a83bdde6e6a992baffd3deeb288064cce2beaf023010402dd1853e901777af",
+    "tools/prepare_primer25k.py": "f6aabf412919f6e0757d45812ff907cc6f8f3960769a98810b6e86229b03e1d0",
     "constraints/bldc_cdc_constraints.tcl": "08469094939e33c93f2e0058d419d9a5dee9a30f3f8b6c988956ec342d29570f"
   },
-  "ram_sha256": "b33b74cf1934f528cfa2d58ff7b94bdc873d138b26277a2b1db1633ddcc9d197"
+  "ram_sha256": "8d1a2a075708f3266e523a352e360f92f8b0caa57bcde60ac2ee3d271b7f295a",
+  "uart_vcd_sha256": "6bf940acf8ea0677b0e8c24557deaefd573112d6e92da78f3f8b2512132d7bf6"
 }

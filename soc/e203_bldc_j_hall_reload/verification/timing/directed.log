@@ -1,3 +1,4 @@
+VCD info: dumpfile timing.vcd opened for output.
 RX load K=3750 t=             4005000
 RX taken K=3750 t=             4015000
 ICB accepted=120 responded=120 cancelled=0 motor CFG=1 CMD=9 SNAP=3
@@ -110,6 +111,7 @@ tb_rx_frame.sv:70: $finish called at 208550000 (1ps)
 ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
 PASS RX frame offset_ps=2779 capture=F_delta_-2 take=F_delta_-1 apply=F_delta_0 once
 tb_rx_frame.sv:70: $finish called at 108550000 (1ps)
+VCD info: dumpfile cmd.vcd opened for output.
 ICB accepted=724 responded=724 cancelled=0 motor CFG=2 CMD=85 SNAP=1
 PASS CMD offset_ps=0 formats=64 STOP overrides invalid, IRQ set wins, SW_FAULT cancels CFG at F
 tb_cmd_format.sv:101: $finish called at 305550000 (1ps)
@@ -125,8 +127,10 @@ tb_cmd_format.sv:101: $finish called at 293700000 (1ps)
 ICB accepted=643 responded=643 cancelled=0 motor CFG=2 CMD=85 SNAP=1
 PASS CMD offset_ps=2779 formats=64 STOP overrides invalid, IRQ set wins, SW_FAULT cancels CFG at F
 tb_cmd_format.sv:101: $finish called at 293700000 (1ps)
+VCD info: dumpfile hall_pipeline.vcd opened for output.
 PASS Hall pipeline cycles=162126 modes=2 masks=256 jitter=12000 max_N=65535 seq_wrap=1
 tb_hall_pipeline.sv:153: $finish called at 1621260000 (1ps)
+VCD info: dumpfile hall_edge.vcd opened for output.
 ICB accepted=852 responded=852 cancelled=0 motor CFG=12 CMD=53 SNAP=20
 PASS Hall edge offset_ps=0 stale+invalid W1C deadtime Break SNAP(E,E+1,E+2)
 tb_hall_edge.sv:179: $finish called at 136950000 (1ps)
@@ -148,6 +152,7 @@ tb_hall_edge.sv:179: $finish called at 129850000 (1ps)
 ICB accepted=806 responded=806 cancelled=0 motor CFG=12 CMD=53 SNAP=20
 PASS Hall edge offset_ps=9999 stale+invalid W1C deadtime Break SNAP(E,E+1,E+2)
 tb_hall_edge.sv:179: $finish called at 129850000 (1ps)
+VCD info: dumpfile hall_frame.vcd opened for output.
 Hall frame N=4 invalid=1 glitch=0 F=10777 veto=1 rate=5000
 Hall frame N=4 invalid=0 glitch=0 F=21657 veto=0 rate=3750
 Hall frame N=4 invalid=1 glitch=1 F=32537 veto=0 rate=3750

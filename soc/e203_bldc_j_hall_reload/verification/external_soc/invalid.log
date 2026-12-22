@@ -1,13 +1,12 @@
 loading firmware from simulator
 
-UART transition during SoC reset at 51990000 reset_n=0 tx=0
-UART decoder armed after SoC reset at 2196340000
-ILLEGAL edge=1 t=2224880000 sync=001 update=0 valid_after_edge=1
-ILLEGAL edge=2 t=2224890000 sync=001 update=0 valid_after_edge=1
-ILLEGAL edge=3 t=2224900000 sync=111 update=0 valid_after_edge=1
-First unsampled change indication t=2224900000
-ILLEGAL edge=4 t=2224910000 sync=111 update=0 valid_after_edge=1
-ILLEGAL edge=5 t=2224920000 sync=111 update=0 valid_after_edge=1
-ILLEGAL edge=6 t=2224930000 sync=111 update=1 valid_after_edge=0
+UART decoder armed after SoC reset at 2163425000
+ILLEGAL edge=1 t=2191965000 sync=001 update=0 valid_after_edge=1
+ILLEGAL edge=2 t=2191975000 sync=001 update=0 valid_after_edge=1
+ILLEGAL edge=3 t=2191985000 sync=111 update=0 valid_after_edge=1
+First unsampled change indication t=2191985000
+ILLEGAL edge=4 t=2191995000 sync=111 update=0 valid_after_edge=1
+ILLEGAL edge=5 t=2192005000 sync=111 update=0 valid_after_edge=1
+ILLEGAL edge=6 t=2192015000 sync=111 update=1 valid_after_edge=0
 PASS external illegal Hall same-edge trip, latched on recovery
-board19/tb_external.sv:97: $finish called at 2225925000 (1ps)
+board19/tb_external.sv:98: $finish called at 2193010000 (1ps)

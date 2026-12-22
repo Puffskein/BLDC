@@ -110,11 +110,11 @@ unsigned long get_cpu_freq()
   return cpu_freq;
 }
 
-static void uart_init(size_t baud_rate)
+static void uart_init(void)
 {
   GPIO_REG(GPIO_IOF_SEL) &= ~IOF0_UART0_MASK;
   GPIO_REG(GPIO_IOF_EN) |= IOF0_UART0_MASK;
-  UART0_REG(UART_REG_DIV) = get_cpu_freq() / baud_rate - 1;
+  UART0_REG(UART_REG_DIV) = BOARD_UART_DIV;
   UART0_REG(UART_REG_TXCTRL) |= UART_TXEN;
   UART0_REG(UART_REG_RXCTRL) |= UART_RXEN;
 }
@@ -145,7 +145,7 @@ uintptr_t handle_trap(uintptr_t mcause, uintptr_t epc)
 void _init()
 {
   #ifndef NO_INIT
-  uart_init(115200);
+  uart_init();
 
   printf("\nCore freq at %d Hz\n", get_cpu_freq());
 

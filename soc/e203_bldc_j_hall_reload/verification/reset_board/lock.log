@@ -1,4 +1,4 @@
 loading firmware from simulator
 
 PASS BOARD RESET lock_loss=1 active CPU, stopped motor, async cut, E1/E2, stale run absent
-diagnostics/tb_board_reset.sv:55: $finish called at 4278035000 (1ps)
+diagnostics/tb_board_reset.sv:55: $finish called at 4295295000 (1ps)

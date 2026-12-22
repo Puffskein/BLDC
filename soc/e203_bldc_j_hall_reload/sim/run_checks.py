@@ -84,7 +84,14 @@ def main():
                     '-o','sim/build/'+top+'.vvp',*files])
             def simulate(top,marker,offset=None):
                 opt=[] if offset is None else ['+OFFSET_PS='+str(offset)]
+                capture = top=='tb_soc_bldc'
+                if capture: opt.append('+irq_wave')
                 run(top+('' if offset is None else '_'+str(offset)),['vvp','-i','build/'+top+'.vvp',*opt],marker,root/'sim')
+                if capture:
+                    wave=ROOT/'verification/timing/soc/cpu_irq.vcd'
+                    wave.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copyfile(root/'sim/cpu_irq.vcd',wave)
+                    data['uart_vcd_sha256']=sha(wave)
             full=['-f','sim/build/sources.f']
             pll=['sim/primer25k/plla_test_model.v']
             if not args.cpu_only:

@@ -1,29 +1,29 @@
-# E203 BLDC J 版 · Hall 有效性与 PWM 重载
+# E203 BLDC J 版与串口命令
 
-J 版直接派生自 H 版。两级复位同步器、异步关断和固件保持原样。计数器的有效重载时刻、10 kHz 完整周期、配置提交和拒绝握手不增加延迟。I 版的第三拍复位分组没有引入本工程。
+基于 `feat/soc-j-hall-reload` 的 `0a0134e`，保留 J 版的 Hall 有效性判断、PWM 重载、两级复位同步与 S2 异步关断。新增 E203 串口命令固件、ITCM 镜像、双向收发测试和波形工具。源文件对应关系见 [lineage.json](doc/lineage.json)。
 
-**默认 HIN/LIN 六路高阻。** 完整输出只在临时的 19 脚评估工程和仿真中启用。工程内没有 FPGA 位流。固件是规定 Hall 序列和 Break 的自检程序。本次未接电机或下载上板。
+**先看 [串口验证步骤](doc/uart.md)。** 5 脚工程在内部完成自检。19 脚工程要由外部提供指定的 Hall 和 S2 序列。六路 HIN/LIN 默认高阻。串口阶段保持 BREAK 故障锁存。`RPM` 只保存目标值，尚未接入软启动或闭环控制。
 
-- 结果见 [实测报告](doc/performance.md) 和 [按策略配对的 H/J 数据](verification/fpga_f/paired.csv)。[原始数据表](verification/fpga_f/comparison.csv) 每版五行。[统计](verification/fpga_f/stats.json) 只计算 J。沿用 fpga_f、boundary_f 的目录名。
-- 本轮的两个 RTL 文件是 [bldc_hall.sv](rtl/bldc/bldc_hall.sv) 和 [bldc_pwm_10khz.sv](rtl/bldc/bldc_pwm_10khz.sv)。[H/J 差异](doc/H_to_J.diff)、[H 的基准](doc/h_baseline) 和 [来源](doc/lineage.json) 可用于复核。G_to_H.diff 和 g_drive19 只作历史参考。
+- 合并前的 J 版时序结果见 [原始报告](doc/performance.md) 和 [按策略配对的 H/J 数据](verification/fpga_f/paired.csv)。[原始数据表](verification/fpga_f/comparison.csv) 每版五行。[统计](verification/fpga_f/stats.json) 只计算 J。沿用 fpga_f、boundary_f 的目录名。
+- H 到 J 的两个 RTL 改动是 [bldc_hall.sv](rtl/bldc/bldc_hall.sv) 和 [bldc_pwm_10khz.sv](rtl/bldc/bldc_pwm_10khz.sv)。[H/J 差异](doc/H_to_J.diff)、[H 的基准](doc/h_baseline) 和 [来源](doc/lineage.json) 可用于复核。G_to_H.diff 和 g_drive19 只作历史参考。
 - [19 脚 Gowin 工程](board19/e203_bldc_soc.gprj) 使用 [板级顶层](board19/e203_primer25k_top.v)、[接线表](board19/wiring.csv)、[CST](board19/primer25k.cst) 和 [SDC](board19/primer25k.sdc)。gowin_prj 的 5 脚入口用于内部自检。
 - [H 版参考 RTL](diagnostics/h_reference) 与 [逐拍监视器](diagnostics/apply_monitor.svh) 只用于仿真。不要把 diagnostics、sim、boundary 中的参考文件或测试平台加入综合清单。
 
 ## 快速核验
 
-已解压的归档可直接检查结果，无需重新跑布局布线。请先保存归档副本，重跑会替换同名结果。
+从本目录运行。下列三条命令核对当前固件、功能测试日志和源文件校验值，不要求安装 Gowin。
 
 ```powershell
+python -B tools/prepare_primer25k.py --check
 python -B tools/check_results.py
 python -B board19/compare.py --functional
-python -B board19/review.py
-python -B board19/compare.py
-python -B board19/motor_arcs.py
 ```
+
+本次合并在理想 PLL 模型下复测 5 脚和 19 脚 SoC、定向仿真、邮箱与复位。其余未受影响的 H/J 对照和边界测试沿用原记录。`verification/fpga_f` 保留原 J 版时序报告，原厂商 PLL 仿真日志可在提交 `0a0134e` 查看。新固件变更了 `ram.hex`，需重新跑完五组布局布线后才能用时序审核和汇总命令。
 
 ## Windows 复现
 
-根目录下运行。依赖 Python 3、Icarus Verilog 12 及 Gowin Education 1.9.11.03。实测复用 H 的 20 MHz 固件镜像。重新执行会更新同名报告，建议在工程副本中操作。临时目录请选可写的纯英文路径。每条命令成功后再进行下一步。
+在此 SoC 目录下运行。依赖 Python 3.10 以上和 Icarus Verilog。厂商模型和布局布线另需 Gowin。修改 C 源码后先运行 `python -B tools/build_firmware.py`，工具链路径设置见 [串口说明](doc/uart.md)。重新执行会更新同名报告，建议在工程副本中操作。临时目录请选可写的纯英文路径。每条命令成功后再进行下一步。
 
 ```powershell
 $env:PYTHONUTF8 = "1"
@@ -35,15 +35,15 @@ python -B tools/prepare_primer25k.py --check
 python -B diagnostics/run_apply.py
 python -B diagnostics/run_hall_reload.py
 python -B diagnostics/run_board_reset.py
-python -B sim/run_checks.py --soc
-python -B sim/run_timing.py
+python -B sim/run_timing.py --soc
 python -B boundary/run.py . --out verification/boundary_f
 python -B diagnostics/run_limits.py
 python -B diagnostics/run_slot.py
 python -B diagnostics/run_f.py
 python -B diagnostics/run_mailbox.py
-python -B board19/run.py --suite pads
-python -B board19/run.py --suite soc --vendor "$ide/simlib/gw5a/prim_sim.v"
+python -B board19/run.py --suite all
+# 可选，用厂商 PLL 复测并替换 external_soc 记录
+# python -B board19/run.py --suite soc --vendor "$ide/simlib/gw5a/prim_sim.v"
 python -B tools/check_results.py
 python -B board19/compare.py --functional
 ```

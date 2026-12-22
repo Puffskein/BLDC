@@ -7,6 +7,7 @@
 module tb_external;
     reg clk50=0, reset_btn=1, break_btn=0;
     wire tx;
+    reg rx=1;
     reg [2:0] hall_pin=3'b001;
     wire [2:0] hp,lp;
     wire nsel,sck;
@@ -17,7 +18,7 @@ module tb_external;
     localparam integer ON=0;
     e203_primer25k_pwm_top dut(
 `endif
-        .clk50(clk50),.reset_btn(reset_btn),.break_btn(break_btn),.uart_rx(1'b1),.uart_tx(tx),
+        .clk50(clk50),.reset_btn(reset_btn),.break_btn(break_btn),.uart_rx(rx),.uart_tx(tx),
         .hall_pad_i(hall_pin),.hin_pad(hp),.lin_pad(lp),.adc_din_i(3'b000),
         .adc_nsel_o(nsel),.adc_sck_o(sck));
     always #10 clk50=~clk50;
@@ -148,36 +149,7 @@ module tb_external;
         if (!dut.u_soc.reset_n) rtc=rtc+1;
     always @(posedge dut.u_soc.reset_n)
         if (rtc<4) $fatal(1,"short RTC reset");
-    always @(posedge bclk) if (`P.rst_n===1'b1) begin
-        if (`CSR.cmt_cause_ena) begin
-            if (`CSR.cmt_cause!==32'h8000000b) $fatal(1,"trap %h",`CSR.cmt_cause);
-            traps=traps+1;
-        end
-        if (`P.expl_axi_icb_cmd_valid && `P.expl_axi_icb_cmd_ready) begin
-            if (`P.expl_axi_icb_cmd_read) reads=reads+1;
-            else begin
-                writes=writes+1;
-                if (`P.expl_axi_icb_cmd_addr[11:0]==12'h030 && `P.expl_axi_icb_cmd_wdata==2) clears=clears+1;
-            end
-        end
-        if (`P.expl_axi_icb_rsp_valid && `P.expl_axi_icb_rsp_ready) begin
-            rsp=rsp+1;
-            if (`P.expl_axi_icb_rsp_err!==0) $fatal(1,"O13 error");
-        end
-        if (pending_claim && `MAIN.plic_icb_rsp_valid && `MAIN.plic_icb_rsp_ready) begin
-            if (`MAIN.plic_icb_rsp_rdata!==40) $fatal(1,"claim %h",`MAIN.plic_icb_rsp_rdata);
-            pending_claim=0; claims=claims+1;
-            $display("claim40=%0d hall=%b pending=%h t=%0t",claims,hall,`C.pending_q,$time);
-        end
-        if (`MAIN.plic_icb_cmd_valid && `MAIN.plic_icb_cmd_ready &&
-            `MAIN.plic_icb_cmd_addr[23:0]==24'h200004) begin
-            if (`MAIN.plic_icb_cmd_read) pending_claim=1;
-            else begin
-                if (`MAIN.plic_icb_cmd_wdata!==40 || `B.irq_o!==0) $fatal(1,"bad complete");
-                completes=completes+1;
-            end
-        end
-    end
+    `include "uart_console.svh"
     always @(posedge mclk) if (`C.rst_n===1'b1) begin
         mcycles=mcycles+1;
         if ((hi & lo)!==0) $fatal(1,"overlap or unknown");
@@ -214,14 +186,6 @@ module tb_external;
     always @(posedge dut.u_soc.break_async_i) begin
         #1; if ({hi,lo}!==0) $fatal(1,"Break did not shut off");
     end
-    always @(negedge tx)
-        if (!reset_btn && dut.u_soc.reset_n !== 1'b1)
-            $display("UART transition during SoC reset at %0t reset_n=%b tx=%b",
-                     $time,dut.u_soc.reset_n,tx);
-    localparam realtime BIT_NS=173.0*1000000000.0/20000000.0;
-    string expected="BLDC_OK\015\012";
-    integer j,k;
-    reg [7:0] c;
     initial begin
         // The vendor PLL model starts its clock after the pushbutton is
         // released. GPIO can still transition from X to reset-low here.
@@ -230,13 +194,7 @@ module tb_external;
         wait(dut.u_soc.reset_n === 1'b1);
         wait(tx === 1'b1);
         $display("UART decoder armed after SoC reset at %0t",$time);
-        for (j=0;j<expected.len();j=j+1) begin
-            @(negedge tx); #(BIT_NS/2);
-            if (tx!==0) $fatal(1,"UART start");
-            for(k=0;k<8;k=k+1) begin #(BIT_NS); c[k]=tx; end
-            #(BIT_NS);
-            if (tx!==1 || c!==expected[j]) $fatal(1,"UART mismatch %0d got=%h",j,c);
-        end
+        expect_text("BLDC_OK\015\012");
         repeat(500) @(posedge bclk);
         if (traps!=8 || claims!=8 || completes!=8 || clears!=9 || pending_claim ||
             !reads || !writes || reads+writes!=rsp || frames<2 ||
@@ -244,8 +202,9 @@ module tb_external;
             `C.running!==0 || `B.irq_o!==0 || {hi,lo}!==0 || `MAIN.core_wfi!==1'b1)
             $fatal(1,"end accounting traps=%0d claims=%0d completes=%0d clear=%0d frames=%0d phases=%0d halls=%0d speed=%0d seen=%b",traps,claims,completes,clears,frames,phases,halls,speed,seen);
         $display("PASS external 6 transitions, 6 short pulses rejected, OE=%0d",ON);
+        if (!ON) verify_console();
         $display("PASS: E203 BLDC CPU UART=BLDC_OK O13=%0d traps=%0d claims=%0d completes=%0d frames=%0d Hall=%0d phases=%0d sectors=%b max_phase_ticks=%0d Break=1 WFI=1",rsp,traps,claims,completes,frames,halls,phases,seen,worst);
         $finish;
     end
-    initial begin #8000000; $fatal(1,"CPU timeout: O13=%0d traps=%0d claims=%0d phase=%0d fault=%h",rsp,traps,claims,phases,`C.fault_q); end
+    initial begin #32000000; $fatal(1,"CPU timeout: O13=%0d traps=%0d claims=%0d phase=%0d fault=%h",rsp,traps,claims,phases,`C.fault_q); end
 endmodule
