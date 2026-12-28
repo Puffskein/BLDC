@@ -1,0 +1,18 @@
+[dumpfile] "ads7866.vcd"
+[timestart] 0
+@28
+tb_ads7866.rst_n
+tb_ads7866.cs
+tb_ads7866.sck
+tb_ads7866.adc_cs
+tb_ads7866.adc_sck
+tb_ads7866.din[2:0]
+tb_ads7866.valid
+tb_ads7866.error
+@24
+tb_ads7866.ain_u[11:0]
+tb_ads7866.u[11:0]
+tb_ads7866.ain_v[11:0]
+tb_ads7866.v[11:0]
+tb_ads7866.ain_w[11:0]
+tb_ads7866.w[11:0]

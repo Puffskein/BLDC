@@ -1,0 +1,21 @@
+[dumpfile] "limit_replay.vcd"
+[timestart] 0
+@24
+tb_limit_replay.scenario[31:0]
+tb_limit_replay.step[31:0]
+@28
+tb_limit_replay.rst_n
+tb_limit_replay.locked
+tb_limit_replay.calibrated
+tb_limit_replay.valid
+@24
+tb_limit_replay.u[11:0]
+tb_limit_replay.v[11:0]
+tb_limit_replay.w[11:0]
+tb_limit_replay.peak[11:0]
+tb_limit_replay.level[1:0]
+@28
+tb_limit_replay.ack
+tb_limit_replay.dut.stale
+tb_limit_replay.bad
+tb_limit_replay.trip

@@ -37,3 +37,10 @@ syn/build_timer/
 /soc/e203/verification/fpga/impl/pnr/e203_primer25k.timing_paths
 /soc/e203/verification/fpga/impl/pnr/e203_primer25k.tr.html
 /soc/e203/verification/fpga/impl/pnr/e203_primer25k_tr_cata.html
+
+# J-DRIVE 1.8 local builds and machine-specific Gowin configuration
+/soc/e203_bldc_j_drive_1_8_verify/board19/impl/
+/soc/e203_bldc_j_drive_1_8_verify/sim/build/
+/soc/e203_bldc_j_drive_1_8_verify/firmware/base/build/*.map
+/soc/e203_bldc_j_drive_1_8_verify/firmware/base/build/build.log
+/soc/e203_bldc_j_drive_1_8_verify/firmware/base/build/obj/

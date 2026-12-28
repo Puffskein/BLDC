@@ -1,0 +1,4 @@
+PASS sync_start.vcd case 1: hold 1916.455 us, trip 1929.975 us, gate cut and 6 decisions checked
+PASS sync_start.vcd case 2: hold 4098.105 us, trip 4111.625 us, gate cut and 6 decisions checked
+PASS sync_control.vcd case 1: hold 51416.455 us, trip 51429.975 us, gate cut and 6 decisions checked
+PASS sync_control.vcd case 2: hold 113036.305 us, trip 113049.825 us, gate cut and 6 decisions checked

@@ -1,0 +1,28 @@
+VCD info: dumpfile ads7866.vcd opened for output.
+PASS ADS7866: 29 frames at 50 kS/s x 3, timing, headers, rails and reset
+../../../sim/tb_ads7866.sv:141: $finish called at 585476000 (1ps)
+VCD info: dumpfile adc_guard.vcd opened for output.
+PASS adc_guard: zero, rails, framing, watchdog, limits, peak, sticky trip, default inhibit
+../../../sim/tb_adc_guard.sv:150: $finish called at 7738826000 (1ps)
+PASS ADC_REGS: locked START, masks, coherent snapshot, offsets, unarmed peak retention, sticky sync loss and re-zero
+../../../sim/tb_adc_regs.sv:94: $finish called at 2837126000 (1ps)
+PASS guarded pad truth table: 512 permission/reset/BREAK/request combinations
+sim/tb_pad_truth.sv:30: $finish called at 512000 (1ps)
+VCD info: dumpfile sim/build/adc/adc_trip.vcd opened for output.
+PASS rejected dead=0,99 and START at Hall=111,000
+Hall=010 J7 HI[WVU]=001 J7 LO[WVU]=010
+Hall=011 J7 HI[WVU]=001 J7 LO[WVU]=100
+Hall=001 J7 HI[WVU]=010 J7 LO[WVU]=100
+Hall=101 J7 HI[WVU]=010 J7 LO[WVU]=001
+Hall=100 J7 HI[WVU]=100 J7 LO[WVU]=001
+Hall=110 J7 HI[WVU]=100 J7 LO[WVU]=010
+PASS CCR=120 K=3750 synchronous rectification off: pin high pulse=600 ns period=100000 ns
+PASS sync off CCR=375 all legs H->L and L->H: cancel + deadtime=1010 ns
+PASS sync stress leg=0 H->L min=1000 ns L->H min=1000 ns
+PASS sync stress leg=1 H->L min=1000 ns L->H min=1000 ns
+PASS sync stress leg=2 H->L min=1000 ns L->H min=1000 ns
+PASS BREAK: 6 inter-edge pulses, mid-deadtime, halted clock; no automatic restart
+PASS reset, safety input loss, invalid Hall in run; no automatic restart
+PASS simulated ADC: HOLD to sticky trip 13550 ns; pins cut with motor clock frozen
+PASS J-DRIVE IO (RTL only) samples=175967 BREAK=8 high=111 low=111
+sim/tb_drive_io.sv:375: $finish called at 1778476000 (1ps)

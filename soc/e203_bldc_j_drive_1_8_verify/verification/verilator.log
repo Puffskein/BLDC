@@ -1,0 +1,14 @@
+%Warning-CASEINCOMPLETE: rtl/core\sirv_jtag_dtm.v:237:7: Case values incompletely covered (example pattern 0x0)
+  237 |       case (jtagStateReg)
+      |       ^~~~
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE?v=5.054
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+%Warning-CASEINCOMPLETE: rtl/core\sirv_jtag_dtm.v:295:10: Case values incompletely covered (example pattern 0x0)
+  295 |          case(jtagStateReg)
+      |          ^~~~
+%Warning-CASEINCOMPLETE: rtl/core\sirv_jtag_dtm.v:308:10: Case values incompletely covered (example pattern 0x0)
+  308 |          case(jtagStateReg)
+      |          ^~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 369.802 MB sources in 184 modules, into 7.032 MB in 9 C++ files needing 0.001 MB
+- Verilator: Walltime 4.784 s (elab=1.232, cvt=2.504, bld=0.000); cpu 0.000 s on 1 threads; allocated 243.594 MB

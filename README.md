@@ -1,6 +1,25 @@
 # BLDC 实验工程
 
-## J 版与 UART 命令
+## J-DRIVE-1.8-VERIFY · 19 引脚实机验证版
+
+[工程说明](soc/e203_bldc_j_drive_1_8_verify/README.md) · [串口命令与故障码](soc/e203_bldc_j_drive_1_8_verify/UART.md) · [上板检查](soc/e203_bldc_j_drive_1_8_verify/BENCH.md) · [仿真记录](soc/e203_bldc_j_drive_1_8_verify/VERIFICATION.md) · [GTKWave 波形](soc/e203_bldc_j_drive_1_8_verify/WAVES.md)
+
+本版由 E203 固件执行软启动与 PI 调速，FPGA 负责 Hall 六步换相、PWM、同步 ADC 采样和故障关断。**本版会驱动六路实际引脚。** 上电默认关闭输出，满足保护条件后，`START` 可使电机通电。实机起转和闭环调速尚未通过验收。
+
+从仓库根目录进入 1.8 子目录，在 Ubuntu 下校验文件并生成本机 Gowin 配置。
+
+```bash
+cd soc/e203_bldc_j_drive_1_8_verify &&
+sha256sum --check --quiet SHA256SUMS &&
+python3 -B tools/check_cw.py &&
+python3 -B tools/configure_gui.py
+```
+
+检查通过后，只打开 [1.8 的 Gowin 工程](soc/e203_bldc_j_drive_1_8_verify/board19/e203_bldc_drive_1_8_verify.gprj)。请勿递归导入仓库中的多套同名 RTL。
+
+Git 版移除了 ELF 中含本地路径的调试信息，并更新了校验清单。仿真所需的符号已保留，BIN 和 `ram.hex` 与 1.8 发布包逐字节一致。带 Apache 2.0 声明的源文件适用[对应许可](doc/licenses/Apache-2.0.txt)，其他文件保留各自声明。
+
+## 历史版本 · J 版与 UART 命令
 
 从 [J 版工程](soc/e203_bldc_j_hall_reload/README.md) 开始。这里把本地 Timing4 的 [串口命令解析](soc/e203_bldc_j_hall_reload/doc/uart.md) 接到 `feat/soc-j-hall-reload` 的 `0a0134e`。J 版的 Hall 判断、PWM 重载、S2 急停、时钟与引脚约束保持原样。旧版 `soc/e203_bldc_core125` 独立保留。
 
