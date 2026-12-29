@@ -1,0 +1,7 @@
+VCD info: dumpfile trip_trace.vcd opened for output.
+PASS 363 REDUCE, 599 REDUCE, 600 TRIP, distinct offsets, ACK, tie, post-trip 748, rail POST=1, read-only banks
+PASS missing prefix + rail concurrent MASK=6, invalid excluded, peak 363, POST=0
+PASS stale without completed frame, no fabricated current
+PASS link loss and sync loss, concurrent MASK=48 and read during link failure
+PASS STOP retains data, new ARM opens a fresh peak window; zero magnitude recorded
+../../../sim/tb_trip_trace.sv:126: $finish called at 5768326000 (1ps)

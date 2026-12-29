@@ -44,3 +44,11 @@ syn/build_timer/
 /soc/e203_bldc_j_drive_1_8_verify/firmware/base/build/*.map
 /soc/e203_bldc_j_drive_1_8_verify/firmware/base/build/build.log
 /soc/e203_bldc_j_drive_1_8_verify/firmware/base/build/obj/
+
+# J-DRIVE 2.1 local builds and machine-specific Gowin configuration
+/soc/e203_bldc_j_drive_2_1_tune/board19/impl/
+/soc/e203_bldc_j_drive_2_1_tune/sim/build/
+/soc/e203_bldc_j_drive_2_1_tune/firmware/base/build/*.map
+/soc/e203_bldc_j_drive_2_1_tune/firmware/base/build/build.log
+/soc/e203_bldc_j_drive_2_1_tune/firmware/base/build/obj/
+/soc/e203_bldc_j_drive_2_1_tune/crossover.csv

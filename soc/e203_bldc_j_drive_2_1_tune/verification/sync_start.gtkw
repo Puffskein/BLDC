@@ -1,0 +1,36 @@
+[dumpfile] "sync_start.vcd"
+[timestart] 0
+@24
+tb_sync_start.scenario[31:0]
+tb_sync_start.step[31:0]
+@28
+tb_sync_start.calibrated
+tb_sync_start.blank
+tb_sync_start.period
+@24
+tb_sync_start.active_ccr[16:0]
+tb_sync_start.request_ccr[16:0]
+@28
+tb_sync_start.hi[2:0]
+tb_sync_start.lo[2:0]
+tb_sync_start.synced
+tb_sync_start.trigger
+tb_sync_start.cs
+tb_sync_start.adc_sck
+@24
+tb_sync_start.stimulus[11:0]
+@28
+tb_sync_start.hold_marker
+tb_sync_start.frame
+@24
+tb_sync_start.u[11:0]
+tb_sync_start.v[11:0]
+tb_sync_start.peak[11:0]
+tb_sync_start.level[1:0]
+tb_sync_start.action[1:0]
+@28
+tb_sync_start.ack
+tb_sync_start.trip
+tb_sync_start.motor_trip
+tb_sync_start.pwm_trip
+tb_sync_start.running

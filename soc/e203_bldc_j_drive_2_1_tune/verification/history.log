@@ -1,0 +1,6 @@
+VCD info: dumpfile history.vcd opened for output.
+PASS ring chronological order, independent triggers, 16-bit SEQ wrap, no retrigger
+PASS one-frame simultaneous trigger, eight post frames, old rows hidden
+PASS no invented sample on disarm, prior trigger state cleared
+PASS frameless trip, bounded post-trigger timeout at 409.6 us
+../../../sim/tb_history.sv:64: $finish called at 429600000 (1ps)

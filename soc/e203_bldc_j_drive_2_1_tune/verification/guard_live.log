@@ -1,0 +1,29 @@
+PASS masks, pre-zero and stale-peak interlocks
+VCD info: dumpfile guard_live.vcd opened for output.
+case=2 t=2890026 ns peak=159 level=0 running=1 trip=0
+case=2 t=2930026 ns peak=160 level=1 running=1 trip=0
+case=2 t=2970026 ns peak=240 level=2 running=1 trip=0
+case=2 t=3010026 ns peak=0 level=0 running=1 trip=0
+PASS serial ADC peak=600 -> BREAK t=3069875 ns, hold-to-trip=13550 ns, internal gates=0
+PASS sticky trip through STOP, TESTRESET, ZERO, CLEAR, re-arm and dry start
+PASS injected fault aborts pending CFG and retains distinct marker
+PASS invalid serial prefix trips while running
+PASS halted sys20 cut by motor100 watchdog and latched after resume
+PASS clean STOP/re-arm and external BREAK preserved
+PASS link loss and sticky lock
+PASS real drive requires applied initial bank, fixed profile, equal capped CCR, single-use grant and sticky cutoff
+PASS guard_live: 25 ms controller timeout despite valid ADC, duty inhibited, sticky IRQ
+case=10 t=40070001 ns peak=166 level=1 running=1 trip=0
+case=10 t=40110001 ns peak=238 level=1 running=1 trip=0
+case=10 t=40150001 ns peak=239 level=1 running=1 trip=0
+case=10 t=40190001 ns peak=240 level=2 running=1 trip=0
+case=10 t=40230001 ns peak=398 level=2 running=1 trip=0
+case=10 t=40270001 ns peak=399 level=2 running=1 trip=0
+case=10 t=40310001 ns peak=461 level=2 running=1 trip=0
+case=10 t=40350001 ns peak=599 level=2 running=1 trip=0
+PASS TUNE max pair: independent STARTUP/legacy levels, fixed 600 trip
+case=11 t=41885051 ns peak=1 level=0 running=1 trip=0
+case=11 t=41925051 ns peak=2 level=0 running=1 trip=0
+case=11 t=41965051 ns peak=0 level=0 running=1 trip=0
+PASS TUNE min pair: strict limits in DRYRUN and write interlocks
+../../../sim/tb_guard_live.sv:356: $finish called at 41965651000 (1ps)

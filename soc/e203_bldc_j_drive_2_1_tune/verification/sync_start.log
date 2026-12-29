@@ -1,0 +1,18 @@
+VCD info: dumpfile sync_start.vcd opened for output.
+case=1 step=1 frame_ns=1415155 hold_ns=1416455 phase_ns=1300 peak=20 action=0 CCR=120->130
+case=1 step=2 frame_ns=1515155 hold_ns=1516455 phase_ns=1300 peak=159 action=0 CCR=130->140
+case=1 step=3 frame_ns=1615155 hold_ns=1616455 phase_ns=1300 peak=160 action=1 CCR=140->140
+case=1 step=4 frame_ns=1715155 hold_ns=1716455 phase_ns=1300 peak=240 action=2 CCR=140->110
+case=1 step=5 frame_ns=1815155 hold_ns=1816455 phase_ns=1300 peak=10 action=0 CCR=110->120
+case=1 step=6 frame_ns=1915155 hold_ns=1916455 phase_ns=1300 peak=600 action=3 CCR=120->0
+case=1 fault_hold_ns=1916455 trip_ns=1929975 delay_ns=13520
+case=2 step=1 frame_ns=3576805 hold_ns=3578105 phase_ns=1300 peak=20 action=0 CCR=120->130
+case=2 step=2 frame_ns=3676805 hold_ns=3678105 phase_ns=1300 peak=159 action=0 CCR=130->140
+case=2 step=3 frame_ns=3776805 hold_ns=3778105 phase_ns=1300 peak=160 action=1 CCR=140->140
+case=2 step=4 frame_ns=3876805 hold_ns=3878105 phase_ns=1300 peak=240 action=2 CCR=140->110
+case=2 step=5 frame_ns=3976805 hold_ns=3978105 phase_ns=1300 peak=10 action=0 CCR=110->120
+case=2 step=6 frame_ns=4076805 hold_ns=4078105 phase_ns=1300 peak=600 action=3 CCR=120->0
+case=2 fault_hold_ns=4098105 trip_ns=4111625 delay_ns=13520
+PASS sync_start: 12 U/V on-window holds, 340 ns transients, delayed sustained fault, two sticky trips
+../../../sim/tb_sync_start.sv:223: $finish called at 4364030000 (1ps)
+PASS C sync_start: 12 RTL decisions and demands match mc_step_limited, both MC_CURRENT faults

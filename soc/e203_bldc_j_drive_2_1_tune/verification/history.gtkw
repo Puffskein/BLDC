@@ -1,0 +1,20 @@
+[dumpfile] "history.vcd"
+@28
+tb_history.arm
+tb_history.stop
+tb_history.trip
+tb_history.crossed
+tb_history.busy
+tb_history.late
+tb_history.a_hit
+tb_history.b_hit
+@24
+tb_history.seq[15:0]
+tb_history.a_count[5:0]
+tb_history.a_mark[4:0]
+tb_history.b_count[5:0]
+tb_history.b_mark[4:0]
+@24
+tb_history.sel
+tb_history.idx[5:0]
+tb_history.read_seq[15:0]

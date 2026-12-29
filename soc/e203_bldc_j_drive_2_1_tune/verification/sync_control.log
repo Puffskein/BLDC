@@ -1,0 +1,30 @@
+VCD info: dumpfile sync_control.vcd opened for output.
+case=1 step=1 decision_ns=11324755 slots=496
+case=1 step=1 frame_ns=1415155 hold_ns=1416455 phase_ns=1300 peak=20 action=0 CCR=120->130
+case=1 step=2 decision_ns=21334355 slots=496
+case=1 step=2 frame_ns=11415155 hold_ns=11416455 phase_ns=1300 peak=159 action=0 CCR=130->140
+case=1 step=3 decision_ns=31343955 slots=497
+case=1 step=3 frame_ns=21415155 hold_ns=21416455 phase_ns=1300 peak=160 action=1 CCR=140->140
+case=1 step=4 decision_ns=41353555 slots=497
+case=1 step=4 frame_ns=31415155 hold_ns=31416455 phase_ns=1300 peak=240 action=2 CCR=140->110
+case=1 step=5 decision_ns=51363155 slots=498
+case=1 step=5 frame_ns=41415155 hold_ns=41416455 phase_ns=1300 peak=10 action=0 CCR=110->120
+case=1 step=6 decision_ns=61372755 slots=1
+case=1 step=6 frame_ns=51415155 hold_ns=51416455 phase_ns=1300 peak=600 action=3 CCR=120->0
+case=1 fault_hold_ns=51416455 trip_ns=51429975 delay_ns=13520
+case=2 step=1 decision_ns=72924605 slots=496
+case=2 step=1 frame_ns=63015005 hold_ns=63016305 phase_ns=1300 peak=20 action=0 CCR=120->130
+case=2 step=2 decision_ns=82934205 slots=496
+case=2 step=2 frame_ns=73015005 hold_ns=73016305 phase_ns=1300 peak=159 action=0 CCR=130->140
+case=2 step=3 decision_ns=92943805 slots=497
+case=2 step=3 frame_ns=83015005 hold_ns=83016305 phase_ns=1300 peak=160 action=1 CCR=140->140
+case=2 step=4 decision_ns=102953405 slots=497
+case=2 step=4 frame_ns=93015005 hold_ns=93016305 phase_ns=1300 peak=240 action=2 CCR=140->110
+case=2 step=5 decision_ns=112963005 slots=498
+case=2 step=5 frame_ns=103015005 hold_ns=103016305 phase_ns=1300 peak=10 action=0 CCR=110->120
+case=2 step=6 decision_ns=122972605 slots=2
+case=2 step=6 frame_ns=113015005 hold_ns=113016305 phase_ns=1300 peak=600 action=3 CCR=120->0
+case=2 fault_hold_ns=113036305 trip_ns=113049825 delay_ns=13520
+PASS sync_start: 12 U/V on-window holds, 340 ns transients, delayed sustained fault, two sticky trips
+../../../sim/tb_sync_start.sv:223: $finish called at 123199730000 (1ps)
+PASS C sync_start: 12 RTL decisions and demands match mc_step_limited, both MC_CURRENT faults

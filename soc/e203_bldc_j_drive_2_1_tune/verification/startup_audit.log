@@ -1,0 +1,6 @@
+PASS 4130: permit 46165415..246374875 ns
+PASS 4130 20 UART control records vs ADC_LIMIT and pad traces
+PASS tuned: permit 48158315..249617175 ns
+PASS tuned 20 UART control records vs ADC_LIMIT and pad traces
+PASS crossover: permit 50147115..124161975 ns
+PASS crossover 7 UART control records vs ADC_LIMIT and pad traces

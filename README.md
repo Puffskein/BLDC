@@ -1,6 +1,22 @@
 # BLDC 实验工程
 
-## J-DRIVE-1.8-VERIFY · 19 引脚实机验证版
+## J-DRIVE-2.1-TUNE · Tang Primer 25K
+
+[工程与构建步骤](soc/e203_bldc_j_drive_2_1_tune/README.md) · [起转调参](soc/e203_bldc_j_drive_2_1_tune/TUNE.md) · [串口命令](soc/e203_bldc_j_drive_2_1_tune/UART.md) · [故障记录](soc/e203_bldc_j_drive_2_1_tune/TRACE.md) · [上板检查](soc/e203_bldc_j_drive_2_1_tune/BENCH.md)
+
+E203 固件执行软启动和 PI 调速，FPGA 负责 Hall 六步换相、PWM、同步 ADC 采样和故障关断。2.1 支持在空闲时通过串口调整起转阶段的 L1、L2，并记录逐拍限流、首次换相与 PI 接管。默认门限为 160 / 240 / 600 个 ADC 码差，L3 固定。复位后恢复默认值。
+
+**本版可驱动六路真实 PWM。** 高云布局布线与离线仿真已通过，本版尚未完成实机起转及闭环调速验收。串口参数范围不代表已标定的电流范围。
+
+| 查找内容 | 文件 |
+| --- | --- |
+| Board19 | [Gowin 工程](soc/e203_bldc_j_drive_2_1_tune/board19/e203_bldc_drive_2_1_tune.gprj) · [引脚约束](soc/e203_bldc_j_drive_2_1_tune/board19/primer25k.cst) · [时序约束](soc/e203_bldc_j_drive_2_1_tune/board19/primer25k.sdc) |
+| 预编译文件 | [SRAM 位流](soc/e203_bldc_j_drive_2_1_tune/verification/gowin/e203_bldc_drive_2_1_tune.fs) · [ITCM 镜像](soc/e203_bldc_j_drive_2_1_tune/firmware/base/build/ram.hex) · [文件校验](soc/e203_bldc_j_drive_2_1_tune/SHA256SUMS) |
+| 验证记录 | [时序和引脚](soc/e203_bldc_j_drive_2_1_tune/ACCEPTANCE.md) · [离线仿真](soc/e203_bldc_j_drive_2_1_tune/VERIFICATION.md) · [GTKWave 波形](soc/e203_bldc_j_drive_2_1_tune/WAVES.md) |
+
+使用时只打开 [2.1 目录](soc/e203_bldc_j_drive_2_1_tune/) 里的工程。仓库保留多个版本，请勿递归导入所有 RTL。带 Apache 2.0 声明的文件适用[对应许可](doc/licenses/Apache-2.0.txt)，其他文件保留各自声明。
+
+## 历史版本 · J-DRIVE-1.8-VERIFY · 19 引脚实机验证版
 
 [工程说明](soc/e203_bldc_j_drive_1_8_verify/README.md) · [串口命令与故障码](soc/e203_bldc_j_drive_1_8_verify/UART.md) · [上板检查](soc/e203_bldc_j_drive_1_8_verify/BENCH.md) · [仿真记录](soc/e203_bldc_j_drive_1_8_verify/VERIFICATION.md) · [GTKWave 波形](soc/e203_bldc_j_drive_1_8_verify/WAVES.md)
 

@@ -1,0 +1,35 @@
+[dumpfile] "adc_trip.vcd"
+[timestart] 0
+@28
+tb_drive_io.reset
+tb_drive_io.brk
+tb_drive_io.mclk
+tb_drive_io.dut.u_soc.freeze
+@24
+tb_drive_io.sample[11:0]
+@28
+tb_drive_io.cs
+tb_drive_io.sck
+tb_drive_io.sdo[2:0]
+tb_drive_io.dut.u_soc.frame
+@24
+tb_drive_io.dut.u_soc.u[11:0]
+tb_drive_io.dut.u_soc.v[11:0]
+tb_drive_io.dut.u_soc.w[11:0]
+@28
+tb_drive_io.dut.u_soc.cal
+tb_drive_io.dut.u_soc.locked
+@24
+tb_drive_io.dut.u_soc.peak[11:0]
+tb_drive_io.dut.u_soc.level[1:0]
+@28
+tb_drive_io.dut.u_soc.trip
+tb_drive_io.running
+@24
+tb_drive_io.fault[3:0]
+@28
+tb_drive_io.hall[2:0]
+tb_drive_io.hi[2:0]
+tb_drive_io.lo[2:0]
+tb_drive_io.hp[2:0]
+tb_drive_io.lp[2:0]
