@@ -1,0 +1,13 @@
+Setup From ['adc_din_i_0_ibuf', 'adc_din_i_1_ibuf', 'adc_din_i_2_ibuf'] min 30.551 ns
+Setup To ['adc_nsel_o_obuf', 'adc_sck_o_obuf'] min 22.319 ns
+Setup u_adc_sync/u_evt motor100 -> sys20 min 9.096 ns
+Setup u_adc_sync/u_fault motor100 -> sys20 min 8.909 ns
+Setup u_adc_sync/u_beat sys20 -> motor100 min 8.928 ns
+Setup u_drive_sync motor100 -> sys20 min 48.609 ns
+Hold From ['adc_din_i_0_ibuf', 'adc_din_i_1_ibuf', 'adc_din_i_2_ibuf'] min 0.106 ns
+Hold To ['adc_nsel_o_obuf', 'adc_sck_o_obuf'] min 3.816 ns
+Hold u_adc_sync/u_evt motor100 -> sys20 min 0.338 ns
+Hold u_adc_sync/u_fault motor100 -> sys20 min 0.431 ns
+Hold u_adc_sync/u_beat sys20 -> motor100 min 0.42 ns
+Hold u_drive_sync motor100 -> sys20 min 0.58 ns
+PASS: four synchronization inputs and five ADC pins in Setup and Hold exceptions

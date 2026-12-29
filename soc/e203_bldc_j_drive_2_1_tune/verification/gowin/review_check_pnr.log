@@ -1,0 +1,43 @@
+FIRMWARE CHECK PASS: 15272 bytes, 2048 x 64-bit ITCM words, CPU 20 MHz, RTC 39062.5 Hz, UART 115200 baud (DIV=173)
+BOARD CHECK PASS: 160 RTL + CST/SDC, 19 pins, J-DRIVE-2.1-TUNE PWM GUARDED, idle 000/000, active-high HIN/LIN
+ram.hex SHA256: afdfe71d88412e62a6b91976bef1656b4c0b4420e138641153bf93b7a1991914
+pin clk50 E2/5 in LVCMOS33 OFF NONE
+pin reset_btn H11/7 in LVCMOS33 OFF DOWN
+pin break_btn H10/7 in LVCMOS33 OFF DOWN
+pin uart_rx B3/4 in LVCMOS33 OFF UP
+pin hall_pad_i[0] H5/1 in LVCMOS33 OFF DOWN
+pin hall_pad_i[1] H8/1 in LVCMOS33 OFF DOWN
+pin hall_pad_i[2] G7/1 in LVCMOS33 OFF DOWN
+pin adc_din_i[0] L5/1 in LVCMOS33 OFF DOWN
+pin adc_din_i[1] K11/7 in LVCMOS33 OFF DOWN
+pin adc_din_i[2] E11/6 in LVCMOS33 OFF DOWN
+pin uart_tx C3/4 out LVCMOS33 8 NONE
+pin hin_pad[0] G10/7 out LVCMOS33 4 NONE
+pin hin_pad[1] G11/7 out LVCMOS33 4 NONE
+pin hin_pad[2] D10/6 out LVCMOS33 4 NONE
+pin lin_pad[0] D11/6 out LVCMOS33 4 NONE
+pin lin_pad[1] B10/6 out LVCMOS33 4 NONE
+pin lin_pad[2] B11/6 out LVCMOS33 4 NONE
+pin adc_nsel_o F5/1 out LVCMOS33 4 NONE
+pin adc_sck_o A11/6 out LVCMOS33 4 NONE
+Pins verified: 19, Dock signals: 14. 6 gate outputs. Electrical levels not tested.
+clk50 target 50.000(MHz) Fmax 209.891(MHz)
+sys20 target 20.000(MHz) Fmax 20.504(MHz)
+motor100 target 100.000(MHz) Fmax 102.531(MHz)
+rtc39k target 0.039(MHz) Fmax 1398.907(MHz)
+Setup_Slack_Table1 650 listed, min slack 0.211 ns u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_2_s1/Q u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_12_s0/D
+Setup_Slack_Table2 450 listed, min slack 0.247 ns u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[1].dt/drive_q_1_s0/D
+Setup_Slack_Table3 5 listed, min slack 1.229 ns u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_1_s0/Q u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram_itcm/mem_r_0_mem_r_0_0_0_s/CEA
+Setup_Slack_Table4 5 listed, min slack 0.211 ns u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_2_s1/Q u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_12_s0/D
+Setup_Slack_Table5 50 listed, min slack 2.428 ns u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_regs/u_guard/trip_o_s0/Q u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_capture/epoch_q_26_s0/D
+Hold_Slack_Table 100 listed, min slack 0.001 ns u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_regs/trace_pipe_q_64_s0/Q u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_regs/u_history/u_b/mem_mem_0_2_s/DI[3]
+Recovery_Slack_Table 100 listed, min slack 5.418 ns u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_regs/u_guard/trip_o_s0/Q u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/break_capture_q_1_s0/PRESET
+Removal_Slack_Table 100 listed, min slack 0.475 ns u_soc/clk_unit/release_pipe_2_s0/Q u_soc/clk_unit/rtc_div_7_s0/CLEAR
+MIN_PULSE_WIDTH_TABLE 10 listed, min slack 3.907 ns u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/hall_meta_q_1_s0
+SDC active 70 {'TC_CLOCK': 1, 'TC_GENERATED_CLOCK': 3, 'TC_FALSE_PATH': 2, 'TC_MAX_DELAY': 28, 'TC_MIN_DELAY': 28, 'TC_REPORT_TIMING': 8}
+Setup drive readback CDC min shown 48.609 ns
+set_max_delay 28 groups with paths, min shown 0.211 ns
+Hold drive readback CDC min shown 0.58 ns
+set_min_delay 28 groups with paths, min shown 0.106 ns
+FS SHA256 dbccf01ec48d37ae0f65bbbd895baab13b6264f8f45ac00ba159495c433a4184
+REPORT PASS: listed timing and pins only. Verify VERSION separately on the bare Dock.

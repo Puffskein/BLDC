@@ -1,0 +1,34 @@
+[dumpfile] "model_online.vcd"
+[timestart] 0
+@28
+model.startup
+@28
+model.ramp
+@28
+model.run
+@28
+model.pi_on
+@28
+model.valid
+@24
+model.target[15:0]
+@24
+model.reference[15:0]
+@24
+model.hall_rpm[15:0]
+@28
+model.model_rpm
+@24
+model.ccr[15:0]
+@28
+model.duty_pct
+@28
+model.p_ccr
+@28
+model.i_ccr
+@28
+model.p_q8
+@28
+model.i_q8
+@24
+model.edges[31:0]

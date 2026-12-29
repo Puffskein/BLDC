@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "logs": {
+    "compile0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pads0": "7a1feb74344286643e17a100d867cb3bf4529da3923eb5e699739b00ef01e3e1",
+    "pads1": "a4fdcbf69a148af08862768c75a8b55836bad9e56309825364f951af248bbedb"
+  },
+  "model": "fixture",
+  "inputs": {
+    "rtl/bldc/bldc_core.sv": "17b64b741405591f389746fce516108919367db35b8d92fa8e6518adb179385f",
+    "rtl/bldc/bldc_deadtime.sv": "8034cc56dfd45b54dec7f8a2d27af03d213b227f7af6d689d49ebdcd9944508a",
+    "rtl/bldc/bldc_pwm.sv": "89290202bbbe8d5ce86790a63dfae8e7078e3cec64150924158bef03bdeb84b9",
+    "rtl/bldc/bldc_pwm_10khz.sv": "a0be44e02545ec3540f2aec515944f6250cd39a96bbbd2c0e7051df073a6e125",
+    "rtl/bldc/bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7",
+    "rtl/bldc/bldc_hall.sv": "c490d4141cfd0b8a183138fdb5d62017d60aef8fe1cde81ee089303be0ff6210",
+    "rtl/bldc/bldc_irq.sv": "7f9286dd04196ecbd5f0483e49bc93afabe5777b589be3da2f717fe506eebf7b",
+    "rtl/boards/primer25k/clk_unit.v": "c1059eeb70d5af4d340bcd43f5c57d00401c0d921342a8144ee6c85b3c0d5f32",
+    "rtl/boards/primer25k/bldc_board_io.sv": "e2246a79f2ca845648a36a66db7594b7ca1a04111ecf55d6e050ed91f66f31e7",
+    "board19/e203_primer25k_pwm_top.v": "659332dcda4bc875d01bc276966e0c96c4c5cea649ebd7af7438211dd90185fa",
+    "rtl/core/e203_soc_demo.v": "96b1f8773f71185e556e50f1830bd4bedc51f503bbd5a85dc170806ca42053f1",
+    "sim/primer25k/plla_test_model.v": "c323c1fd1825a698d390390a0af1cf65d4b4a95834f05697dfaf15ea096c53b8",
+    "board19/core_only_soc.sv": "16d752d52f4aba111e4d7fc02fa6ffe222e73c956861f6d63d1f69b6f8c8c1e4",
+    "board19/tb_pwm_pads.sv": "d946e51e8892b533e5aed7a5b6c600fd02ed9ce916d04386cee6499dd7eba66a",
+    "firmware/base/build/ram.hex": "8d1a2a075708f3266e523a352e360f92f8b0caa57bcde60ac2ee3d271b7f295a",
+    "rtl/bldc/bldc_defs.svh": "6685c44f07c17233da458f59ff861e26625786e3a656912806a61afef472fbd9",
+    "board19/run.py": "a9dc6bdbe2016b5c75bd381602b32bfa1be8b2f127ce9945fc18dd8679f8d1d8"
+  },
+  "model_sha": null
+}

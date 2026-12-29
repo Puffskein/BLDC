@@ -1,0 +1,19 @@
+VCD info: dumpfile capture.vcd opened for output.
+PASS capture phase=0 5 slots, Hall wrap, updated pins, missing/late/fault invalid, recovery
+../../../sim/tb_capture.sv:126: $finish called at 330355000 (1ps)
+PASS capture phase=1 5 slots, Hall wrap, updated pins, missing/late/fault invalid, recovery
+../../../sim/tb_capture.sv:126: $finish called at 330356000 (1ps)
+PASS capture phase=5 5 slots, Hall wrap, updated pins, missing/late/fault invalid, recovery
+../../../sim/tb_capture.sv:126: $finish called at 330360000 (1ps)
+PASS capture phase=9 5 slots, Hall wrap, updated pins, missing/late/fault invalid, recovery
+../../../sim/tb_capture.sv:126: $finish called at 330364000 (1ps)
+PASS capture phase=10 5 slots, Hall wrap, updated pins, missing/late/fault invalid, recovery
+../../../sim/tb_capture.sv:126: $finish called at 330365000 (1ps)
+PASS capture phase=17 5 slots, Hall wrap, updated pins, missing/late/fault invalid, recovery
+../../../sim/tb_capture.sv:126: $finish called at 330372000 (1ps)
+PASS capture phase=29 5 slots, Hall wrap, updated pins, missing/late/fault invalid, recovery
+../../../sim/tb_capture.sv:126: $finish called at 330384000 (1ps)
+PASS capture phase=37 5 slots, Hall wrap, updated pins, missing/late/fault invalid, recovery
+../../../sim/tb_capture.sv:126: $finish called at 330392000 (1ps)
+PASS capture phase=49 5 slots, Hall wrap, updated pins, missing/late/fault invalid, recovery
+../../../sim/tb_capture.sv:126: $finish called at 330404000 (1ps)

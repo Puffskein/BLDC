@@ -1,0 +1,9 @@
+PASS stop: permit 46165415..137872075 ns  first two high pulses (ns, width) [(46266425, 600), (46366425, 600)]
+PASS trip: permit 46165415..87180275 ns  (peak,level,CCR) [(159, 0, 120), (160, 1, 130), (240, 2, 130), (0, 0, 100)]
+PASS s2: permit 46165415..47166535 ns  after s2 +0 ns
+PASS hall: permit 46165415..47166585 ns  after hall +50 ns
+PASS reset: permit 46165415..47166535 ns  after reset +0 ns
+PASS watchdog: permit 46165415..47099305 ns  after pause_sys20 +30300 ns
+PASS stall: permit 46165415..296422925 ns
+PASS limit: permit 46165415..146278925 ns  (peak,level,CCR) [(471, 2, 120), (470, 2, 90), (470, 2, 60), (470, 2, 30), (470, 2, 0), (470, 2, 0), (470, 2, 0), (470, 2, 0), (470, 2, 0), (470, 2, 0)]
+PASS run: permit 46165415..3291214525 ns

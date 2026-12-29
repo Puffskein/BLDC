@@ -1,0 +1,9 @@
+Hall frame N=4 invalid=1 glitch=0 F=10746 veto=1 rate=5000
+Hall frame N=4 invalid=0 glitch=0 F=21581 veto=0 rate=3750
+Hall frame N=4 invalid=1 glitch=1 F=32431 veto=0 rate=3750
+Hall frame N=1 invalid=1 glitch=0 F=43281 veto=1 rate=5000
+Hall frame N=1 invalid=0 glitch=0 F=54116 veto=0 rate=3750
+ICB accepted=378 responded=378 cancelled=0 motor CFG=10 CMD=25 SNAP=5
+PASS Hall frame offset_ps=9999 invalid veto, legal apply, final mismatch, bypass
+tb_hall_frame.sv:77: $finish called at 542450000 (1ps)
+LOCKSTEP checked=54130 committed=8 vetoed=2

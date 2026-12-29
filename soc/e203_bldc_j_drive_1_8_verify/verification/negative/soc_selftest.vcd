@@ -1,0 +1,54 @@
+$comment Verilator, first SELFTEST, t=0 at 27239175 ns $end
+$timescale 1ns $end
+$scope module soc $end
+$var wire 32 A test_stat [31:0] $end
+$var wire 32 B replay_state [31:0] $end
+$var wire 32 C replay_fault [31:0] $end
+$var wire 32 D sim_ccr [31:0] $end
+$var wire 32 E limited_ticks [31:0] $end
+$var wire 17 F ccr_u [16:0] $end
+$var wire 17 G ccr_v [16:0] $end
+$var wire 17 H ccr_w [16:0] $end
+$var wire 1 I running $end
+$var wire 3 J hin_pad [2:0] $end
+$var wire 3 K lin_pad [2:0] $end
+$var wire 1 L test_busy $end
+$var wire 1 M test_done $end
+$var wire 1 N test_trip $end
+$upscope $end
+$enddefinitions $end
+#0
+b10110001011000000000000001000001 A
+b0 B
+b0 C
+b0 D
+b0 E
+b0 F
+b0 G
+b0 H
+0I
+b0 J
+b0 K
+1L
+0M
+0N
+#50
+b10110001011000000000000001100001 A
+#3300
+b10110001011000000000000001110001 A
+#3550
+b10110001011000000000000001110101 A
+#3700
+b10110001011000000010000001110101 A
+#3950
+b10110001011000000010000001111101 A
+1N
+#4000
+b10110001011000110010000001111101 A
+#4150
+b10110001011011110010000001111101 A
+#4200
+b10110001011011110010000001111110 A
+0L
+1M
+#500000

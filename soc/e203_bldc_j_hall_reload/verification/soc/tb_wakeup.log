@@ -1,0 +1,2 @@
+PASS: E203 exception RTL wakes for MEIE/MTIE with global MIE=0
+sim/wfi/tb_wakeup.sv:81: $finish called at 370000 (1ps)

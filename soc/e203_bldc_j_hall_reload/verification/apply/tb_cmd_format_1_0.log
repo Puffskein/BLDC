@@ -1,0 +1,4 @@
+ICB accepted=643 responded=643 cancelled=0 motor CFG=2 CMD=85 SNAP=1
+PASS CMD offset_ps=1 formats=64 STOP overrides invalid, IRQ set wins, SW_FAULT cancels CFG at F
+tb_cmd_format.sv:101: $finish called at 293700000 (1ps)
+LOCKSTEP checked=29221 committed=1 vetoed=1

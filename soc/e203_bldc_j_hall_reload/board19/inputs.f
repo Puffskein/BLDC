@@ -1,0 +1,14 @@
+rtl/bldc/bldc_core.sv
+rtl/bldc/bldc_deadtime.sv
+rtl/bldc/bldc_pwm.sv
+rtl/bldc/bldc_pwm_10khz.sv
+rtl/bldc/bldc_speed.sv
+rtl/bldc/bldc_hall.sv
+rtl/bldc/bldc_irq.sv
+rtl/boards/primer25k/clk_unit.v
+rtl/boards/primer25k/bldc_board_io.sv
+board19/e203_primer25k_pwm_top.v
+rtl/core/e203_soc_demo.v
+sim/primer25k/plla_test_model.v
+board19/core_only_soc.sv
+board19/tb_pwm_pads.sv

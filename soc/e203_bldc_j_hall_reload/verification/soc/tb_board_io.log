@@ -1,0 +1,2 @@
+PASS board IO combinations=16384 profiles=10 default=HH OE=0 locked_trip=1 S2 dominates unknown inputs
+sim/primer25k/tb_board_io.sv:74: $finish called at 16385000 (1ps)

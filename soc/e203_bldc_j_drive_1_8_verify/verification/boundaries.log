@@ -1,0 +1,4 @@
+PASS cfg_boundary: 8 final-slot cases, Hall validity, STOP priority, SW fault, grace expiry and no stale apply
+sim/tb_cfg_boundary.sv:157: $finish called at 803366000 (1ps)
+PASS link_release: bus E1/E2, motor E1/E2, stopped clocks, async cut, stalled ICB retention/cancellation
+sim/tb_link_release.sv:123: $finish called at 1825001 (1ps)

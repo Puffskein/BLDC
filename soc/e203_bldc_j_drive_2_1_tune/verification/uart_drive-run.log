@@ -1,0 +1,423 @@
+READY
+
+loading firmware from sythesizer
+
+RX 3285025 ns: READY
+TX 3297025 ns: version
+FW=J-DRIVE-2.1-TUNE BOARD=19 PWM=GUARDED PP=4 CAL=NO DT=100 LIM=160,240,600
+
+RX 10797675 ns: FW=J-DRIVE-2.1-TUNE BOARD=19 PWM=GUARDED PP=4 CAL=NO DT=100 LIM=160,240,600
+TX 10809675 ns: STATUS
+STATE=IDLE TARGET=0 REF=0 RPM=0 VALID=0 CCR=0 FAULT=0
+
+RX 16311675 ns: STATE=IDLE TARGET=0 REF=0 RPM=0 VALID=0 CCR=0 FAULT=0
+TX 16323675 ns: GUARD
+ERR GUARD
+
+RX 17836775 ns: ERR GUARD
+TX 17848775 ns: START
+ERR START
+
+RX 19373975 ns: ERR START
+TX 19385975 ns: TRIPTEST
+ERR TRIPTEST
+
+RX 21427925 ns: ERR TRIPTEST
+TX 21439925 ns: DRYRUN
+ERR DRYRUN
+
+RX 23133875 ns: ERR DRYRUN
+TX 23145875 ns: ZERO
+OK ZERO PENDING
+
+RX 25106525 ns: OK ZERO PENDING
+TX 26718525 ns: GUARD
+OK GUARD
+
+RX 28151125 ns: OK GUARD
+TX 28163125 ns: GUARDSTAT
+ARM=1 OK=1 TRIP=0 LEVEL=0 INJECT=0 PEAK=0 PWM=LOCKED
+
+RX 33836275 ns: ARM=1 OK=1 TRIP=0 LEVEL=0 INJECT=0 PEAK=0 PWM=LOCKED
+TX 33848275 ns: ZERO
+ERR ZERO
+
+RX 35191175 ns: ERR ZERO
+TX 35203175 ns: START
+ERR START
+
+RX 36735775 ns: ERR START
+TX 36747775 ns: GUARD
+ERR GUARD
+
+RX 38265975 ns: ERR GUARD
+TX 38277975 ns: SELFTEST
+ERR STATE
+
+RX 40054775 ns: ERR STATE
+TX 40066775 ns: DRYRUN
+ERR DRYRUN
+
+RX 41764675 ns: ERR DRYRUN
+TX 41776675 ns: RPM 800
+OK RPM 800
+
+RX 43585825 ns: OK RPM 800
+TX 43597825 ns: START
+ERR HALL
+
+RX 45042175 ns: ERR HALL
+TX 45554175 ns: START
+OK START
+
+RX 47056975 ns: OK START
+START running=46165415 ns, pulse=600 ns period=100000 ns
+ACK 56172525 ns: peak=0 level=0 applied_CCR=120
+ACK 66184225 ns: peak=0 level=0 applied_CCR=130
+ACK 76193525 ns: peak=0 level=0 applied_CCR=140
+ACK 86202125 ns: peak=0 level=0 applied_CCR=150
+ACK 96209125 ns: peak=0 level=0 applied_CCR=160
+ACK 106220725 ns: peak=0 level=0 applied_CCR=160
+ACK 116229375 ns: peak=0 level=0 applied_CCR=162
+ACK 126240825 ns: peak=0 level=0 applied_CCR=165
+ACK 136247175 ns: peak=0 level=0 applied_CCR=165
+ACK 146258225 ns: peak=0 level=0 applied_CCR=165
+ACK 156269325 ns: peak=0 level=0 applied_CCR=165
+ACK 166275575 ns: peak=0 level=0 applied_CCR=165
+ACK 176286625 ns: peak=0 level=0 applied_CCR=165
+ACK 186297675 ns: peak=0 level=0 applied_CCR=165
+ACK 196308725 ns: peak=0 level=0 applied_CCR=165
+ACK 206315175 ns: peak=0 level=0 applied_CCR=165
+ACK 216324875 ns: peak=0 level=0 applied_CCR=167
+ACK 226336075 ns: peak=0 level=0 applied_CCR=167
+ACK 236346475 ns: peak=0 level=0 applied_CCR=162
+ACK 246354975 ns: peak=0 level=0 applied_CCR=164
+ACK 256365925 ns: peak=0 level=0 applied_CCR=164
+ACK 266372275 ns: peak=0 level=0 applied_CCR=164
+ACK 276383825 ns: peak=0 level=0 applied_CCR=165
+ACK 286394875 ns: peak=0 level=0 applied_CCR=165
+ACK 296402625 ns: peak=0 level=0 applied_CCR=164
+ACK 306414225 ns: peak=0 level=0 applied_CCR=165
+ACK 316423925 ns: peak=0 level=0 applied_CCR=164
+ACK 326430375 ns: peak=0 level=0 applied_CCR=164
+ACK 336441425 ns: peak=0 level=0 applied_CCR=164
+ACK 346451025 ns: peak=0 level=0 applied_CCR=165
+ACK 356461675 ns: peak=0 level=0 applied_CCR=164
+ACK 366470375 ns: peak=0 level=0 applied_CCR=166
+ACK 376478075 ns: peak=0 level=0 applied_CCR=164
+ACK 386489125 ns: peak=0 level=0 applied_CCR=164
+ACK 396497825 ns: peak=0 level=0 applied_CCR=166
+ACK 406508925 ns: peak=0 level=0 applied_CCR=166
+ACK 416519425 ns: peak=0 level=0 applied_CCR=164
+ACK 426528175 ns: peak=0 level=0 applied_CCR=163
+ACK 436535975 ns: peak=0 level=0 applied_CCR=164
+ACK 446547025 ns: peak=0 level=0 applied_CCR=164
+ACK 456555825 ns: peak=0 level=0 applied_CCR=166
+ACK 466565575 ns: peak=0 level=0 applied_CCR=164
+ACK 476576525 ns: peak=0 level=0 applied_CCR=164
+ACK 486582875 ns: peak=0 level=0 applied_CCR=164
+ACK 496593525 ns: peak=0 level=0 applied_CCR=166
+ACK 506602125 ns: peak=0 level=0 applied_CCR=165
+ACK 516613225 ns: peak=0 level=0 applied_CCR=165
+ACK 526622725 ns: peak=0 level=0 applied_CCR=166
+ACK 536631475 ns: peak=0 level=0 applied_CCR=163
+ACK 546643075 ns: peak=0 level=0 applied_CCR=165
+ACK 556654175 ns: peak=0 level=0 applied_CCR=165
+ACK 566660625 ns: peak=0 level=0 applied_CCR=165
+ACK 576671725 ns: peak=0 level=0 applied_CCR=165
+ACK 586679625 ns: peak=0 level=0 applied_CCR=166
+ACK 596690125 ns: peak=0 level=0 applied_CCR=163
+ACK 606698725 ns: peak=0 level=0 applied_CCR=165
+ACK 616709725 ns: peak=0 level=0 applied_CCR=165
+ACK 626720675 ns: peak=0 level=0 applied_CCR=165
+ACK 636727025 ns: peak=0 level=0 applied_CCR=165
+ACK 646739325 ns: peak=0 level=0 applied_CCR=167
+ACK 656749925 ns: peak=0 level=0 applied_CCR=164
+ACK 666755825 ns: peak=0 level=0 applied_CCR=165
+ACK 676765625 ns: peak=0 level=0 applied_CCR=164
+ACK 686779125 ns: peak=0 level=0 applied_CCR=165
+ACK 696785575 ns: peak=0 level=0 applied_CCR=165
+ACK 706796625 ns: peak=0 level=0 applied_CCR=165
+ACK 716807725 ns: peak=0 level=0 applied_CCR=165
+ACK 726813475 ns: peak=0 level=0 applied_CCR=164
+ACK 736823025 ns: peak=0 level=0 applied_CCR=165
+ACK 746833975 ns: peak=0 level=0 applied_CCR=165
+ACK 756844975 ns: peak=0 level=0 applied_CCR=165
+ACK 766856025 ns: peak=0 level=0 applied_CCR=165
+ACK 776862425 ns: peak=0 level=0 applied_CCR=165
+ACK 786871325 ns: peak=0 level=0 applied_CCR=164
+ACK 796883875 ns: peak=0 level=0 applied_CCR=165
+ACK 806890325 ns: peak=0 level=0 applied_CCR=165
+ACK 816901425 ns: peak=0 level=0 applied_CCR=165
+ACK 826912925 ns: peak=0 level=0 applied_CCR=166
+ACK 836919225 ns: peak=0 level=0 applied_CCR=166
+ACK 846932525 ns: peak=0 level=0 applied_CCR=164
+ACK 856939275 ns: peak=0 level=0 applied_CCR=166
+ACK 866950325 ns: peak=0 level=0 applied_CCR=166
+ACK 876960925 ns: peak=0 level=0 applied_CCR=167
+ACK 886969625 ns: peak=0 level=0 applied_CCR=166
+ACK 896977525 ns: peak=0 level=0 applied_CCR=164
+ACK 906989025 ns: peak=0 level=0 applied_CCR=166
+ACK 916997825 ns: peak=0 level=0 applied_CCR=164
+ACK 927005625 ns: peak=0 level=0 applied_CCR=166
+ACK 937016725 ns: peak=0 level=0 applied_CCR=166
+ACK 947027875 ns: peak=0 level=0 applied_CCR=166
+ACK 957035525 ns: peak=0 level=0 applied_CCR=164
+ACK 967046475 ns: peak=0 level=0 applied_CCR=164
+ACK 977055025 ns: peak=0 level=0 applied_CCR=166
+ACK 987066025 ns: peak=0 level=0 applied_CCR=166
+ACK 997076975 ns: peak=0 level=0 applied_CCR=166
+ACK 1007083325 ns: peak=0 level=0 applied_CCR=166
+ACK 1017093025 ns: peak=0 level=0 applied_CCR=165
+ACK 1027104225 ns: peak=0 level=0 applied_CCR=165
+ACK 1037111075 ns: peak=0 level=0 applied_CCR=166
+ACK 1047122225 ns: peak=0 level=0 applied_CCR=166
+ACK 1057133375 ns: peak=0 level=0 applied_CCR=166
+ACK 1067139775 ns: peak=0 level=0 applied_CCR=166
+ACK 1077150225 ns: peak=0 level=0 applied_CCR=165
+ACK 1087161225 ns: peak=0 level=0 applied_CCR=165
+ACK 1097172225 ns: peak=0 level=0 applied_CCR=165
+ACK 1107179025 ns: peak=0 level=0 applied_CCR=166
+ACK 1117190125 ns: peak=0 level=0 applied_CCR=166
+ACK 1127201125 ns: peak=0 level=0 applied_CCR=166
+ACK 1137208025 ns: peak=0 level=0 applied_CCR=165
+ACK 1147218575 ns: peak=0 level=0 applied_CCR=166
+ACK 1157227275 ns: peak=0 level=0 applied_CCR=165
+ACK 1167238375 ns: peak=0 level=0 applied_CCR=165
+ACK 1177249525 ns: peak=0 level=0 applied_CCR=165
+ACK 1187255575 ns: peak=0 level=0 applied_CCR=166
+ACK 1197265225 ns: peak=0 level=0 applied_CCR=165
+ACK 1207276225 ns: peak=0 level=0 applied_CCR=165
+ACK 1217287275 ns: peak=0 level=0 applied_CCR=165
+ACK 1227302975 ns: peak=0 level=0 applied_CCR=165
+ACK 1237304525 ns: peak=0 level=0 applied_CCR=165
+ACK 1247315975 ns: peak=0 level=0 applied_CCR=167
+ACK 1257325625 ns: peak=0 level=0 applied_CCR=165
+ACK 1267332025 ns: peak=0 level=0 applied_CCR=165
+ACK 1277343125 ns: peak=0 level=0 applied_CCR=165
+ACK 1287354225 ns: peak=0 level=0 applied_CCR=165
+ACK 1297360675 ns: peak=0 level=0 applied_CCR=165
+ACK 1307374225 ns: peak=0 level=0 applied_CCR=167
+ACK 1317381075 ns: peak=0 level=0 applied_CCR=165
+ACK 1327392075 ns: peak=0 level=0 applied_CCR=165
+ACK 1337403075 ns: peak=0 level=0 applied_CCR=165
+ACK 1347409275 ns: peak=0 level=0 applied_CCR=165
+ACK 1357419825 ns: peak=0 level=0 applied_CCR=167
+ACK 1367430825 ns: peak=0 level=0 applied_CCR=167
+ACK 1377437675 ns: peak=0 level=0 applied_CCR=165
+ACK 1387448825 ns: peak=0 level=0 applied_CCR=165
+ACK 1397459975 ns: peak=0 level=0 applied_CCR=165
+ACK 1407466375 ns: peak=0 level=0 applied_CCR=165
+ACK 1417477475 ns: peak=0 level=0 applied_CCR=165
+ACK 1427488625 ns: peak=0 level=0 applied_CCR=165
+ACK 1437503075 ns: peak=0 level=0 applied_CCR=164
+ACK 1447505125 ns: peak=0 level=0 applied_CCR=165
+ACK 1457518475 ns: peak=0 level=0 applied_CCR=167
+ACK 1467524775 ns: peak=0 level=0 applied_CCR=167
+ACK 1477535775 ns: peak=0 level=0 applied_CCR=167
+ACK 1487551525 ns: peak=0 level=0 applied_CCR=167
+ACK 1497552725 ns: peak=0 level=0 applied_CCR=164
+ACK 1507563525 ns: peak=0 level=0 applied_CCR=166
+ACK 1517574625 ns: peak=0 level=0 applied_CCR=166
+ACK 1527585725 ns: peak=0 level=0 applied_CCR=166
+ACK 1537592125 ns: peak=0 level=0 applied_CCR=166
+ACK 1547603325 ns: peak=0 level=0 applied_CCR=166
+ACK 1557614325 ns: peak=0 level=0 applied_CCR=166
+ACK 1567620625 ns: peak=0 level=0 applied_CCR=166
+ACK 1577631675 ns: peak=0 level=0 applied_CCR=166
+ACK 1587642675 ns: peak=0 level=0 applied_CCR=166
+ACK 1597648975 ns: peak=0 level=0 applied_CCR=166
+ACK 1607662225 ns: peak=0 level=0 applied_CCR=167
+ACK 1617671025 ns: peak=0 level=0 applied_CCR=166
+ACK 1627677475 ns: peak=0 level=0 applied_CCR=166
+ACK 1637688525 ns: peak=0 level=0 applied_CCR=166
+ACK 1647699625 ns: peak=0 level=0 applied_CCR=166
+ACK 1657706025 ns: peak=0 level=0 applied_CCR=166
+ACK 1667717125 ns: peak=0 level=0 applied_CCR=166
+ACK 1677728125 ns: peak=0 level=0 applied_CCR=166
+ACK 1687739125 ns: peak=0 level=0 applied_CCR=166
+ACK 1697745425 ns: peak=0 level=0 applied_CCR=166
+ACK 1707756475 ns: peak=0 level=0 applied_CCR=166
+ACK 1717767525 ns: peak=0 level=0 applied_CCR=166
+ACK 1727773875 ns: peak=0 level=0 applied_CCR=166
+ACK 1737784975 ns: peak=0 level=0 applied_CCR=166
+ACK 1747796075 ns: peak=0 level=0 applied_CCR=166
+ACK 1757802475 ns: peak=0 level=0 applied_CCR=166
+ACK 1767813625 ns: peak=0 level=0 applied_CCR=166
+ACK 1777824825 ns: peak=0 level=0 applied_CCR=166
+ACK 1787832575 ns: peak=0 level=0 applied_CCR=167
+ACK 1797843925 ns: peak=0 level=0 applied_CCR=166
+ACK 1807853475 ns: peak=0 level=0 applied_CCR=165
+ACK 1817864075 ns: peak=0 level=0 applied_CCR=166
+ACK 1827870325 ns: peak=0 level=0 applied_CCR=166
+ACK 1837882825 ns: peak=0 level=0 applied_CCR=168
+ACK 1847888675 ns: peak=0 level=0 applied_CCR=166
+ACK 1857899775 ns: peak=0 level=0 applied_CCR=166
+ACK 1867910925 ns: peak=0 level=0 applied_CCR=166
+ACK 1877921575 ns: peak=0 level=0 applied_CCR=165
+ACK 1887930275 ns: peak=0 level=0 applied_CCR=166
+ACK 1897936675 ns: peak=0 level=0 applied_CCR=166
+ACK 1907947175 ns: peak=0 level=0 applied_CCR=168
+ACK 1917955725 ns: peak=0 level=0 applied_CCR=165
+ACK 1927965375 ns: peak=0 level=0 applied_CCR=166
+ACK 1937976375 ns: peak=0 level=0 applied_CCR=166
+ACK 1947987375 ns: peak=0 level=0 applied_CCR=166
+ACK 1957998275 ns: peak=0 level=0 applied_CCR=166
+ACK 1968005975 ns: peak=0 level=0 applied_CCR=168
+ACK 1978016575 ns: peak=0 level=0 applied_CCR=165
+ACK 1988026275 ns: peak=0 level=0 applied_CCR=166
+ACK 1998032725 ns: peak=0 level=0 applied_CCR=166
+ACK 2008043825 ns: peak=0 level=0 applied_CCR=166
+ACK 2018054925 ns: peak=0 level=0 applied_CCR=166
+ACK 2028061425 ns: peak=0 level=0 applied_CCR=166
+ACK 2038072375 ns: peak=0 level=0 applied_CCR=166
+ACK 2048083875 ns: peak=0 level=0 applied_CCR=165
+ACK 2058093475 ns: peak=0 level=0 applied_CCR=166
+ACK 2068100425 ns: peak=0 level=0 applied_CCR=166
+ACK 2078111325 ns: peak=0 level=0 applied_CCR=166
+ACK 2088121875 ns: peak=0 level=0 applied_CCR=168
+ACK 2098130575 ns: peak=0 level=0 applied_CCR=165
+ACK 2108142075 ns: peak=0 level=0 applied_CCR=166
+ACK 2118148525 ns: peak=0 level=0 applied_CCR=166
+ACK 2128159725 ns: peak=0 level=0 applied_CCR=166
+ACK 2138169575 ns: peak=0 level=0 applied_CCR=167
+ACK 2148180725 ns: peak=0 level=0 applied_CCR=167
+ACK 2158186675 ns: peak=0 level=0 applied_CCR=165
+ACK 2168196375 ns: peak=0 level=0 applied_CCR=167
+ACK 2178207425 ns: peak=0 level=0 applied_CCR=167
+ACK 2188218425 ns: peak=0 level=0 applied_CCR=167
+ACK 2198224725 ns: peak=0 level=0 applied_CCR=167
+ACK 2208235775 ns: peak=0 level=0 applied_CCR=167
+ACK 2218246325 ns: peak=0 level=0 applied_CCR=165
+ACK 2228255025 ns: peak=0 level=0 applied_CCR=167
+ACK 2238266175 ns: peak=0 level=0 applied_CCR=167
+ACK 2248272575 ns: peak=0 level=0 applied_CCR=167
+ACK 2258283775 ns: peak=0 level=0 applied_CCR=167
+ACK 2268294975 ns: peak=0 level=0 applied_CCR=167
+ACK 2278301225 ns: peak=0 level=0 applied_CCR=167
+ACK 2288326725 ns: peak=0 level=0 applied_CCR=165
+ACK 2298323625 ns: peak=0 level=0 applied_CCR=165
+ACK 2308331225 ns: peak=0 level=0 applied_CCR=167
+ACK 2318342225 ns: peak=0 level=0 applied_CCR=167
+ACK 2328353275 ns: peak=0 level=0 applied_CCR=167
+ACK 2338359375 ns: peak=0 level=0 applied_CCR=165
+ACK 2348370475 ns: peak=0 level=0 applied_CCR=165
+ACK 2358378275 ns: peak=0 level=0 applied_CCR=167
+ACK 2368389325 ns: peak=0 level=0 applied_CCR=167
+ACK 2378400425 ns: peak=0 level=0 applied_CCR=167
+ACK 2388406775 ns: peak=0 level=0 applied_CCR=167
+ACK 2398417225 ns: peak=0 level=0 applied_CCR=165
+ACK 2408428225 ns: peak=0 level=0 applied_CCR=165
+ACK 2418435975 ns: peak=0 level=0 applied_CCR=167
+ACK 2428447025 ns: peak=0 level=0 applied_CCR=167
+ACK 2438458075 ns: peak=0 level=0 applied_CCR=167
+ACK 2448464475 ns: peak=0 level=0 applied_CCR=167
+ACK 2458478025 ns: peak=0 level=0 applied_CCR=165
+ACK 2468484475 ns: peak=0 level=0 applied_CCR=165
+ACK 2478495575 ns: peak=0 level=0 applied_CCR=165
+ACK 2488503475 ns: peak=0 level=0 applied_CCR=167
+ACK 2498514625 ns: peak=0 level=0 applied_CCR=167
+ACK 2508525825 ns: peak=0 level=0 applied_CCR=167
+ACK 2518533575 ns: peak=0 level=0 applied_CCR=165
+ACK 2528545025 ns: peak=0 level=0 applied_CCR=167
+ACK 2538551375 ns: peak=0 level=0 applied_CCR=167
+ACK 2548562475 ns: peak=0 level=0 applied_CCR=167
+ACK 2558573575 ns: peak=0 level=0 applied_CCR=167
+ACK 2568579875 ns: peak=0 level=0 applied_CCR=167
+ACK 2578590575 ns: peak=0 level=0 applied_CCR=165
+ACK 2588601625 ns: peak=0 level=0 applied_CCR=165
+ACK 2598608425 ns: peak=0 level=0 applied_CCR=167
+ACK 2608619475 ns: peak=0 level=0 applied_CCR=167
+ACK 2618630525 ns: peak=0 level=0 applied_CCR=167
+ACK 2628641625 ns: peak=0 level=0 applied_CCR=167
+ACK 2638651125 ns: peak=0 level=0 applied_CCR=166
+ACK 2648657475 ns: peak=0 level=0 applied_CCR=166
+ACK 2658667175 ns: peak=0 level=0 applied_CCR=167
+ACK 2668678225 ns: peak=0 level=0 applied_CCR=167
+ACK 2678689275 ns: peak=0 level=0 applied_CCR=167
+ACK 2688695525 ns: peak=0 level=0 applied_CCR=167
+ACK 2698707975 ns: peak=0 level=0 applied_CCR=166
+ACK 2708714275 ns: peak=0 level=0 applied_CCR=166
+ACK 2718723975 ns: peak=0 level=0 applied_CCR=167
+ACK 2728735125 ns: peak=0 level=0 applied_CCR=167
+ACK 2738746275 ns: peak=0 level=0 applied_CCR=167
+ACK 2748752775 ns: peak=0 level=0 applied_CCR=167
+ACK 2758763325 ns: peak=0 level=0 applied_CCR=166
+ACK 2768774375 ns: peak=0 level=0 applied_CCR=166
+ACK 2778781275 ns: peak=0 level=0 applied_CCR=167
+ACK 2788792325 ns: peak=0 level=0 applied_CCR=167
+ACK 2798803275 ns: peak=0 level=0 applied_CCR=167
+ACK 2808814225 ns: peak=0 level=0 applied_CCR=167
+ACK 2818823875 ns: peak=0 level=0 applied_CCR=166
+ACK 2828830325 ns: peak=0 level=0 applied_CCR=166
+ACK 2838841375 ns: peak=0 level=0 applied_CCR=166
+ACK 2848850975 ns: peak=0 level=0 applied_CCR=167
+ACK 2858862175 ns: peak=0 level=0 applied_CCR=167
+ACK 2868868675 ns: peak=0 level=0 applied_CCR=167
+ACK 2878881075 ns: peak=0 level=0 applied_CCR=166
+ACK 2888887325 ns: peak=0 level=0 applied_CCR=166
+ACK 2898898375 ns: peak=0 level=0 applied_CCR=166
+ACK 2908906175 ns: peak=0 level=0 applied_CCR=167
+ACK 2918917175 ns: peak=0 level=0 applied_CCR=167
+ACK 2928928125 ns: peak=0 level=0 applied_CCR=167
+ACK 2938935925 ns: peak=0 level=0 applied_CCR=166
+ACK 2948947075 ns: peak=0 level=0 applied_CCR=166
+ACK 2958958275 ns: peak=0 level=0 applied_CCR=166
+ACK 2968964675 ns: peak=0 level=0 applied_CCR=166
+ACK 2978973425 ns: peak=0 level=0 applied_CCR=167
+ACK 2988984575 ns: peak=0 level=0 applied_CCR=167
+ACK 2998994225 ns: peak=0 level=0 applied_CCR=166
+ACK 3009005175 ns: peak=0 level=0 applied_CCR=166
+ACK 3019016225 ns: peak=0 level=0 applied_CCR=166
+ACK 3029025675 ns: peak=0 level=0 applied_CCR=167
+ACK 3039033375 ns: peak=0 level=0 applied_CCR=166
+ACK 3049044825 ns: peak=0 level=0 applied_CCR=167
+ACK 3059054375 ns: peak=0 level=0 applied_CCR=166
+ACK 3069060825 ns: peak=0 level=0 applied_CCR=166
+ACK 3079071875 ns: peak=0 level=0 applied_CCR=166
+ACK 3089079825 ns: peak=0 level=0 applied_CCR=167
+ACK 3099090475 ns: peak=0 level=0 applied_CCR=166
+ACK 3109098025 ns: peak=0 level=0 applied_CCR=167
+ACK 3119109325 ns: peak=0 level=0 applied_CCR=166
+ACK 3129117725 ns: peak=0 level=0 applied_CCR=166
+ACK 3139127525 ns: peak=0 level=0 applied_CCR=166
+ACK 3149137325 ns: peak=0 level=0 applied_CCR=166
+ACK 3159147075 ns: peak=0 level=0 applied_CCR=166
+ACK 3169156875 ns: peak=0 level=0 applied_CCR=166
+ACK 3179166625 ns: peak=0 level=0 applied_CCR=166
+ACK 3189176475 ns: peak=0 level=0 applied_CCR=166
+ACK 3199186225 ns: peak=0 level=0 applied_CCR=166
+ACK 3209195975 ns: peak=0 level=0 applied_CCR=166
+ACK 3219205725 ns: peak=0 level=0 applied_CCR=166
+TX 3226165415 ns: STATUS
+STATE=RUN TARGET=800 REF=800 RPM=800 VALID=1 CCR=166 FAULT=0
+
+ACK 3229216125 ns: peak=0 level=0 applied_CCR=166
+RX 3232309625 ns: STATE=RUN TARGET=800 REF=800 RPM=800 VALID=1 CCR=166 FAULT=0
+TX 3232321625 ns: RPM 1200
+OK RPM 1200
+
+RX 3234310975 ns: OK RPM 1200
+ACK 3239223025 ns: peak=0 level=0 applied_CCR=166
+ACK 3249236575 ns: peak=0 level=0 applied_CCR=169
+ACK 3259243425 ns: peak=0 level=0 applied_CCR=172
+ACK 3269254025 ns: peak=0 level=0 applied_CCR=175
+ACK 3279262725 ns: peak=0 level=0 applied_CCR=178
+TX 3284322975 ns: STATUS
+STATE=RAMP TARGET=1200 REF=810 RPM=800 VALID=1 CCR=181 FAULT=0
+
+ACK 3289271775 ns: peak=0 level=0 applied_CCR=181
+RX 3290646575 ns: STATE=RAMP TARGET=1200 REF=810 RPM=800 VALID=1 CCR=181 FAULT=0
+TX 3290658575 ns: RPM 0
+OK STOP
+
+RX 3292039675 ns: OK STOP
+TX 3292051675 ns: STATUS
+STATE=IDLE TARGET=0 REF=0 RPM=0 VALID=0 CCR=0 FAULT=0
+
+RX 3297553225 ns: STATE=IDLE TARGET=0 REF=0 RPM=0 VALID=0 CCR=0 FAULT=0
+TX 3297565225 ns: STARTSTAT
+MODE=REAL N=307 FAULT=0 H0=5 H1=4 FIRST_US=25011 FIRST_CCR=140 US=3072947 TARGET=800 RAMP_T=5 RUN=1 FULL=0 L1=160 L2=240 L3=600
+
+RX 3309955575 ns: MODE=REAL N=307 FAULT=0 H0=5 H1=4 FIRST_US=25011 FIRST_CCR=140 US=3072947 TARGET=800 RAMP_T=5 RUN=1 FULL=0 L1=160 L2=240 L3=600
+PASS SoC --drive-run guard, ITCM/UART, 165393 frame starts, protected pads, seen H=7 L=7

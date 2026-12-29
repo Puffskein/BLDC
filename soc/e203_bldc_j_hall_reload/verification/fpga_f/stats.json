@@ -1,0 +1,10 @@
+{
+  "cases": 5,
+  "timed": 5,
+  "meet_1ns": 2,
+  "min_ns": 0.484,
+  "median_ns": 0.799,
+  "max_ns": 1.462,
+  "unique_placement_samples": 5,
+  "unique_bitstreams": 5
+}

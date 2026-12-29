@@ -1,0 +1,28 @@
+[dumpfile] "adc_guard.vcd"
+[timestart] 0
+@28
+tb_adc_guard.rst_n
+tb_adc_guard.locked
+tb_adc_guard.zero
+tb_adc_guard.busy
+tb_adc_guard.valid
+tb_adc_guard.err
+tb_adc_guard.ready
+tb_adc_guard.bad
+tb_adc_guard.calibrated
+@24
+tb_adc_guard.u[11:0]
+tb_adc_guard.v[11:0]
+tb_adc_guard.w[11:0]
+tb_adc_guard.zu[11:0]
+tb_adc_guard.zv[11:0]
+tb_adc_guard.zw[11:0]
+tb_adc_guard.peak[11:0]
+@28
+tb_adc_guard.ack
+@24
+tb_adc_guard.level[1:0]
+@28
+tb_adc_guard.trip
+@24
+tb_adc_guard.disabled_level[1:0]

@@ -1,0 +1,13 @@
+FIRMWARE CHECK PASS: 14076 bytes, 2048 x 64-bit ITCM words, CPU 20 MHz, RTC 39062.5 Hz, UART 115200 baud (DIV=173)
+BOARD CHECK PASS: 160 RTL + CST/SDC, 19 pins, J-DRIVE-1.8-VERIFY PWM GUARDED, idle 000/000, active-high HIN/LIN
+ram.hex SHA256: bbf521412d9536cd63046de0d5093e6ac123b23f906ae38807742f96caf4f52b
+action image offset 0x36ec
+next image offset 0x36f4
+CBA next  action HIN LIN   source return open
+101 H4    0x07    010 001     V      U      W
+100 H6    0x13    100 001     W      U      V
+110 H2    0x1c    100 010     W      V      U
+010 H3    0x0d    001 010     U      V      W
+011 H1    0x31    001 100     U      W      V
+001 H5    0x34    010 100     V      W      U
+PASS measured CW order, six provisional source/sink pairs, H0/H7, BIN and ITCM

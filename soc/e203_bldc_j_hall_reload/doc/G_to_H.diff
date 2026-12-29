@@ -1,0 +1,162 @@
+--- a/rtl/bldc/bldc_core.sv
++++ b/rtl/bldc/bldc_core.sv
+@@ -135,8 +135,15 @@
+     end
+     assign cfg_ready_o = rst_n && !cfg_pending_q && !cfg_wait_q && !cfg_done_o;
+     wire cfg_take = cfg_valid_i && cfg_ready_o;
+-    wire cancel_cfg = cfg_pending_q && (stop_req_i || fault_active || pwm_trip);
+-    wire offer_cfg = cfg_pending_q && !stop_req_i && !fault_active && !pwm_trip;
++    // The STOP/fault/Break terms already veto this transfer independently.
++    // With none asserted, pwm_run_state and running are identical. Use the
++    // registered state here so running -> fault -> apply is not serialized.
++    wire pwm_run_state;
++    wire cfg_block = stop_pwm || pwm_trip || bad_drive || sw_fault ||
++                     (pwm_run_state && (!valid_after_edge ||
++                                       (!phase_valid_q && remaining_q <= 1)));
++    wire cancel_cfg = cfg_pending_q && cfg_block;
++    wire offer_cfg = cfg_pending_q && !cfg_block;
+     wire forward_cfg = offer_cfg && pwm_ready;
+     wire cfg_busy = cfg_valid_i || cfg_pending_q || cfg_wait_q;
+     always @(posedge clk_motor_i or negedge rst_n) begin
+@@ -297,7 +304,7 @@
+         .cfg_ready_o(pwm_ready), .cfg_applied_o(pwm_applied), .cfg_rejected_o(pwm_rejected),
+         .rate_code_i(k), .align_i(align_mode), .ccr_u_i(ccr_u), .ccr_v_i(ccr_v), .ccr_w_i(ccr_w),
+         .dead_ticks_i(dead), .sync_rect_i(sync_rect), .phase_cmd_i(phase_q), .cancel_i(cancel_leg),
+-        .running_o(running), .trip_o(pwm_trip), .release_done_o(pwm_released), .period_evt_o(period_evt),
++        .running_o(running), .run_state_o(pwm_run_state), .trip_o(pwm_trip), .release_done_o(pwm_released), .period_evt_o(period_evt),
+         .break_sync_o(break_sync), .bad_drive_o(bad_drive),
+         .count_o(), .count_down_o(), .count_step_o(), .pwm_raw_o(),
+         .hi_drive_o(drive_hi), .lo_drive_o(drive_lo)
+--- a/rtl/bldc/bldc_pwm.sv
++++ b/rtl/bldc/bldc_pwm.sv
+@@ -3,7 +3,7 @@
+ // Comparison / phase requests only: no timer, deadtime or board output logic.
+ // The 10 kHz profile guarantees ARR >= 2500. Standalone clients can
+ // still exercise the legacy ARR=0 comparison convention.
+-module bldc_pwm #(parameter integer POSITIVE_ARR = 0) (
++module bldc_pwm #(parameter integer POSITIVE_ARR = 0, parameter integer BANKED_CCR = 0) (
+     input  wire        clk_motor_i,
+     input  wire        rst_motor_ni,
+     input  wire        run_i,
+@@ -20,10 +20,14 @@
+     input  wire [5:0]  phase_cmd_i,
+     output wire [2:0]  pwm_raw_o,
+     output reg  [2:0]  hi_req_o,
+-    output reg  [2:0]  lo_req_o
++    output reg  [2:0]  lo_req_o,
++    // Three copies of the same final verdict, already qualified by STOP.
++    input  wire [2:0]  ccr_apply_i
+ );
+     reg [16:0] ccr_u_q, ccr_v_q, ccr_w_q;
+     reg sync_rect_q;
++    wire [2:0] write_ccr = BANKED_CCR ? ccr_apply_i : {3{!stop_i && cfg_apply_i}};
++    wire write_mode = BANKED_CCR ? cfg_apply_i : (!stop_i && cfg_apply_i);
+     wire down_compare = (align_i == 2'd2) && (POSITIVE_ARR != 0 || arr_i != 0) && count_down_i;
+     // Fold the tie case into the low bit of a single unsigned comparison.
+     // {count,1} < {CCR,1} iff count < CCR, {count,0} permits equality.
+@@ -38,11 +42,11 @@
+             ccr_v_q <= 0;
+             ccr_w_q <= 0;
+             sync_rect_q <= 0;
+-        end else if (!stop_i && cfg_apply_i) begin
+-            ccr_u_q <= ccr_u_next_i;
+-            ccr_v_q <= ccr_v_next_i;
+-            ccr_w_q <= ccr_w_next_i;
+-            sync_rect_q <= sync_rect_next_i;
++        end else begin
++            if (write_ccr[0]) ccr_u_q <= ccr_u_next_i;
++            if (write_ccr[1]) ccr_v_q <= ccr_v_next_i;
++            if (write_ccr[2]) ccr_w_q <= ccr_w_next_i;
++            if (write_mode) sync_rect_q <= sync_rect_next_i;
+         end
+     end
+ 
+--- a/rtl/bldc/bldc_pwm_10khz.sv
++++ b/rtl/bldc/bldc_pwm_10khz.sv
+@@ -27,7 +27,9 @@
+     output wire [2:0] pwm_raw_o, hi_drive_o, lo_drive_o,
+     output wire release_done_o, // release synchronized; trip may still be latched
+     input  wire [2:0] cancel_i, // synchronous cancellation in Core only
+-    output wire break_sync_o, bad_drive_o
++    output wire break_sync_o, bad_drive_o,
++    // For the Core commit veto only. This bit MUST NOT enable a bridge.
++    output wire run_state_o
+ );
+     localparam [1:0] RIGHT = 2'd1, CENTER = 2'd2;
+     localparam [12:0] MODULUS = 13'd5000;
+@@ -99,6 +101,7 @@
+     // These status signals describe local control, which intentionally
+     // trails the immediate electrical inhibit by the synchronization delay.
+     assign trip_o = break_sync_q || !armed_q;
++    assign run_state_o = run_q;
+     assign running_o = run_q && !stop_i && !trip_o;
+ 
+     // Store B = R - (5000-K) as a 14-bit two's complement value.
+@@ -143,20 +146,36 @@
+                       align_i <= CENTER && (align_i == CENTER ? center_ok : edge_ok) &&
+                       (!run_q || (align_i == align_q && dead_ticks_i == dead_q &&
+                                   sync_rect_i == sync_rect_q));
++    // Duplicate the early, registered legality bit, never the payload.
++    // Bank order: K, skip, ARR, mode/deadtime, CCR_U, CCR_V, CCR_W.
++    wire [6:0] bank_limits;
+     wire limits_ok;
+     generate if (FROZEN_CFG != 0) begin : g_frozen
+         reg limits_q;
++        (* syn_preserve = 1 *) reg [6:0] bank_limits_q;
++        always @(posedge clk_motor_i or negedge rst_motor_ni)
++            if (!rst_motor_ni) bank_limits_q <= 7'b0;
++            else bank_limits_q <= {7{limits_now}};
++        assign bank_limits = bank_limits_q;
+         always @(posedge clk_motor_i or negedge rst_motor_ni)
+             if (!rst_motor_ni) limits_q <= 0;
+             else limits_q <= limits_now;
+         assign limits_ok = limits_q;
+     end else begin : g_direct
+         assign limits_ok = limits_now;
++        assign bank_limits = {7{limits_now}};
+     end endgenerate
+     // Core blocks START and other applies while this transaction is
+     // pending. STOP and trip still cancel on the actual handshake edge.
+     wire cfg_ok = armed_q && !stop_i && limits_ok;
+     wire apply = take_cfg && cfg_ok;
++    // Under the live write guard a frame ends exactly on this final
++    // non-skipped slot. Avoid routing running_o through the bank CEs.
++    // The upstream valid still contains the same-edge fault/STOP veto.
++    wire write_window = release_done_o && armed_q && !stop_i &&
++                        (!run_q || (last_slot_q && !biased_q[13]));
++    (* syn_keep = 1 *) wire [6:0] bank_apply;
++    assign bank_apply = bank_limits & {7{cfg_valid_i && write_window}};
+     // Once released and stopped, ready is high. A simultaneous START uses
+     // this transaction's verdict; a standalone START uses the retained config.
+     assign start_cfg_ok = cfg_valid_i ? cfg_ok : configured_q;
+@@ -175,11 +194,11 @@
+         end else begin
+             cfg_applied_o <= apply;
+             cfg_rejected_o <= take_cfg && !cfg_ok;
+-            if (apply) begin
+-                configured_q <= 1;
+-                rate_q <= rate_code_i;
+-                skip_q <= MODULUS - rate_code_i;
+-                arr_q <= arr_next;
++            if (apply) configured_q <= 1;
++            if (bank_apply[0]) rate_q <= rate_code_i;
++            if (bank_apply[1]) skip_q <= MODULUS - rate_code_i;
++            if (bank_apply[2]) arr_q <= arr_next;
++            if (bank_apply[3]) begin
+                 align_q <= align_i;
+                 dead_q <= dead_ticks_i;
+                 sync_rect_q <= sync_rect_i;
+@@ -220,10 +239,11 @@
+     end
+ 
+     wire [2:0] hi_req, lo_req, hi_dead, lo_dead;
+-    bldc_pwm #(.POSITIVE_ARR(1)) compare (
++    bldc_pwm #(.POSITIVE_ARR(1), .BANKED_CCR(1)) compare (
+         .clk_motor_i(clk_motor_i), .rst_motor_ni(rst_motor_ni),
+         .run_i(running_o), .stop_i(stop_i), .count_i(count_o), .arr_i(arr_q),
+-        .align_i(align_q), .count_down_i(count_down_o), .cfg_apply_i(apply),
++        .align_i(align_q), .count_down_i(count_down_o), .cfg_apply_i(bank_apply[3]),
++        .ccr_apply_i(bank_apply[6:4]),
+         .ccr_u_next_i(ccr_u_i), .ccr_v_next_i(ccr_v_i), .ccr_w_next_i(ccr_w_i),
+         .sync_rect_next_i(sync_rect_i), .phase_cmd_i(phase_cmd_i),
+         .pwm_raw_o(pwm_raw_o), .hi_req_o(hi_req), .lo_req_o(lo_req)

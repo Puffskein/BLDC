@@ -1,0 +1,83 @@
+iverilog -g2012 -s tb_hall_boundary -o case.vvp bldc_cdc.sv bldc_cdc_mailbox.sv bldc_cdc_sync.sv bldc_core.sv bldc_deadtime.sv bldc_hall.sv bldc_icb.sv bldc_irq.sv bldc_pwm.sv bldc_pwm_10khz.sv bldc_regs.sv bldc_speed.sv tb_hall_boundary.sv
+vvp -i case.vvp +OFFSET_PS=0 +RESET_CASE +trace
+VCD info: dumpfile reset_v.vcd opened for output.
+ICB accepted=51 responded=51 cancelled=0 motor CFG=1 CMD=3 SNAP=1
+PASS V reset offset_ps=0 stopped cutoff, two-edge release, no restart
+tb_hall_boundary.sv:99: $finish called at 8950000 (1ps)
+vvp -i case.vvp +OFFSET_PS=0 +DELTA=-1
+ICB accepted=62 responded=62 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=0 F_delta=-1 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108600000 (1ps)
+vvp -i case.vvp +OFFSET_PS=0 +DELTA=0 +trace
+VCD info: dumpfile hall_frame.vcd opened for output.
+ICB accepted=63 responded=63 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=0 F_delta=0 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108750000 (1ps)
+vvp -i case.vvp +OFFSET_PS=0 +DELTA=1
+ICB accepted=63 responded=63 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=0 F_delta=1 K=3750 APPLIED=2 V off
+tb_hall_boundary.sv:99: $finish called at 108750000 (1ps)
+vvp -i case.vvp +OFFSET_PS=1700 +RESET_CASE
+ICB accepted=48 responded=48 cancelled=0 motor CFG=1 CMD=3 SNAP=1
+PASS V reset offset_ps=1700 stopped cutoff, two-edge release, no restart
+tb_hall_boundary.sv:99: $finish called at 8500000 (1ps)
+vvp -i case.vvp +OFFSET_PS=1700 +DELTA=-1
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=1700 F_delta=-1 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108400000 (1ps)
+vvp -i case.vvp +OFFSET_PS=1700 +DELTA=0
+ICB accepted=59 responded=59 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=1700 F_delta=0 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108300000 (1ps)
+vvp -i case.vvp +OFFSET_PS=1700 +DELTA=1
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=1700 F_delta=1 K=3750 APPLIED=2 V off
+tb_hall_boundary.sv:99: $finish called at 108450000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2777 +RESET_CASE
+ICB accepted=48 responded=48 cancelled=0 motor CFG=1 CMD=3 SNAP=1
+PASS V reset offset_ps=2777 stopped cutoff, two-edge release, no restart
+tb_hall_boundary.sv:99: $finish called at 8500000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2777 +DELTA=-1
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=2777 F_delta=-1 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108400000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2777 +DELTA=0
+ICB accepted=59 responded=59 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=2777 F_delta=0 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108300000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2777 +DELTA=1
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=2777 F_delta=1 K=3750 APPLIED=2 V off
+tb_hall_boundary.sv:99: $finish called at 108450000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2778 +RESET_CASE
+ICB accepted=48 responded=48 cancelled=0 motor CFG=1 CMD=3 SNAP=1
+PASS V reset offset_ps=2778 stopped cutoff, two-edge release, no restart
+tb_hall_boundary.sv:99: $finish called at 8500000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2778 +DELTA=-1
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=2778 F_delta=-1 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108400000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2778 +DELTA=0
+ICB accepted=59 responded=59 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=2778 F_delta=0 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108300000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2778 +DELTA=1
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=2778 F_delta=1 K=3750 APPLIED=2 V off
+tb_hall_boundary.sv:99: $finish called at 108450000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2779 +RESET_CASE
+ICB accepted=48 responded=48 cancelled=0 motor CFG=1 CMD=3 SNAP=1
+PASS V reset offset_ps=2779 stopped cutoff, two-edge release, no restart
+tb_hall_boundary.sv:99: $finish called at 8500000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2779 +DELTA=-1
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=2779 F_delta=-1 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108400000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2779 +DELTA=0
+ICB accepted=59 responded=59 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=2779 F_delta=0 K=5000 APPLIED=1 V off
+tb_hall_boundary.sv:99: $finish called at 108300000 (1ps)
+vvp -i case.vvp +OFFSET_PS=2779 +DELTA=1
+ICB accepted=60 responded=60 cancelled=0 motor CFG=2 CMD=3 SNAP=1
+PASS Hall offset_ps=2779 F_delta=1 K=3750 APPLIED=2 V off
+tb_hall_boundary.sv:99: $finish called at 108450000 (1ps)

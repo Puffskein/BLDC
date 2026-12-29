@@ -1,0 +1,10 @@
+firmware/base/build/
+sim/build/
+gowin_prj/impl/
+verification/
+b6_*/
+*.gprj.user
+__pycache__/
+*.vvp
+*.vcd
+*.fs

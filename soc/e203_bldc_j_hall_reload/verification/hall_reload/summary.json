@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "diagnostics/run_hall_reload.py": "27aaf4e236455302869ac8addd87c85268d0ac5719903ba65aae251642699319",
+    "diagnostics/tb_hall_flush.sv": "4f0aa20e88faf805d192210ee406f19b7e380fd297ce282ea51607a9b9bbafde",
+    "rtl/bldc/bldc_hall.sv": "c490d4141cfd0b8a183138fdb5d62017d60aef8fe1cde81ee089303be0ff6210",
+    "diagnostics/h_reference/bldc_hall.sv": "98803a8845c6f295b6be8c0d892dae212f7d97efd39b87599d950627e34a51da",
+    "diagnostics/tb_reload_select.sv": "38e4d0608edb956cc32e8726dbbf85593bdea456f25a57a246280a87b785df8b",
+    "rtl/bldc/bldc_pwm_10khz.sv": "a0be44e02545ec3540f2aec515944f6250cd39a96bbbd2c0e7051df073a6e125",
+    "diagnostics/h_reference/bldc_pwm_10khz.sv": "7592e949eb739bcf447866a8d4b71cd03949c654502e78b19303169f2c0e064d",
+    "rtl/bldc/bldc_pwm.sv": "89290202bbbe8d5ce86790a63dfae8e7078e3cec64150924158bef03bdeb84b9",
+    "diagnostics/h_reference/bldc_pwm.sv": "89290202bbbe8d5ce86790a63dfae8e7078e3cec64150924158bef03bdeb84b9",
+    "rtl/bldc/bldc_deadtime.sv": "8034cc56dfd45b54dec7f8a2d27af03d213b227f7af6d689d49ebdcd9944508a"
+  },
+  "tests": {
+    "hall": "3dd72ddf0036219c6e1d3d5136bdd96edd545397f6703cad09006768c24f3e1c",
+    "direct": "1733b090c9942d5ec5e76703e3fe3858c48325764dc0ae3bad431af80a077276",
+    "frozen": "ccca006aff945fa6d82d32fbaf24905647a0da07ac12fd07d8049e42afb89d7a"
+  },
+  "negative": {
+    "early_hall": "5be529f2018e4f6ba32b8c4c727bce29bc767f95514d67e76a5bff009b946577",
+    "rearm_leak": "499cb281d9207ce52d3f842252b1090d09202b6f92a999854fea9b5f1cc52d84",
+    "stale_payload": "a27b2944cbced59d316a43082e3cc7a9d155814783a5406f6d6626f2752c5ffc",
+    "bias_skew": "a27b2944cbced59d316a43082e3cc7a9d155814783a5406f6d6626f2752c5ffc",
+    "stop_leak": "3d65b4b78bdbf84917b5384c2d7b595e8daca2c1b56242d6a678d18d55c5a952"
+  }
+}

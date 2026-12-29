@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "passed": 20,
+  "sha256": {
+    "bldc_cdc.sv": "4e4fc979cad639896783a71d8af98e00b0840566e045b913a7519362abeb3723",
+    "bldc_cdc_mailbox.sv": "7050c25eee7718b462075009aef095259ee686231d5e89a30448ca98bfb73850",
+    "bldc_cdc_sync.sv": "a26d52120110e9358d23aeaaec0454310ace33cefa80faf2d1734598d205c47e",
+    "bldc_core.sv": "17b64b741405591f389746fce516108919367db35b8d92fa8e6518adb179385f",
+    "bldc_deadtime.sv": "8034cc56dfd45b54dec7f8a2d27af03d213b227f7af6d689d49ebdcd9944508a",
+    "bldc_defs.svh": "6685c44f07c17233da458f59ff861e26625786e3a656912806a61afef472fbd9",
+    "bldc_hall.sv": "c490d4141cfd0b8a183138fdb5d62017d60aef8fe1cde81ee089303be0ff6210",
+    "bldc_icb.sv": "ccd092ab47470d7c6c425716fbc4510cf106efe8f033e9be5706b4688e325e7c",
+    "bldc_irq.sv": "7f9286dd04196ecbd5f0483e49bc93afabe5777b589be3da2f717fe506eebf7b",
+    "bldc_pwm.sv": "89290202bbbe8d5ce86790a63dfae8e7078e3cec64150924158bef03bdeb84b9",
+    "bldc_pwm_10khz.sv": "a0be44e02545ec3540f2aec515944f6250cd39a96bbbd2c0e7051df073a6e125",
+    "bldc_regs.sv": "d3998a0f80ff9a8b981fb5011b9fa96d41c28495a99317de91e56ad21eb06a32",
+    "bldc_speed.sv": "7a022d24d2b74cd1d8f31bc7bbb9cdd11e863bedb3488ba28bbf6388781191e7",
+    "master.svh": "64af86775dc3471a2e4b7d17c1f9016b8f3b5bca8cf66bdfc5401f2dd96abb62",
+    "tb_hall_boundary.sv": "e38c870c4dc76dc229dba21aeaa0b1cdcd873148c5e52c54928fe2a9e1d1918d"
+  },
+  "cases_sha256": "ff5cdba01bc6a2d0d6a5e9ec9f054d3ec5396b8a2b0b1c783713e4e32986dbae"
+}

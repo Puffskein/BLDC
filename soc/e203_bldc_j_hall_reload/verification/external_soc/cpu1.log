@@ -1,0 +1,17 @@
+loading firmware from simulator
+
+UART decoder armed after SoC reset at 2163425000
+claim40=1 hall=001 pending=0001 t=2294325000
+claim40=2 hall=011 pending=0003 t=2394375000
+claim40=3 hall=010 pending=0003 t=2594325000
+claim40=4 hall=110 pending=0003 t=2794325000
+claim40=5 hall=100 pending=0003 t=2994325000
+claim40=6 hall=101 pending=0003 t=3194375000
+claim40=7 hall=001 pending=0003 t=3394325000
+claim40=8 hall=001 pending=0005 t=3552325000
+UART TX bit=8700.000 ns baud=114942.53 host=115200
+UART reply verified: BLDC_OK
+PASS external 6 transitions, 6 short pulses rejected, OE=1
+PASS: E203 BLDC CPU UART=BLDC_OK O13=233 traps=8 claims=8 completes=8 frames=13 Hall=6 phases=7 sectors=111111 max_phase_ticks=919 Break=1 WFI=1
+board19/tb_external.sv:207: $finish called at 4387075000 (1ps)
+BLDC_OK

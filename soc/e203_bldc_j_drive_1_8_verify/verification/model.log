@@ -1,0 +1,26 @@
+PASS: 8191 signed ADC deltas, nominal mA rounded to 0.01
+PASS: CW 5 4 6 2 3 1 5, 48 successor checks, 6 sequence gaps, reverse rejection
+PASS: synthetic current actions, STARTUP/RAMP/RUN, all CCR codes, deadlines and fault latch
+PASS: persistent current timeout, takeover and retarget continuity, bounded release and reset
+Synthetic feedback (not motor data)
+step  mode   REF   RPM   CCR
+   0  RAMP   200   200   120
+  75  RAMP   350   348   125
+ 150  RAMP   500   498   128
+ 225  RAMP   650   648   130
+ 300  RAMP   800   798   132
+ 305  RUN    800   800   130
+Model     0.0 ms STARTUP REF=0 model=0.0 Hall=0 CCR=120
+Model   180.2 ms RAMP    REF=93 model=104.9 Hall=93 CCR=290
+Model  4884.7 ms RUN     REF=800 model=760.6 Hall=762 CCR=866
+Model  7006.7 ms RUN     REF=800 model=790.8 Hall=793 CCR=891
+PASS: online 800 -> 1200 -> 600, PI continuity, tracking deadlines and STOP
+Model     0.0 ms STARTUP REF=0 model=0.0 Hall=0 CCR=120
+Model   180.2 ms RAMP    REF=93 model=104.9 Hall=93 CCR=290
+Model  4884.7 ms RUN     REF=800 model=760.6 Hall=762 CCR=866
+Model  7006.7 ms RAMP    REF=800 model=790.8 Hall=793 CCR=891
+Model  9799.4 ms RUN     REF=1200 model=1147.8 Hall=1148 CCR=1250
+Model 13012.5 ms RAMP    REF=1200 model=1194.9 Hall=1190 CCR=1303
+Model 20079.3 ms RUN     REF=600 model=630.1 Hall=630 CCR=734
+Model 23022.1 ms RUN     REF=600 model=605.6 Hall=602 CCR=714
+PASS: commands, Hall qualification, limits, PI handover, ramp, RUN, stop and fault latch

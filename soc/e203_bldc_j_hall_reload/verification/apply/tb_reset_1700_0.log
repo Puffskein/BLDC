@@ -1,0 +1,7 @@
+PASS all requests pending, stopped motor, short bus/motor/safety resets
+PASS one-sided reset during real frame wait
+PASS stopped bus, reset during reverse ACK, no stale SNAP
+ICB accepted=1049 responded=1048 cancelled=1 motor CFG=17 CMD=71 SNAP=17
+PASS reset offset_ps=1700 cases=13 recoveries=14
+tb_reset.sv:110: $finish called at 170850000 (1ps)
+LOCKSTEP checked=16348 committed=14 vetoed=0

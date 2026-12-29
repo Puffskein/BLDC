@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>J-DRIVE 2.0 · 三相采样记录</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#182b3a,#e1ebf3);--sub:light-dark(#53677a,#acc0d1);--line:light-dark(#dae3e8,#3e525f);--bg:light-dark(#f4f7f8,#101c23);--accent:light-dark(#086f6e,#69dbcc);--alert:light-dark(#aa351e,#ff9176);--u:light-dark(#1060bf,#81baff);--v:light-dark(#b45408,#ffb876);--w:light-dark(#097e68,#71dbc0);--paper:light-dark(#fff,#1d2a34)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px 16px}h1,h2,p{margin:0}h1{font-size:26px;margin:2px 0 15px}h2{font-size:18px}small,.sub{color:var(--sub);font-size:13px}
+header,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+textarea,button,select,.plot{background:var(--paper);border:1px solid var(--line);border-radius:8px;color:inherit;font:inherit}
+textarea{width:100%;font:13px/1.5 Consolas,monospace;padding:10px;resize:vertical;min-height:72px;margin:5px 0}
+button,select{padding:7px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--paper))}
+button[aria-pressed=true]{font-weight:bold}
+#decode{background:var(--ink);color:var(--paper)}
+.plot{padding:15px;margin:16px 0}.plot .row{justify-content:flex-start}
+#source{font-weight:bold;color:var(--accent);margin-top:15px}
+#err,#warning{color:var(--alert);font-weight:600;white-space:pre-wrap}
+#graph{width:100%;display:block;touch-action:pan-y;cursor:crosshair}#pick{width:100%;accent-color:var(--accent);margin:0}
+#detail{margin:8px 0;word-break:break-word}
+.u{color:var(--u)}.v{color:var(--v)}.w{color:var(--w)}
+.scroller{overflow:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font:13px/1.6 Consolas,monospace;text-align:right}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line)}
+th{font:13px "Microsoft YaHei",sans-serif;color:var(--sub);background:var(--paper)}
+tbody tr{cursor:pointer}
+tr.hit{font-weight:bold;background:color-mix(in srgb,var(--accent) 11%,var(--paper))}
+tbody tr:hover,tr.sel{background:color-mix(in srgb,var(--u) 13%,var(--paper))}
+@media(max-width:510px){main{padding:15px 10px}.plot{padding:10px}button{padding:9px}h1{font-size:22px}}
+</style>
+<main>
+<header><small>J-DRIVE &nbsp;/&nbsp; 2.0 CAPTURE</small><small>本地解析 · 无串口操作 · 无上传</small></header>
+<h1>启动与停机的三相采样</h1>
+<label for="raw">粘贴完整串口回包，从 HISTORY= 到 END HISTORY</label>
+<textarea id="raw" rows="3" spellcheck="false" placeholder="HISTORY=…&#10;Hxx=…&#10;END HISTORY"></textarea>
+<div class="row"><button id="decode">解析记录</button><div class="row"><button id="limit">仿真 · 降额停机</button><button id="trip">仿真 · 600 码跳闸</button></div></div>
+<p id="err" role="alert"></p>
+<section id="result" hidden>
+<div class="row"><span id="source"></span><select aria-label="选择回包" id="which"></select></div>
+<div class="plot">
+<div class="row"><button id="A">A · 首次达到 400 码</button><button id="B">B · 跳闸或撤防</button></div>
+<p id="warning"></p>
+<header style="margin-top:16px"><h2 id="title"></h2><span><b class="u">● U</b>　<b class="v">■ V</b>　<b class="w">▲ W</b></span></header>
+<svg id="graph" role="img" aria-label="三相有符号 ADC 码差，横轴为窗口内的记录序号"></svg>
+<input type="range" id="pick" value="0" min="0" max="31" aria-label="选择一条采样">
+<p id="detail" aria-live="polite"></p>
+<p class="sub">横轴为记录序号，★ 为触发行。S 为采样槽，T 为载波内位置，每格 10 ns，仅在 RUN=1 时有效。HI / LO 按 W、V、U 排列，表示内部命令。缺失值用 — 表示。</p>
+</div>
+<header><h2>逐帧数据</h2><span id="zero" class="sub"></span></header>
+<div class="scroller"><table><thead><tr><th>序号</th><th>ADC SEQ</th><th class="u">ΔU</th><th class="v">ΔV</th><th class="w">ΔW</th><th>原因</th><th>CCR</th><th>S</th><th>T</th><th>Hall</th><th>Hall SEQ</th><th>HI</th><th>LO</th><th>许可</th><th>RUN</th><th>POST</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<p class="sub" style="margin-top:16px">码差是原始值减零点。600 码约合标称 96.68 mA，增益未实测。采样点之间的电流、实际栅极状态与峰值无法由此还原。两窗单独计时，可重叠。</p>
+</main>
+<script id="samples" type="application/json">{"trip": "HISTORY=60504000,60CC0000,00800800,00000800\nH0A=5C8D0002,08006902,07080080,F50006E1\nH0B=5C8D0002,08006D7F,07180080,F50006E1\nH0C=5C8D0002,080071FC,07280080,F50006E1\nH0D=5CAD0002,08006008,07380080,F50006E1\nH0E=5C8D0002,08006485,07480080,F50006E1\nH0F=5C8D0002,08006902,07580080,F50006E1\nH10=5C8D0002,08006D7F,07680080,F50006E1\nH11=5C8D0002,080071FC,07780080,F50006E1\nH12=5CAD0002,08006008,07880080,F50006E1\nH13=5C8D0002,08006485,07980080,F50006E1\nH14=5C8D0002,08006902,07A80080,F50006E1\nH15=5C8D0002,08006D7F,07B80080,F50006E1\nH16=5C8D0002,080071FC,07C80080,F50006E1\nH17=5CAD0002,08006008,07D80080,F50006E1\nH18=5C8D0002,08006485,07E80080,F50006E1\nH19=5C8D0002,08006902,07F80080,F50006E1\nH1A=5C8D0002,08006D7F,08080080,F50006E1\nH1B=5C8D0002,080071FC,08180080,F50006E1\nH1C=5CAD0002,08006008,08280080,F50006E1\nH1D=5C8D0002,08006485,08380080,F50006E1\nH1E=5C8D0002,08006902,08480080,F50006E1\nH1F=5C8D0002,08006D7F,08580080,F50006E1\nH00=5C8D0002,080071FC,08680080,F50006E1\nH01=5CAD0002,05A96008,08780080,F50006E1\nH02=5C8D0002,05A96485,08880080,F50006E1\nH03=5C8D0002,05A96902,08980080,F50006E1\nH04=5C8D0002,08006D7F,08A80080,F50006E1\nH05=5C8D0002,080071FC,08B80080,F50006E1\nH06=5CAD0002,08006008,08C80080,F50006E1\nH07=5C8D0002,08006485,08D80080,F50006E1\nH08=5C8D0002,08006902,08E80080,F50006E1\nH09=5C8D0002,08006D7F,08F80080,F50006E1\nH39=5C8D0002,08006902,07F80080,F50006E1\nH3A=5C8D0002,08006D7F,08080080,F50006E1\nH3B=5C8D0002,080071FC,08180080,F50006E1\nH3C=5CAD0002,08006008,08280080,F50006E1\nH3D=5C8D0002,08006485,08380080,F50006E1\nH3E=5C8D0002,08006902,08480080,F50006E1\nH3F=5C8D0002,08006D7F,08580080,F50006E1\nH20=5C8D0002,080071FC,08680080,F50006E1\nH21=5CAD0002,05A96008,08780080,F50006E1\nH22=5C8D0002,05A96485,08880080,F50006E1\nH23=5C8D0002,05A96902,08980080,F50006E1\nH24=5C8D0002,08006D7F,08A80080,F50006E1\nH25=5C8D0002,080071FC,08B80080,F50006E1\nH26=5CAD0002,08006008,08C80080,F50006E1\nH27=5C8D0002,08006485,08D80080,F50006E1\nH28=5C8D0002,08006902,08E80080,F50006E1\nH29=5C8D0002,08006D7F,08F80080,F50006E1\nH2A=5C8D0002,080071FC,09080080,F50006E1\nH2B=5CAD0002,08006008,09180080,F50006E1\nH2C=5C8D0002,08006485,09280080,F50006E1\nH2D=5C8D0002,08006902,09380080,F50006E1\nH2E=5C8D0002,08006D7F,09480080,F50006E1\nH2F=5C8D0002,080071FC,09580080,F50006E1\nH30=5CAD0002,E5A86008,09680D8D,F50086E1\nH31=500D0002,E5A82485,09780D8D,530086E1\nH32=500D0002,E5A82902,09880D8D,530086E1\nH33=500D0002,08002D7F,09980080,530006E1\nH34=500D0002,080031FC,09A80080,530006E1\nH35=500D0002,08002008,09B80080,530006E1\nH36=500D0002,08002485,09C80080,530006E1\nH37=500D0002,08002902,09D80080,530006E1\nH38=500D0002,08002D7F,09E80080,530006E1\nEND HISTORY", "limit": "HISTORY=602F0000,6026C000,00806806,00000807\nH05=5C8D0002,68066D7F,8AB80780,F5000780\nH06=5C8D0002,680671FC,8AC80780,F5000780\nH07=5CAD0002,68066008,8AD80780,F5000780\nH08=5C8D0002,68066485,8AE80780,F5000780\nH09=5C8D0002,68066902,8AF80780,F5000780\nH0A=5C8D0002,68066D7F,8B080780,F5000780\nH0B=5C8D0002,680671FC,8B180780,F5000780\nH0C=5CAD0002,68066008,8B280780,F5000780\nH0D=5C8D0002,68066485,8B380780,F5000780\nH0E=5C8D0002,68066902,8B480780,F5000780\nH0F=5C8D0002,68066D7F,8B580780,F5000780\nH10=5C8D0002,680671FC,8B680780,F5000780\nH11=5CAD0002,68066008,8B780780,F5000780\nH12=5C8D0002,68066485,8B880780,F5000780\nH13=5C8D0002,68066902,8B980780,F5000780\nH14=5C8D0002,68066D7F,8BA80780,F5000780\nH15=5C8D0002,680671FC,8BB80780,F5000780\nH16=5CAD0002,68066008,8BC80780,F5000780\nH17=5C8D0002,68066485,8BD80780,F5000780\nH18=5C8D0002,68066902,8BE80780,F5000780\nH19=5C8D0002,68066D7F,8BF80780,F5000780\nH1A=5C8D0002,680671FC,8C080780,F5000780\nH1B=5CAD0002,68066008,8C180780,F5000780\nH1C=5C8D0002,262F6485,8C28DB90,F5000780\nH1D=5C8D0002,262F6902,8C38DB90,F5000780\nH1E=5C8D0002,262F6D7F,8C48DB90,F5000780\nH1F=5C8D0002,262F71FC,8C58DB90,F5000780\nH00=5CAD0002,262F6008,8C68DB90,F5000780\nH01=5C8D0002,262F6485,8C78DB90,F5000780\nH02=5C8D0002,262F6902,8C88DB90,F5000780\nH03=5C8D0002,262F6D7F,8C98DB90,F5000780\nH04=5C8D0002,262F71FC,8CA8DB90,F5000780\nH24=5C8D0002,26306902,C0A8DB90,F5000001\nH25=5C8D0002,26306D7F,C0B8DB90,F5000001\nH26=5C8D0002,263071FC,C0C8DB90,F5000001\nH27=5C8D0002,26306008,C0D8DB90,F5000001\nH28=5C8D0002,26306485,C0E8DB90,F5000001\nH29=5C8D0002,26306902,C0F8DB90,F5000001\nH2A=5C8D0002,26306D7F,C108DB90,F5000001\nH2B=5C8D0002,263071FC,C118DB90,F5000001\nH2C=5C8D0002,26306008,C128DB90,F5000001\nH2D=5C8D0002,26306485,C138DB90,F5000001\nH2E=5C8D0002,26306902,C148DB90,F5000001\nH2F=5C8D0002,26306D7F,C158DB90,F5000001\nH30=5C8D0002,263071FC,C168DB90,F5000001\nH31=5C8D0002,26306008,C178DB90,F5000001\nH32=5C8D0002,26306485,C188DB90,F5000001\nH33=5C8D0002,26306902,C198DB90,F5000001\nH34=5C8D0002,26306D7F,C1A8DB90,F5000001\nH35=5C8D0002,263071FC,C1B8DB90,F5000001\nH36=5C8D0002,26306008,C1C8DB90,F5000001\nH37=5C8D0002,26306485,C1D8DB90,F5000001\nH38=5C8D0002,26306902,C1E8DB90,F5000001\nH39=5C8D0002,26306D7F,C1F8DB90,F5000001\nH3A=5C8D0002,263071FC,C208DB90,F5000001\nH3B=00000000,00000000,C2000000,54000001\nH3C=5C8D0002,26306008,C218DB90,51000001\nH3D=500D0002,08002485,C2280080,51000001\nH3E=500D0002,08002902,C2380080,51000001\nH3F=500D0002,08002D7F,C2480080,51000001\nH20=500D0002,080031FC,C2580080,51000001\nH21=500D0002,08002008,C2680080,51000001\nH22=500D0002,08002485,C2780080,51000001\nH23=500D0002,08002902,C2880080,51000001\nEND HISTORY"}</script>
+<script>
+'use strict';
+function parseHistory(text) {
+  const dumps=[];
+  let h=null,rr=[],last='';
+  const check=(v,msg)=>{if(!v)throw Error(msg)};
+  for(const line of text.split(/\r\n?|\n/)){
+    const m=/(?:^|[^A-Z0-9_])(HISTORY\s*=|H[\dA-F]{2}\s*=|END HISTORY\b)(.*)$/i.exec(line);
+    if(!m)continue;
+    const key=m[1].replace(/\s*=$/,'').toUpperCase(), body=m[2].trim().toUpperCase(), id=key+body;
+    if(id===last && /\b[HE]?RX\s+\d+\s+ns:\s*$/i.test(line.slice(0,line.indexOf(m[1])))){last='';continue}
+    last=id;
+    if(key==='END HISTORY'){
+      check(h&&!body,'收到了无法配对的结束行，请单独复制一次完整回包。');
+      const zero=[h[2]&4095,h[2]>>>12&4095,h[3]];
+      check(h[2]<2**24&&h[3]<4096&&!((h[0]|h[1])&0x80001fff),'记录忙或头部数据不完整。');
+      const dump={zero};let cursor=0;
+      for(let b=0;b<2;b++){
+        const hd=h[b],n=hd>>>24&63,ptr=hd>>>19&31,mark=hd>>>14&31,hit=!!(hd&0x40000000),timeout=!!(hd&8192);
+        const rows=[];let prev=null;
+        check(n<=32&&(n===32||ptr===n)&&(!hit||mark<n)&&(hit||!timeout),'记录条数或指针异常。');
+        for(let i=0;i<n;i++){
+          const addr=(ptr-n+i+32)%32, entry=rr[cursor++];
+          check(entry&&entry[0]===32*b+addr,'行地址错序或缺失，请保留原始换行。');
+          const x=entry[1],get=(s,w=1)=>Number((x>>BigInt(s))&((1n<<BigInt(w))-1n));
+          const mask=get(111,9),frame=get(120),ctx=frame&&get(45),cal=get(126),trg=hit&&addr===mark;
+          const seq=frame?get(84,16):null;
+          if(frame){check(prev===null||seq===(prev+1)%65536,'窗口内 ADC 帧序号不连续。');prev=seq}
+          else check(trg,'缺帧事件未标记触发。');
+          if(ctx)check(get(28,14)<10000&&get(42,3)===Math.floor(get(28,14)/2000),'位置和采样槽不一致。');
+          const raw=zero.map((_,j)=>frame?get(48+12*j,12):null);
+          const delta=raw.map((v,j)=>frame&&cal&&mask<=1?v-zero[j]:null);
+          const cause='OVER FRAME RAIL STALE SYNC LINK INJECT CPU OTHER'.split(' ').filter((v,j)=>mask&(1<<j)).join('+')||(frame?(cal?'VALID':'UNCAL'):'EVENT');
+          const c=(s,w)=>ctx?get(s,w):null,bin=s=>ctx?get(s,3).toString(2).padStart(3,'0'):null;
+          rows.push({i,seq,raw,delta,trg,cause,mask,frame,cal,ccr:get(124)?get(100,11):null,
+            slot:c(42,3),tick:c(28,14),hall:bin(16),hseq:c(0,16),hi:bin(20),lo:bin(23),run:c(27),en:c(26),valid:c(19),ph:c(46),
+            post:get(121),drive:get(122),pend:get(123),sync:get(125)});
+        }
+        dump[b?'B':'A']={timeout,hit,rows};
+      }
+      check(cursor===rr.length,'记录行数与头部不一致。');
+      dumps.push(dump);h=null;rr=[];continue;
+    }
+    check(/^[\dA-F]{8}(?:\s*,\s*[\dA-F]{8}){3}$/.test(body),'每行需要四个 8 位十六进制字。请检查串口回包是否截断。');
+    const words=body.split(',').map(t=>parseInt(t,16));
+    if(key==='HISTORY'){check(!h,'上一段缺少 END HISTORY。');h=words}
+    else {check(h,'缺少 HISTORY= 头部。');rr.push([parseInt(key.slice(1),16),words.reduceRight((acc,w)=>(acc<<32n)|BigInt(w),0n)])}
+  }
+  check(!h&&dumps.length,'没有完整的回包，请从 HISTORY= 复制到 END HISTORY。');return dumps;
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), examples=JSON.parse($('samples').textContent);
+let dumps=[],active='A',rows=[],selected=0;
+const str=x=>x==null?'—':String(x);
+const triple=vs=>vs.map(str).join(' / ');
+function load(text,source,tab){
+  $('result').hidden=true;$('err').textContent='';
+  try{
+    dumps=parseHistory(text);$('which').replaceChildren();
+    dumps.forEach((d,i)=>$('which').add(new Option('回包 '+(i+1),i)));
+    $('which').value=dumps.length-1;$('which').hidden=dumps.length===1;
+    $('source').textContent=source;
+    $('result').hidden=false;show(tab);
+  }catch(e){$('result').hidden=true;$('err').textContent=e.message}
+}
+function show(bank){
+  active=bank;
+  for(const b of ['A','B']) $(b).setAttribute('aria-pressed',String(b===bank));
+  const dump=dumps[+$('which').value],data=dump[bank];
+  rows=data.rows;
+  $('warning').textContent=data.timeout?'尾帧等待超时，触发后记录不完整。':'';
+  $('title').textContent=bank+' 窗 · '+rows.length+' 条 · '+(data.hit?'已标记触发':'无触发')+' · ADC 码差';
+  $('zero').textContent='U / V / W 零点　'+triple(dump.zero);
+  $('pick').max=Math.max(rows.length-1,0);$('pick').disabled=!rows.length;
+  $('rows').replaceChildren();
+  for(const r of rows){
+    const tr=$('rows').insertRow();tr.className=r.trg?'hit':'';
+    tr.onclick=()=>select(r.i);
+    const cells=[(r.trg?'★ ':'')+r.i,r.seq,...r.delta,r.cause,r.ccr,r.slot,r.tick,r.hall,r.hseq,r.hi,r.lo,r.en,r.run,r.post];
+    cells.forEach((v,i)=>{const c=tr.insertCell();c.textContent=str(v);if(i>=2&&i<=4)c.className='uvw'[i-2]});
+  }
+  select(Math.max(0,rows.findIndex(r=>r.trg)));
+}
+function select(i){
+  selected=i;$('pick').value=i;
+  const r=rows[i];
+  Array.from($('rows').rows).forEach((tr,k)=>tr.classList.toggle('sel',k===i));
+  $('detail').textContent=r?(r.trg?'★ ':'')+'第 '+i+' 条　'+r.cause+'　ΔU/V/W　'+triple(r.delta)+'　原始码　'+triple(r.raw)+'　CCR '+str(r.ccr)+'　Hall '+str(r.hall)+'　HI '+str(r.hi)+'　LO '+str(r.lo)+'　许可 '+str(r.en)+'　DRIVE '+r.drive+'　PEND '+r.pend+'　SYNC '+r.sync+'　Hall 有效 '+str(r.valid)+'　相位有效 '+str(r.ph):'本次没有记录。';
+  draw();
+}
+function draw(){
+  if($('result').hidden)return;
+  const svg=$('graph'),w=svg.clientWidth||600,l=50,span=w-l-15,top=20,bottom=248,n=rows.length;
+  const peak=Math.max(600,...rows.flatMap(r=>r.delta.map(v=>Math.abs(v))));
+  const bound=Math.ceil(peak/100)*100*1.1;
+  const x=i=>l+(i+0.5)*span/Math.max(n,1),y=v=>top+(bottom-top)*(bound-v)/(2*bound);
+  svg.setAttribute('height',284);svg.replaceChildren();
+  function mark(tag,attrs,text){
+    const a=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    Object.entries(attrs).forEach(([k,v])=>a.setAttribute(k,v));
+    if(text!==undefined)a.textContent=text;svg.append(a);
+  }
+  function line(a,b,c,d,color,dash){mark('line',{x1:a,y1:b,x2:c,y2:d,stroke:color,'stroke-dasharray':dash||'none'})}
+  function label(a,b,text,fill,anchor){mark('text',{x:a,y:b,fill,'text-anchor':anchor||'middle','font-size':12},text)}
+  const ticks=peak>800?[-bound/1.1,-600,0,600,bound/1.1]:[-600,-400,0,400,600];
+  for(const v of ticks){
+    const color=Math.abs(v)===600?'var(--alert)':'var(--sub)';
+    line(l,y(v),w-15,y(v),Math.abs(v)===600?color:'var(--line)',v?'4,5':null);
+    label(l-6,y(v)+4,Math.round(v),color,'end');
+  }
+  if(!n)return;
+  line(x(selected),top,x(selected),bottom,'var(--sub)');
+  const gap=Math.max(1,Math.ceil(36*n/span));
+  for(const r of rows){
+    const a=x(r.i);
+    if(r.trg){line(a,top,a,bottom,'var(--accent)','3,4');label(a,14,'★','var(--accent)')}
+    if(!(r.i%gap))label(a,bottom+20,r.i,'var(--sub)');
+    if(r.delta[0]==null){label(a,y(0)+4,'×','var(--sub)');continue}
+    const size=Math.min(3.3,span/n*0.22),sep=span/n*0.23;
+    const [u,v,z]=r.delta.map(y);
+    mark('circle',{cx:a-sep,cy:u,r:size,fill:'var(--u)'});
+    mark('rect',{x:a-size,y:v-size,width:2*size,height:2*size,fill:'var(--v)'});
+    mark('polygon',{points:[a+sep,z-size*1.3,a+sep-size,z+size,a+sep+size,z+size].join(' '),fill:'var(--w)'});
+  }
+}
+$('graph').onclick=e=>{
+  if(!rows.length)return;
+  const b=$('graph').getBoundingClientRect();
+  select(Math.max(0,Math.min(rows.length-1,Math.floor((e.clientX-b.left-50)*rows.length/(b.width-65)))));
+};
+$('decode').onclick=()=>load($('raw').value,'粘贴的串口记录','A');
+$('raw').oninput=()=>{$('result').hidden=true;$('err').textContent=''};
+$('limit').onclick=()=>load(examples.limit,'仿真示例 · 持续降额后撤防','A');
+$('trip').onclick=()=>load(examples.trip,'仿真示例 · 硬件跳闸','B');
+$('which').onchange=()=>show(active);
+$('pick').oninput=()=>select(+$('pick').value);
+for(const b of ['A','B'])$(b).onclick=()=>show(b);
+window.addEventListener('resize',draw);
+$('trip').onclick();
+
+</script>
+</html>

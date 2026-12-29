@@ -1,0 +1,2 @@
+FATAL: tb_reload_select.sv:28: partial/early timer selection at            800313000
+       Time: 800313000  Scope: tb_reload_select.verify

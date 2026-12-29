@@ -1,0 +1,13 @@
+PASS decode/masks, duplicate start, interrupted run, START rejected
+PASS no live ADC, stalled response, retained trip, explicit clear
+PASS deliberate HOLD corruption reported as B16F207E
+VCD info: dumpfile selftest.vcd opened for output.
+t=1490.775 us step=0 raw=2087/2048/2048 peak=39 level=0 test_trip=0
+t=1490.925 us step=1 raw=2048/2008/2048 peak=40 level=1 test_trip=0
+t=1491.075 us step=2 raw=2048/2048/2108 peak=60 level=2 test_trip=0
+t=1491.225 us step=3 raw=2048/2048/2048 peak=0 level=0 test_trip=0
+t=1491.375 us step=4 raw=1948/2048/2048 peak=100 level=3 test_trip=1
+t=1491.525 us step=5 raw=2048/2048/2048 peak=0 level=3 test_trip=1
+PASS SELFTEST: 64 zero frames, 6 decisions, status B16F247A, private reset and live ADC isolation
+../../../sim/tb_selftest.sv:233: $finish called at 1492976000 (1ps)
+PASS VCD: six captured (step, peak, level, trip) tuples and GTKWave signal names

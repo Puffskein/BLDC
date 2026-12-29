@@ -1,0 +1,14 @@
+[dumpfile] "limit_control.vcd"
+[timestart] 0
+@24
+replay.scenario[31:0]
+replay.tick[31:0]
+replay.peak_counts[31:0]
+replay.action[31:0]
+replay.trip[31:0]
+replay.state[31:0]
+replay.ref_rpm[31:0]
+replay.rpm[31:0]
+replay.applied_ccr[31:0]
+replay.request_ccr[31:0]
+replay.i_q8[31:0]

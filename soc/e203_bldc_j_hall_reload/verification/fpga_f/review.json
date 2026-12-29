@@ -1,0 +1,1314 @@
+{
+  "p1r1": {
+    "constraints": {
+      "pairs": 22,
+      "missing": [],
+      "inactive": [],
+      "pulse_width_ns": 3.502,
+      "pnr_warnings": []
+    },
+    "status": "PASS",
+    "clocks": {
+      "clk50": 20.0,
+      "sys20": 50.0,
+      "motor100": 10.0,
+      "rtc39k": 25600.0
+    },
+    "fmax": {
+      "clk50": 188.768,
+      "sys20": 25.244,
+      "motor100": 105.356,
+      "rtc39k": 922.522
+    },
+    "violated_endpoints": {
+      "Setup": 0,
+      "Hold": 0
+    },
+    "pins": {
+      "clk50": "E2",
+      "reset_btn": "H11",
+      "break_btn": "H10",
+      "uart_rx": "B3",
+      "uart_tx": "C3",
+      "adc_nsel_o": "F5",
+      "adc_sck_o": "A11",
+      "hall_pad_i[0]": "H5",
+      "hall_pad_i[1]": "H8",
+      "hall_pad_i[2]": "G7",
+      "adc_din_i[0]": "L5",
+      "adc_din_i[1]": "K11",
+      "adc_din_i[2]": "E11",
+      "hin_pad[0]": "G10",
+      "hin_pad[1]": "G11",
+      "hin_pad[2]": "D10",
+      "lin_pad[0]": "D11",
+      "lin_pad[1]": "B10",
+      "lin_pad[2]": "B11"
+    },
+    "resources": {
+      "Logic": 10964,
+      "Register": 5468,
+      "BSRAM": 18,
+      "I/O Port": 19,
+      "PLLA": 1
+    },
+    "worst": {
+      "setup": {
+        "ns": 0.508,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/compare/ccr_w_q_16_s0/CE",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "motor": {
+        "ns": 0.508,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/compare/ccr_w_q_16_s0/CE",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "cpu": {
+        "ns": 10.388,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_13_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram_itcm/mem_r_7_mem_r_7_0_0_s/ADB[4]",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      },
+      "motor_to_sys": {
+        "ns": 4.11,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_0_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_11_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "sys20:[R]"
+      },
+      "sys_to_motor": {
+        "ns": 7.109,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_up/meta_q_s0/D",
+        "launch": "sys20:[R]",
+        "capture": "motor100:[R]"
+      },
+      "hold": {
+        "ns": 0.275,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[2].dt/remaining_q_4_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[2].dt/remaining_q_4_s1/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "recovery": {
+        "ns": 1.096,
+        "source": "u_soc/reset_count_11_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_meta_q_s0/CLEAR",
+        "launch": "sys20:[F]",
+        "capture": "motor100:[R]"
+      },
+      "removal": {
+        "ns": 0.492,
+        "source": "u_soc/clk_unit/release_pipe_2_s0/Q",
+        "destination": "u_soc/clk_unit/rtc_div_7_s0/CLEAR",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      }
+    },
+    "within_reported_motor_paths": {
+      "hall_to_cancel": null,
+      "hall_to_counter": null,
+      "hall_to_irq": null,
+      "hall_all": {
+        "ns": 1.806,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/filter_ticks_q_0_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/consecutive_q_14_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "deadtime_all": {
+        "ns": 1.608,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[0].dt/drive_q_0_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "counter_all": {
+        "ns": 0.663,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_12_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      }
+    },
+    "printed_motor_paths": 450,
+    "timing_models": [
+      "Setup Delay Model Slow 0.855V 0C C1/I0",
+      "Hold Delay Model Fast 0.945V 85C C1/I0"
+    ],
+    "hashes": {
+      "e203_bldc_soc_tr_content.html": "cf5c43024f010f28cc41866f0263a92c413aebfe17a01bbf3011c61ecad5ad76",
+      "e203_bldc_soc.pin.html": "798c3f1662dc4e9640992b9ad57523a160f869e633277c35e8978a5da503e697",
+      "e203_bldc_soc.rpt.txt": "ceab0908791bd8437022ef8c528d16637491528a1ff10ea23139a7487cf8c0eb"
+    },
+    "bank_pins": {
+      "drivers": {
+        "u_core/u_pwm/bank_apply_6_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_w_q"
+          ],
+          "max_net_ns": 1.539
+        },
+        "u_core/u_pwm/bank_apply_5_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_v_q"
+          ],
+          "max_net_ns": 0.847
+        },
+        "u_core/u_pwm/bank_apply_0_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "rate_q"
+          ],
+          "max_net_ns": 0.547
+        },
+        "u_core/u_pwm/bank_apply_3_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "align_q",
+            "dead_q",
+            "sync_rect_q"
+          ],
+          "max_net_ns": 0.55
+        },
+        "u_core/u_pwm/bank_apply_4_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_u_q"
+          ],
+          "max_net_ns": 0.729
+        },
+        "u_core/u_pwm/bank_apply_2_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "arr_q"
+          ],
+          "max_net_ns": 0.542
+        },
+        "u_core/u_pwm/bank_apply_1_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "skip_q"
+          ],
+          "max_net_ns": 0.552
+        }
+      },
+      "observed_pins": 107,
+      "peak_fanout": 17,
+      "location_sample_sha256": "bba3dfca44ab77fd29bad256e51fe566e6e058b7da6b8fdd095e779f57a8e980"
+    },
+    "reset_nets": {
+      "u_cdc/u_motor_reset/release_q_s0/Q": {
+        "fanout": 633,
+        "location": "R9C63[0][A]",
+        "arcs": 666,
+        "longest_ns": 2.517
+      },
+      "u_core/u_hall/filter_ticks_q_0_s0/Q": {
+        "fanout": 2,
+        "location": "R30C78[3][A]",
+        "arcs": 32,
+        "longest_ns": 1.799
+      },
+      "u_core/u_hall/consecutive_q_0_s0/Q": {
+        "fanout": 4,
+        "location": "R32C79[3][A]",
+        "arcs": 17,
+        "longest_ns": 1.731
+      },
+      "u_core/u_hall/hall_sync_q_2_s0/Q": {
+        "fanout": 8,
+        "location": "R2C68[0][A]",
+        "arcs": 45,
+        "longest_ns": 1.282
+      },
+      "u_core/u_hall/consecutive_q_3_s0/Q": {
+        "fanout": 4,
+        "location": "R32C79[1][A]",
+        "arcs": 1,
+        "longest_ns": 0.009
+      },
+      "u_core/u_hall/consecutive_q_6_s0/Q": {
+        "fanout": 4,
+        "location": "R32C77[1][A]",
+        "arcs": 1,
+        "longest_ns": 0.012
+      },
+      "u_core/u_hall/consecutive_q_7_s0/Q": {
+        "fanout": 6,
+        "location": "R33C78[1][A]",
+        "arcs": 1,
+        "longest_ns": 0.015
+      },
+      "u_core/u_hall/consecutive_q_1_s0/Q": {
+        "fanout": 6,
+        "location": "R32C79[0][A]",
+        "arcs": 1,
+        "longest_ns": 0.015
+      }
+    },
+    "under_0p5ns": 0,
+    "under_1ns": 22,
+    "meets_target": false,
+    "reset_registers": {
+      "sync_ff": 2,
+      "hall_ff": "102(102)",
+      "pwm_ff": "241(142)",
+      "sha256": "91e01e8ad5aa12fcae9a1904042cac2cab877f11d8d1525eb7972fe95e01c106"
+    }
+  },
+  "p2r1": {
+    "constraints": {
+      "pairs": 22,
+      "missing": [],
+      "inactive": [],
+      "pulse_width_ns": 3.248,
+      "pnr_warnings": []
+    },
+    "status": "PASS",
+    "clocks": {
+      "clk50": 20.0,
+      "sys20": 50.0,
+      "motor100": 10.0,
+      "rtc39k": 25600.0
+    },
+    "fmax": {
+      "clk50": 207.846,
+      "sys20": 26.103,
+      "motor100": 105.083,
+      "rtc39k": 922.522
+    },
+    "violated_endpoints": {
+      "Setup": 0,
+      "Hold": 0
+    },
+    "pins": {
+      "clk50": "E2",
+      "reset_btn": "H11",
+      "break_btn": "H10",
+      "uart_rx": "B3",
+      "uart_tx": "C3",
+      "adc_nsel_o": "F5",
+      "adc_sck_o": "A11",
+      "hall_pad_i[0]": "H5",
+      "hall_pad_i[1]": "H8",
+      "hall_pad_i[2]": "G7",
+      "adc_din_i[0]": "L5",
+      "adc_din_i[1]": "K11",
+      "adc_din_i[2]": "E11",
+      "hin_pad[0]": "G10",
+      "hin_pad[1]": "G11",
+      "hin_pad[2]": "D10",
+      "lin_pad[0]": "D11",
+      "lin_pad[1]": "B10",
+      "lin_pad[2]": "B11"
+    },
+    "resources": {
+      "Logic": 10966,
+      "Register": 5468,
+      "BSRAM": 18,
+      "I/O Port": 19,
+      "PLLA": 1
+    },
+    "worst": {
+      "setup": {
+        "ns": 0.484,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[0].dt/drive_q_1_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "motor": {
+        "ns": 0.484,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[0].dt/drive_q_1_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "cpu": {
+        "ns": 11.691,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_5_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_srams/u_e203_dtcm_ram/u_e203_dtcm_gnrl_ram/u_sirv_sim_ram_dtcm/mem_r_B_mem_r_B_0_1_s/CEB",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      },
+      "motor_to_sys": {
+        "ns": 4.57,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_1_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_12_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "sys20:[R]"
+      },
+      "sys_to_motor": {
+        "ns": 6.725,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_up/meta_q_s0/D",
+        "launch": "sys20:[R]",
+        "capture": "motor100:[R]"
+      },
+      "hold": {
+        "ns": 0.275,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/state_q_23_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/snap_data_o_23_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "recovery": {
+        "ns": 0.785,
+        "source": "u_soc/reset_count_11_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_meta_q_s0/CLEAR",
+        "launch": "sys20:[F]",
+        "capture": "motor100:[R]"
+      },
+      "removal": {
+        "ns": 0.559,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc_bus_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_regs/icb_rsp_rdata_o_2_s0/CLEAR",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      }
+    },
+    "within_reported_motor_paths": {
+      "hall_to_cancel": null,
+      "hall_to_counter": null,
+      "hall_to_irq": null,
+      "hall_all": {
+        "ns": 1.378,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/consecutive_q_0_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/edge_valid_q_2_s1/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "deadtime_all": {
+        "ns": 0.484,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[0].dt/drive_q_1_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "counter_all": {
+        "ns": 1.568,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_10_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      }
+    },
+    "printed_motor_paths": 450,
+    "timing_models": [
+      "Setup Delay Model Slow 0.855V 0C C1/I0",
+      "Hold Delay Model Fast 0.945V 85C C1/I0"
+    ],
+    "hashes": {
+      "e203_bldc_soc_tr_content.html": "fec89f086d6f2918b1e085da10eac19459c660bf1f7840ddff392a29a703bf1f",
+      "e203_bldc_soc.pin.html": "fafeba8daf10ee187853fdca12d4dbfcc6992d92aed6ce5443ff8b8ceed3b51a",
+      "e203_bldc_soc.rpt.txt": "3f85d35144c8a06b31fee860d37dc1c6531e6049820a5a28850ed995ecebef53"
+    },
+    "bank_pins": {
+      "drivers": {
+        "u_core/u_pwm/bank_apply_6_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_w_q"
+          ],
+          "max_net_ns": 1.372
+        },
+        "u_core/u_pwm/bank_apply_4_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_u_q"
+          ],
+          "max_net_ns": 1.719
+        },
+        "u_core/u_pwm/bank_apply_2_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "arr_q"
+          ],
+          "max_net_ns": 0.723
+        },
+        "u_core/u_pwm/bank_apply_5_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_v_q"
+          ],
+          "max_net_ns": 1.174
+        },
+        "u_core/u_pwm/bank_apply_0_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "rate_q"
+          ],
+          "max_net_ns": 0.667
+        },
+        "u_core/u_pwm/bank_apply_1_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "skip_q"
+          ],
+          "max_net_ns": 0.705
+        },
+        "u_core/u_pwm/bank_apply_3_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "align_q",
+            "dead_q",
+            "sync_rect_q"
+          ],
+          "max_net_ns": 0.84
+        }
+      },
+      "observed_pins": 107,
+      "peak_fanout": 17,
+      "location_sample_sha256": "b17fb98eced49c344daa9e62b0c16758bec5ace482550683bfe58dc798278363"
+    },
+    "reset_nets": {
+      "u_cdc/u_motor_reset/release_q_s0/Q": {
+        "fanout": 633,
+        "location": "R22C8[0][A]",
+        "arcs": 840,
+        "longest_ns": 2.632
+      },
+      "u_core/u_hall/consecutive_q_0_s0/Q": {
+        "fanout": 4,
+        "location": "R17C11[3][A]",
+        "arcs": 17,
+        "longest_ns": 2.244
+      },
+      "u_core/u_hall/filter_ticks_q_1_s0/Q": {
+        "fanout": 2,
+        "location": "R18C11[3][A]",
+        "arcs": 26,
+        "longest_ns": 0.63
+      },
+      "u_core/u_hall/hall_sync_q_0_s0/Q": {
+        "fanout": 20,
+        "location": "R13C10[0][A]",
+        "arcs": 21,
+        "longest_ns": 0.833
+      }
+    },
+    "under_0p5ns": 1,
+    "under_1ns": 18,
+    "meets_target": false,
+    "reset_registers": {
+      "sync_ff": 2,
+      "hall_ff": "102(102)",
+      "pwm_ff": "241(142)",
+      "sha256": "91e01e8ad5aa12fcae9a1904042cac2cab877f11d8d1525eb7972fe95e01c106"
+    }
+  },
+  "p3r1": {
+    "constraints": {
+      "pairs": 22,
+      "missing": [],
+      "inactive": [],
+      "pulse_width_ns": 3.502,
+      "pnr_warnings": []
+    },
+    "status": "PASS",
+    "clocks": {
+      "clk50": 20.0,
+      "sys20": 50.0,
+      "motor100": 10.0,
+      "rtc39k": 25600.0
+    },
+    "fmax": {
+      "clk50": 194.08,
+      "sys20": 25.554,
+      "motor100": 113.789,
+      "rtc39k": 1094.017
+    },
+    "violated_endpoints": {
+      "Setup": 0,
+      "Hold": 0
+    },
+    "pins": {
+      "clk50": "E2",
+      "reset_btn": "H11",
+      "break_btn": "H10",
+      "uart_rx": "B3",
+      "uart_tx": "C3",
+      "adc_nsel_o": "F5",
+      "adc_sck_o": "A11",
+      "hall_pad_i[0]": "H5",
+      "hall_pad_i[1]": "H8",
+      "hall_pad_i[2]": "G7",
+      "adc_din_i[0]": "L5",
+      "adc_din_i[1]": "K11",
+      "adc_din_i[2]": "E11",
+      "hin_pad[0]": "G10",
+      "hin_pad[1]": "G11",
+      "hin_pad[2]": "D10",
+      "lin_pad[0]": "D11",
+      "lin_pad[1]": "B10",
+      "lin_pad[2]": "B11"
+    },
+    "resources": {
+      "Logic": 10967,
+      "Register": 5468,
+      "BSRAM": 18,
+      "I/O Port": 19,
+      "PLLA": 1
+    },
+    "worst": {
+      "setup": {
+        "ns": 1.212,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_3_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/compare/ccr_u_q_5_s0/CE",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "motor": {
+        "ns": 1.212,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_3_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/compare/ccr_u_q_5_s0/CE",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "cpu": {
+        "ns": 10.868,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_2_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram_itcm/mem_r_3_mem_r_3_0_0_s/ADB[8]",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      },
+      "motor_to_sys": {
+        "ns": 4.996,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_3_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_10_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "sys20:[R]"
+      },
+      "sys_to_motor": {
+        "ns": 6.772,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_up/meta_q_s0/D",
+        "launch": "sys20:[R]",
+        "capture": "motor100:[R]"
+      },
+      "hold": {
+        "ns": 0.275,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_mems/u_expl_axi_icb2axi/u_sirv_gnrl_axi_buffer/o_axi_ar_fifo/dp_gt0.vec_0_dfflrs/qout_r_0_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_mems/u_expl_axi_icb2axi/u_sirv_gnrl_axi_buffer/o_axi_ar_fifo/dp_gt0.vec_0_dfflrs/qout_r_0_s1/D",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      },
+      "recovery": {
+        "ns": 1.119,
+        "source": "u_soc/reset_count_11_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/CLEAR",
+        "launch": "sys20:[F]",
+        "capture": "motor100:[R]"
+      },
+      "removal": {
+        "ns": 0.502,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc_bus_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_regs/icb_rsp_rdata_o_17_s0/CLEAR",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      }
+    },
+    "within_reported_motor_paths": {
+      "hall_to_cancel": null,
+      "hall_to_counter": null,
+      "hall_to_irq": null,
+      "hall_all": {
+        "ns": 2.271,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/filter_ticks_q_0_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/consecutive_q_13_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "deadtime_all": {
+        "ns": 1.329,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_3_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[1].dt/drive_q_0_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "counter_all": {
+        "ns": 1.547,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_3_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_3_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      }
+    },
+    "printed_motor_paths": 450,
+    "timing_models": [
+      "Setup Delay Model Slow 0.855V 0C C1/I0",
+      "Hold Delay Model Fast 0.945V 85C C1/I0"
+    ],
+    "hashes": {
+      "e203_bldc_soc_tr_content.html": "53a1cebbbd278cd04c5d05ccffcd2cc456c88298f6caaf18bf6a289f9a3b9f82",
+      "e203_bldc_soc.pin.html": "06e3b946af89ce530a04d2d04d222c7009ab71d6b64d32c8fcf94efd8e6d5808",
+      "e203_bldc_soc.rpt.txt": "f998bb51c5c74dad4d68728fa78fdcb669884d56e9618bae0c5a655b952b8c4e"
+    },
+    "bank_pins": {
+      "drivers": {
+        "u_core/u_pwm/bank_apply_4_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_u_q"
+          ],
+          "max_net_ns": 1.465
+        },
+        "u_core/u_pwm/bank_apply_5_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_v_q"
+          ],
+          "max_net_ns": 1.248
+        },
+        "u_core/u_pwm/bank_apply_6_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_w_q"
+          ],
+          "max_net_ns": 0.75
+        },
+        "u_core/u_pwm/bank_apply_2_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "arr_q"
+          ],
+          "max_net_ns": 0.572
+        },
+        "u_core/u_pwm/bank_apply_3_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "align_q",
+            "dead_q",
+            "sync_rect_q"
+          ],
+          "max_net_ns": 0.545
+        },
+        "u_core/u_pwm/bank_apply_0_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "rate_q"
+          ],
+          "max_net_ns": 0.535
+        },
+        "u_core/u_pwm/bank_apply_1_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "skip_q"
+          ],
+          "max_net_ns": 0.355
+        }
+      },
+      "observed_pins": 107,
+      "peak_fanout": 17,
+      "location_sample_sha256": "13cafd34b39bdca704a3d9956b45b60d9232cceb8783f82023470cdae70e0d08"
+    },
+    "reset_nets": {
+      "u_core/u_hall/filter_ticks_q_0_s0/Q": {
+        "fanout": 2,
+        "location": "R5C3[3][B]",
+        "arcs": 28,
+        "longest_ns": 1.174
+      },
+      "u_cdc/u_motor_reset/release_q_s0/Q": {
+        "fanout": 633,
+        "location": "R22C7[0][A]",
+        "arcs": 486,
+        "longest_ns": 2.652
+      },
+      "u_core/u_hall/threshold_q_1_s0/Q": {
+        "fanout": 2,
+        "location": "R4C4[3][A]",
+        "arcs": 6,
+        "longest_ns": 0.52
+      },
+      "u_core/u_hall/hall_sync_q_0_s0/Q": {
+        "fanout": 20,
+        "location": "R6C8[0][A]",
+        "arcs": 23,
+        "longest_ns": 0.335
+      },
+      "u_core/u_hall/hall_sample_valid_o_s3/Q": {
+        "fanout": 4,
+        "location": "R8C5[1][A]",
+        "arcs": 1,
+        "longest_ns": 0.009
+      },
+      "u_core/u_hall/consecutive_q_13_s0/Q": {
+        "fanout": 4,
+        "location": "R2C4[1][A]",
+        "arcs": 1,
+        "longest_ns": 0.012
+      }
+    },
+    "under_0p5ns": 0,
+    "under_1ns": 0,
+    "meets_target": true,
+    "reset_registers": {
+      "sync_ff": 2,
+      "hall_ff": "102(102)",
+      "pwm_ff": "241(142)",
+      "sha256": "91e01e8ad5aa12fcae9a1904042cac2cab877f11d8d1525eb7972fe95e01c106"
+    }
+  },
+  "p4r1": {
+    "constraints": {
+      "pairs": 22,
+      "missing": [],
+      "inactive": [],
+      "pulse_width_ns": 3.502,
+      "pnr_warnings": []
+    },
+    "status": "PASS",
+    "clocks": {
+      "clk50": 20.0,
+      "sys20": 50.0,
+      "motor100": 10.0,
+      "rtc39k": 25600.0
+    },
+    "fmax": {
+      "clk50": 221.193,
+      "sys20": 26.684,
+      "motor100": 108.688,
+      "rtc39k": 1402.739
+    },
+    "violated_endpoints": {
+      "Setup": 0,
+      "Hold": 0
+    },
+    "pins": {
+      "clk50": "E2",
+      "reset_btn": "H11",
+      "break_btn": "H10",
+      "uart_rx": "B3",
+      "uart_tx": "C3",
+      "adc_nsel_o": "F5",
+      "adc_sck_o": "A11",
+      "hall_pad_i[0]": "H5",
+      "hall_pad_i[1]": "H8",
+      "hall_pad_i[2]": "G7",
+      "adc_din_i[0]": "L5",
+      "adc_din_i[1]": "K11",
+      "adc_din_i[2]": "E11",
+      "hin_pad[0]": "G10",
+      "hin_pad[1]": "G11",
+      "hin_pad[2]": "D10",
+      "lin_pad[0]": "D11",
+      "lin_pad[1]": "B10",
+      "lin_pad[2]": "B11"
+    },
+    "resources": {
+      "Logic": 10965,
+      "Register": 5468,
+      "BSRAM": 18,
+      "I/O Port": 19,
+      "PLLA": 1
+    },
+    "worst": {
+      "setup": {
+        "ns": 0.799,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_9_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "motor": {
+        "ns": 0.799,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_9_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "cpu": {
+        "ns": 12.525,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_1_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_srams/u_e203_dtcm_ram/u_e203_dtcm_gnrl_ram/u_sirv_sim_ram_dtcm/mem_r_C_mem_r_C_0_0_s/CEB",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      },
+      "motor_to_sys": {
+        "ns": 4.89,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_0_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_10_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "sys20:[R]"
+      },
+      "sys_to_motor": {
+        "ns": 6.686,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_up/meta_q_s0/D",
+        "launch": "sys20:[R]",
+        "capture": "motor100:[R]"
+      },
+      "hold": {
+        "ns": 0.275,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_snap/req_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_snap/req_q_s0/D",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      },
+      "recovery": {
+        "ns": 1.67,
+        "source": "u_soc/reset_count_11_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_meta_q_s0/CLEAR",
+        "launch": "sys20:[F]",
+        "capture": "motor100:[R]"
+      },
+      "removal": {
+        "ns": 0.395,
+        "source": "u_soc/clk_unit/release_pipe_2_s0/Q",
+        "destination": "u_soc/clk_unit/rtc_div_0_s0/CLEAR",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      }
+    },
+    "within_reported_motor_paths": {
+      "hall_to_cancel": null,
+      "hall_to_counter": null,
+      "hall_to_irq": {
+        "ns": 3.177,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/hall_sync_q_0_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_irq/pending_o_1_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "hall_all": {
+        "ns": 2.689,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/filter_ticks_q_0_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/consecutive_q_15_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "deadtime_all": {
+        "ns": 1.485,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[0].dt/drive_q_0_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "counter_all": {
+        "ns": 0.799,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_9_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      }
+    },
+    "printed_motor_paths": 450,
+    "timing_models": [
+      "Setup Delay Model Slow 0.855V 0C C1/I0",
+      "Hold Delay Model Fast 0.945V 85C C1/I0"
+    ],
+    "hashes": {
+      "e203_bldc_soc_tr_content.html": "c7c2bc50eb657e79afb857939ded9b660bd05cad80704c93f000a9883e55b099",
+      "e203_bldc_soc.pin.html": "b5b74a74d5171c6eefba3ae728a4c1aae0c2e75de039f701269f0270ea8ab7d0",
+      "e203_bldc_soc.rpt.txt": "e4ad0bab6b052ccd7f6b463193790305364a3cc00b58844d9d98ce88a8e3cd79"
+    },
+    "bank_pins": {
+      "drivers": {
+        "u_core/u_pwm/bank_apply_2_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "arr_q"
+          ],
+          "max_net_ns": 0.59
+        },
+        "u_core/u_pwm/bank_apply_5_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_v_q"
+          ],
+          "max_net_ns": 0.712
+        },
+        "u_core/u_pwm/bank_apply_4_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_u_q"
+          ],
+          "max_net_ns": 0.707
+        },
+        "u_core/u_pwm/bank_apply_3_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "sync_rect_q",
+            "dead_q",
+            "align_q"
+          ],
+          "max_net_ns": 0.545
+        },
+        "u_core/u_pwm/bank_apply_6_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_w_q"
+          ],
+          "max_net_ns": 0.636
+        },
+        "u_core/u_pwm/bank_apply_0_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "rate_q"
+          ],
+          "max_net_ns": 0.35
+        },
+        "u_core/u_pwm/bank_apply_1_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "skip_q"
+          ],
+          "max_net_ns": 0.547
+        }
+      },
+      "observed_pins": 107,
+      "peak_fanout": 17,
+      "location_sample_sha256": "3b8d872e9207d274fde090bf79d031b630c13bf2cb83dd66ea06a026d71b1ab8"
+    },
+    "reset_nets": {
+      "u_cdc/u_motor_reset/release_q_s0/Q": {
+        "fanout": 633,
+        "location": "R26C78[1][B]",
+        "arcs": 818,
+        "longest_ns": 2.974
+      },
+      "u_core/u_hall/filter_ticks_q_0_s0/Q": {
+        "fanout": 2,
+        "location": "R25C75[0][A]",
+        "arcs": 23,
+        "longest_ns": 1.349
+      },
+      "u_core/u_hall/hall_sync_q_0_s0/Q": {
+        "fanout": 20,
+        "location": "R2C61[0][A]",
+        "arcs": 38,
+        "longest_ns": 1.142
+      },
+      "u_core/u_hall/consecutive_q_0_s0/Q": {
+        "fanout": 4,
+        "location": "R23C76[0][B]",
+        "arcs": 16,
+        "longest_ns": 1.822
+      }
+    },
+    "under_0p5ns": 0,
+    "under_1ns": 10,
+    "meets_target": false,
+    "reset_registers": {
+      "sync_ff": 2,
+      "hall_ff": "102(102)",
+      "pwm_ff": "241(142)",
+      "sha256": "91e01e8ad5aa12fcae9a1904042cac2cab877f11d8d1525eb7972fe95e01c106"
+    }
+  },
+  "p1r2": {
+    "constraints": {
+      "pairs": 22,
+      "missing": [],
+      "inactive": [],
+      "pulse_width_ns": 3.502,
+      "pnr_warnings": []
+    },
+    "status": "PASS",
+    "clocks": {
+      "clk50": 20.0,
+      "sys20": 50.0,
+      "motor100": 10.0,
+      "rtc39k": 25600.0
+    },
+    "fmax": {
+      "clk50": 185.96,
+      "sys20": 24.653,
+      "motor100": 117.126,
+      "rtc39k": 1040.65
+    },
+    "violated_endpoints": {
+      "Setup": 0,
+      "Hold": 0
+    },
+    "pins": {
+      "clk50": "E2",
+      "reset_btn": "H11",
+      "break_btn": "H10",
+      "uart_rx": "B3",
+      "uart_tx": "C3",
+      "adc_nsel_o": "F5",
+      "adc_sck_o": "A11",
+      "hall_pad_i[0]": "H5",
+      "hall_pad_i[1]": "H8",
+      "hall_pad_i[2]": "G7",
+      "adc_din_i[0]": "L5",
+      "adc_din_i[1]": "K11",
+      "adc_din_i[2]": "E11",
+      "hin_pad[0]": "G10",
+      "hin_pad[1]": "G11",
+      "hin_pad[2]": "D10",
+      "lin_pad[0]": "D11",
+      "lin_pad[1]": "B10",
+      "lin_pad[2]": "B11"
+    },
+    "resources": {
+      "Logic": 10964,
+      "Register": 5468,
+      "BSRAM": 18,
+      "I/O Port": 19,
+      "PLLA": 1
+    },
+    "worst": {
+      "setup": {
+        "ns": 1.462,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/compare/ccr_w_q_16_s0/CE",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "motor": {
+        "ns": 1.462,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/compare/ccr_w_q_16_s0/CE",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "cpu": {
+        "ns": 9.438,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_13_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_cpu_top/u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram_itcm/mem_r_3_mem_r_3_0_0_s/ADB[10]",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      },
+      "motor_to_sys": {
+        "ns": 4.324,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/fault_q_1_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_11_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "sys20:[R]"
+      },
+      "sys_to_motor": {
+        "ns": 7.109,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_bus_up/meta_q_s0/D",
+        "launch": "sys20:[R]",
+        "capture": "motor100:[R]"
+      },
+      "hold": {
+        "ns": 0.275,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[2].dt/remaining_q_4_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[2].dt/remaining_q_4_s1/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "recovery": {
+        "ns": 1.096,
+        "source": "u_soc/reset_count_11_s1/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_meta_q_s0/CLEAR",
+        "launch": "sys20:[F]",
+        "capture": "motor100:[R]"
+      },
+      "removal": {
+        "ns": 0.488,
+        "source": "u_soc/clk_unit/release_pipe_2_s0/Q",
+        "destination": "u_soc/clk_unit/rtc_div_7_s0/CLEAR",
+        "launch": "sys20:[R]",
+        "capture": "sys20:[R]"
+      }
+    },
+    "within_reported_motor_paths": {
+      "hall_to_cancel": null,
+      "hall_to_counter": null,
+      "hall_to_irq": null,
+      "hall_all": {
+        "ns": 2.011,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/filter_ticks_q_0_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_hall/consecutive_q_14_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "deadtime_all": {
+        "ns": 2.015,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[2].dt/drive_q_0_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/g_bridge[1].dt/drive_q_0_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      },
+      "counter_all": {
+        "ns": 1.503,
+        "source": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_cdc/u_motor_reset/release_q_s0/Q",
+        "destination": "u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_core/u_pwm/count_o_11_s0/D",
+        "launch": "motor100:[R]",
+        "capture": "motor100:[R]"
+      }
+    },
+    "printed_motor_paths": 450,
+    "timing_models": [
+      "Setup Delay Model Slow 0.855V 0C C1/I0",
+      "Hold Delay Model Fast 0.945V 85C C1/I0"
+    ],
+    "hashes": {
+      "e203_bldc_soc_tr_content.html": "a61bb823fa8a1625a48c6337b7221799804d1f1c57cbbb8e70b70b034ad4a049",
+      "e203_bldc_soc.pin.html": "72bafe358179f50915594e16ad5d62c21e6326b9c0ae4db53259717fb208c638",
+      "e203_bldc_soc.rpt.txt": "17321c73761abc559ff61b1620d45a8d24264198d8bb13d1c4fd0a4341271560"
+    },
+    "bank_pins": {
+      "drivers": {
+        "u_core/u_pwm/bank_apply_6_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_w_q"
+          ],
+          "max_net_ns": 1.539
+        },
+        "u_core/u_pwm/bank_apply_5_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_v_q"
+          ],
+          "max_net_ns": 1.03
+        },
+        "u_core/u_pwm/bank_apply_4_s2/F": {
+          "fanout": 17,
+          "loads_seen": 17,
+          "groups": [
+            "compare/ccr_u_q"
+          ],
+          "max_net_ns": 1.025
+        },
+        "u_core/u_pwm/bank_apply_0_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "rate_q"
+          ],
+          "max_net_ns": 0.865
+        },
+        "u_core/u_pwm/bank_apply_1_s2/F": {
+          "fanout": 13,
+          "loads_seen": 13,
+          "groups": [
+            "skip_q"
+          ],
+          "max_net_ns": 0.553
+        },
+        "u_core/u_pwm/bank_apply_3_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "align_q",
+            "dead_q",
+            "sync_rect_q"
+          ],
+          "max_net_ns": 0.651
+        },
+        "u_core/u_pwm/bank_apply_2_s2/F": {
+          "fanout": 15,
+          "loads_seen": 15,
+          "groups": [
+            "arr_q"
+          ],
+          "max_net_ns": 0.553
+        }
+      },
+      "observed_pins": 107,
+      "peak_fanout": 17,
+      "location_sample_sha256": "e01a71b6a9386bc9613345ee7d8443384de5fd0518d29807e19d0662623b2d31"
+    },
+    "reset_nets": {
+      "u_cdc/u_motor_reset/release_q_s0/Q": {
+        "fanout": 633,
+        "location": "R9C63[0][A]",
+        "arcs": 625,
+        "longest_ns": 2.517
+      },
+      "u_core/u_hall/filter_ticks_q_0_s0/Q": {
+        "fanout": 2,
+        "location": "R30C78[3][A]",
+        "arcs": 29,
+        "longest_ns": 1.799
+      },
+      "u_core/u_hall/consecutive_q_0_s0/Q": {
+        "fanout": 4,
+        "location": "R32C79[3][A]",
+        "arcs": 17,
+        "longest_ns": 1.804
+      },
+      "u_core/u_hall/hall_sync_q_2_s0/Q": {
+        "fanout": 8,
+        "location": "R2C68[0][A]",
+        "arcs": 45,
+        "longest_ns": 1.745
+      },
+      "u_core/u_hall/filled_q_0_s3/Q": {
+        "fanout": 2,
+        "location": "R32C81[0][A]",
+        "arcs": 1,
+        "longest_ns": 0.006
+      },
+      "u_core/u_hall/consecutive_q_3_s0/Q": {
+        "fanout": 4,
+        "location": "R32C79[1][A]",
+        "arcs": 1,
+        "longest_ns": 0.006
+      },
+      "u_core/u_hall/consecutive_q_4_s0/Q": {
+        "fanout": 6,
+        "location": "R33C77[0][A]",
+        "arcs": 1,
+        "longest_ns": 0.009
+      },
+      "u_core/u_hall/consecutive_q_6_s0/Q": {
+        "fanout": 4,
+        "location": "R32C77[1][A]",
+        "arcs": 1,
+        "longest_ns": 0.009
+      },
+      "u_core/u_hall/consecutive_q_15_s0/Q": {
+        "fanout": 3,
+        "location": "R33C79[0][A]",
+        "arcs": 1,
+        "longest_ns": 0.009
+      }
+    },
+    "under_0p5ns": 0,
+    "under_1ns": 0,
+    "meets_target": true,
+    "reset_registers": {
+      "sync_ff": 2,
+      "hall_ff": "102(102)",
+      "pwm_ff": "241(142)",
+      "sha256": "91e01e8ad5aa12fcae9a1904042cac2cab877f11d8d1525eb7972fe95e01c106"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+PASS sweep phase=0 ns, START gaps=18150..38150 ns, SCK3 at +1270..1310 ns per 20 us slot
+PASS stalled motor100 before first launch
+PASS rejected RUN before first conversion
+PASS stopped motor100, sys20 guard trip 39000 ns after CS
+PASS stopped sys20, motor trip 39075 ns after frame
+PASS one missing conversion while launch clocks continue
+PASS busy collision, missed launch reported, active frame preserved
+PASS bad header invalidated zero and latched trip
+PASS early and missing wrap, adjacent STOP, sticky fault
+PASS reset, fresh sampling and recalibration
+../../../sim/tb_sync_edges.sv:223: $finish called at 12848930000 (1ps)
+PASS sweep phase=1 ns, START gaps=18150..38150 ns, SCK3 at +1261..1281 ns per 20 us slot
+../../../sim/tb_sync_edges.sv:223: $finish called at 1481285000 (1ps)
+PASS sweep phase=5 ns, START gaps=18150..38150 ns, SCK3 at +1265..1285 ns per 20 us slot
+../../../sim/tb_sync_edges.sv:223: $finish called at 1481285000 (1ps)
+PASS sweep phase=9 ns, START gaps=18150..38150 ns, SCK3 at +1269..1289 ns per 20 us slot
+../../../sim/tb_sync_edges.sv:223: $finish called at 1481285000 (1ps)
+PASS sweep phase=10 ns, START gaps=18150..38150 ns, SCK3 at +1270..1310 ns per 20 us slot
+../../../sim/tb_sync_edges.sv:223: $finish called at 1481295000 (1ps)
+PASS sweep phase=17 ns, START gaps=18150..38150 ns, SCK3 at +1267..1287 ns per 20 us slot
+../../../sim/tb_sync_edges.sv:223: $finish called at 1481295000 (1ps)
+PASS sweep phase=29 ns, START gaps=18150..38150 ns, SCK3 at +1269..1289 ns per 20 us slot
+../../../sim/tb_sync_edges.sv:223: $finish called at 1481305000 (1ps)
+PASS sweep phase=37 ns, START gaps=18150..38150 ns, SCK3 at +1267..1287 ns per 20 us slot
+../../../sim/tb_sync_edges.sv:223: $finish called at 1481315000 (1ps)
+PASS sweep phase=49 ns, START gaps=18150..38150 ns, SCK3 at +1269..1289 ns per 20 us slot
+../../../sim/tb_sync_edges.sv:223: $finish called at 1481325000 (1ps)

@@ -1,0 +1,54 @@
+=== STA e203_bldc_drive_2_1_tune_tr_content.html (ns) ===
+Setup violating endpoints 0
+Hold violating endpoints 0
+sys20 target 20.000(MHz) Fmax 20.504(MHz)
+motor100 target 100.000(MHz) Fmax 102.531(MHz)
+Setup min 0.211 path 1
+Hold min 0.001 path 1
+Recovery min 5.418 path 1
+Removal min 0.475 path 1
+PulseWidth min 3.907 path 1
+Setup #1 0.211 motor100:[R] -> sys20:[R] fault_q_2_s1/Q -> u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_12_s0/D
+  levels 7 skew -0.022 cell: 2.822, 29.192%; route: 6.464, 66.852%; tC2Q: 0.382, 3.956%
+  AT  route  cell  fanout  node
+  1.717 - 0.382 3 fault_q_2_s1/Q
+  3.097 0.919 0.461 6 n781_s1/F
+  4.313 0.719 0.498 4 hall_fault_s2/F
+  4.999 0.160 0.526 50 u_pwm/running_s/F
+  6.779 1.365 0.415 8 n13_s2/F
+  8.410 1.170 0.461 7 u_soc/e203_soc_ins/n369_s2/F
+  11.003 2.131 0.461 1 u_soc/e203_soc_ins/n393_s0/F
+  11.003 0.000 - 1 u_e203_subsys_perips/u_sirv_gpio_top/u_sirv_gpio/T_3256_12_s0/D
+Recovery #1 5.418 sys20:[R] -> motor100:[R] u_regs/u_guard/trip_o_s0/Q -> u_pwm/break_capture_q_1_s0/PRESET
+  levels 2 skew -0.014 cell: 0.235, 5.615%; route: 3.582, 85.603%; tC2Q: 0.368, 8.781%
+  AT  route  cell  fanout  node
+  1.699 - 0.368 17 u_regs/u_guard/trip_o_s0/Q
+  4.283 2.349 0.235 3 n475_s0/F
+  5.517 1.234 - 1 u_pwm/break_capture_q_1_s0/PRESET
+ADC SDC rows 10 (J-DRIVE-2.0 expects 4 pad and 6 CDC rows)
+  Actived set_max_delay -from [get_ports {adc_din_i*}] -to [get_clocks {sys20}] 30.000
+  Actived set_min_delay -from [get_ports {adc_din_i*}] -to [get_clocks {sys20}] 0.000
+  Actived set_max_delay -from [get_clocks {sys20}] -to [get_ports {adc_nsel_o adc_sck_o}] 30.000
+  Actived set_min_delay -from [get_clocks {sys20}] -to [get_ports {adc_nsel_o adc_sck_o}] 0.000
+  Actived set_max_delay -from [get_clocks {motor100}] -to [get_pins {u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_adc_sync/u_evt/meta_q_s*/D}] 10.000
+  Actived set_min_delay -from [get_clocks {motor100}] -to [get_pins {u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_adc_sync/u_evt/meta_q_s*/D}] 0.000
+  Actived set_max_delay -from [get_clocks {motor100}] -to [get_pins {u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_adc_sync/u_fault/meta_q_s*/D}] 10.000
+  Actived set_min_delay -from [get_clocks {motor100}] -to [get_pins {u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_adc_sync/u_fault/meta_q_s*/D}] 0.000
+  Actived set_max_delay -from [get_clocks {sys20}] -to [get_pins {u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_adc_sync/u_beat/meta_q_s*/D}] 10.000
+  Actived set_min_delay -from [get_clocks {sys20}] -to [get_pins {u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_adc_sync/u_beat/meta_q_s*/D}] 0.000
+Drive permit CDC SDC rows 2 (J-DRIVE-2.0 expects 2)
+  Actived set_max_delay -from [get_clocks {motor100}] -to [get_pins {u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_drive_sync/meta_q_s*/D}] 50.000
+  Actived set_min_delay -from [get_clocks {motor100}] -to [get_pins {u_soc/e203_soc_ins/u_e203_subsys_top/u_e203_subsys_main/u_e203_subsys_perips/u_bldc/u_drive_sync/meta_q_s*/D}] 0.000
+ADC Setup group 23 min shown 30.551 nodes shown adc_din_i_0 adc_din_i_1 adc_din_i_2
+ADC Setup group 24 min shown 22.319 nodes shown adc_nsel_o adc_sck_o
+ADC Setup group 25 min shown 9.096 nodes shown u_adc_sync/u_evt/meta_q
+ADC Setup group 26 min shown 8.909 nodes shown u_adc_sync/u_fault/meta_q
+ADC Setup group 27 min shown 8.928 nodes shown u_adc_sync/u_beat/meta_q
+Drive permit CDC Setup group 28 min shown 48.609 target u_drive_sync/meta_q
+ADC Hold group 23 min shown 0.106 nodes shown adc_din_i_0 adc_din_i_1 adc_din_i_2
+ADC Hold group 24 min shown 3.816 nodes shown adc_nsel_o adc_sck_o
+ADC Hold group 25 min shown 0.338 nodes shown u_adc_sync/u_evt/meta_q
+ADC Hold group 26 min shown 0.431 nodes shown u_adc_sync/u_fault/meta_q
+ADC Hold group 27 min shown 0.42 nodes shown u_adc_sync/u_beat/meta_q
+Drive permit CDC Hold group 28 min shown 0.58 target u_drive_sync/meta_q
+=== END STA ===

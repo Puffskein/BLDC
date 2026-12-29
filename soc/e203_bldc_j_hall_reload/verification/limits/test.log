@@ -1,0 +1,2 @@
+PASS LIMITS checks=83222 accepted=22509 K=0..8191 axis=UVW
+tb_limits.sv:63: $finish called at 1664550000 (1ps)

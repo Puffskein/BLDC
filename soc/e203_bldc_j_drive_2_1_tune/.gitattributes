@@ -1,0 +1,4 @@
+* -text
+*.vcd -diff
+*.fs -diff
+*_tr_content.html -diff

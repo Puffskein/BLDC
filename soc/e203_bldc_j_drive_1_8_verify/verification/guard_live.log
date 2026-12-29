@@ -1,0 +1,16 @@
+PASS masks, pre-zero and stale-peak interlocks
+VCD info: dumpfile guard_live.vcd opened for output.
+case=2 t=2890026 ns peak=39 level=0 running=1 trip=0
+case=2 t=2930026 ns peak=40 level=1 running=1 trip=0
+case=2 t=2970026 ns peak=60 level=2 running=1 trip=0
+case=2 t=3010026 ns peak=0 level=0 running=1 trip=0
+PASS serial ADC peak=100 -> BREAK t=3069875 ns, hold-to-trip=13550 ns, internal gates=0
+PASS sticky trip through STOP, TESTRESET, ZERO, CLEAR, re-arm and dry start
+PASS injected fault aborts pending CFG and retains distinct marker
+PASS invalid serial prefix trips while running
+PASS halted sys20 cut by motor100 watchdog and latched after resume
+PASS clean STOP/re-arm and external BREAK preserved
+PASS link loss and sticky lock
+PASS real drive requires applied initial bank, fixed profile, equal capped CCR, single-use grant and sticky cutoff
+PASS guard_live: 25 ms controller timeout despite valid ADC, duty inhibited, sticky IRQ
+../../../sim/tb_guard_live.sv:316: $finish called at 38594801000 (1ps)

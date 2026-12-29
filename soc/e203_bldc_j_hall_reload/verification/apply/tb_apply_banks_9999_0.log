@@ -1,0 +1,4 @@
+ICB accepted=4726 responded=4726 cancelled=0 motor CFG=73 CMD=3 SNAP=1
+PASS apply banks all-field, isolated, repeated, invalid and running commits
+tb_apply_banks.sv:46: $finish called at 709850000 (1ps)
+LOCKSTEP checked=70962 committed=42 vetoed=31

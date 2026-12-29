@@ -1,0 +1,8 @@
+ICB accepted=51 responded=51 cancelled=0 motor CFG=1 CMD=3 SNAP=1
+ICB accepted=102 responded=102 cancelled=0 motor CFG=2 CMD=6 SNAP=2
+ICB accepted=153 responded=153 cancelled=0 motor CFG=3 CMD=9 SNAP=3
+ICB accepted=204 responded=204 cancelled=0 motor CFG=4 CMD=12 SNAP=4
+ICB accepted=255 responded=255 cancelled=0 motor CFG=5 CMD=15 SNAP=5
+ICB accepted=306 responded=306 cancelled=0 motor CFG=6 CMD=18 SNAP=6
+PASS: invalid Hall qualified trials=6 N=4 publish=6 no restart
+tb_hall_qualify.sv:42: $finish called at 53700000 (1ps)

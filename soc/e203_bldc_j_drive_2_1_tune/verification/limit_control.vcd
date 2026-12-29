@@ -1,0 +1,365 @@
+$comment Synthetic C replay. Independent scenarios joined in order. $end
+$timescale 1ns $end
+$scope module replay $end
+$var wire 32 A scenario [31:0] $end
+$var wire 32 B tick [31:0] $end
+$var wire 32 C peak_counts [31:0] $end
+$var wire 32 D action [31:0] $end
+$var wire 32 E trip [31:0] $end
+$var wire 32 F state [31:0] $end
+$var wire 32 G ref_rpm [31:0] $end
+$var wire 32 H rpm [31:0] $end
+$var wire 32 I applied_ccr [31:0] $end
+$var wire 32 J request_ccr [31:0] $end
+$var wire 32 K i_q8 [31:0] $end
+$upscope $end
+$enddefinitions $end
+#0
+b1 A
+b1 B
+b10011111 C
+b0 D
+b0 E
+b10 F
+b0 G
+b0 H
+b1111000 I
+b10000010 J
+b0 K
+#10009600
+b1 A
+b10 B
+b10100000 C
+b1 D
+b0 E
+b10 F
+b0 G
+b0 H
+b10000010 I
+b10000010 J
+b0 K
+#20019200
+b1 A
+b11 B
+b11110000 C
+b10 D
+b0 E
+b10 F
+b0 G
+b0 H
+b10000010 I
+b1100100 J
+b0 K
+#30028800
+b1 A
+b100 B
+b1001011000 C
+b11 D
+b1 E
+b101 F
+b0 G
+b0 H
+b1100100 I
+b0 J
+b0 K
+#40038400
+b1 A
+b101 B
+b0 C
+b11 D
+b1 E
+b101 F
+b0 G
+b0 H
+b0 I
+b0 J
+b0 K
+#50048000
+b10 A
+b1 B
+b10011111 C
+b0 D
+b0 E
+b10 F
+b0 G
+b0 H
+b1111000 I
+b10000010 J
+b0 K
+#60057600
+b10 A
+b10 B
+b10100000 C
+b1 D
+b0 E
+b10 F
+b0 G
+b0 H
+b10000010 I
+b10000010 J
+b0 K
+#70067200
+b10 A
+b11 B
+b11110000 C
+b10 D
+b0 E
+b10 F
+b0 G
+b0 H
+b10000010 I
+b1100100 J
+b0 K
+#80076800
+b10 A
+b100 B
+b1 C
+b0 D
+b0 E
+b10 F
+b0 G
+b1111101 H
+b1100100 I
+b1101110 J
+b0 K
+#90086400
+b10 A
+b101 B
+b1 C
+b0 D
+b0 E
+b10 F
+b0 G
+b1111101 H
+b1101110 I
+b1111000 J
+b0 K
+#100096000
+b10 A
+b110 B
+b1 C
+b0 D
+b0 E
+b11 F
+b1111101 G
+b1111101 H
+b1111000 I
+b1111000 J
+b111100000000000 K
+#110105600
+b10 A
+b111 B
+b0 C
+b0 D
+b0 E
+b11 F
+b1111111 G
+b1111101 H
+b1111000 I
+b1111011 J
+b111100000001000 K
+#120115200
+b10 A
+b1000 B
+b10100000 C
+b1 D
+b0 E
+b11 F
+b10000001 G
+b1111101 H
+b1111011 I
+b1111011 J
+b111010100000000 K
+#130124800
+b10 A
+b1001 B
+b1001010111 C
+b10 D
+b0 E
+b11 F
+b10000011 G
+b1111101 H
+b1111011 I
+b1011101 J
+b101010000000000 K
+#140134400
+b10 A
+b1010 B
+b0 C
+b0 D
+b0 E
+b11 F
+b10000110 G
+b1111101 H
+b1011101 I
+b1100010 J
+b101010000100100 K
+#150144000
+b10 A
+b1011 B
+b1001011000 C
+b11 D
+b1 E
+b101 F
+b0 G
+b0 H
+b1100010 I
+b0 J
+b0 K
+#160153600
+b10 A
+b1100 B
+b0 C
+b11 D
+b1 E
+b101 F
+b0 G
+b0 H
+b0 I
+b0 J
+b0 K
+#170163200
+b11 A
+b1 B
+b10011111 C
+b0 D
+b0 E
+b10 F
+b0 G
+b0 H
+b1111000 I
+b10000010 J
+b0 K
+#180172800
+b11 A
+b10 B
+b10100000 C
+b1 D
+b0 E
+b10 F
+b0 G
+b0 H
+b10000010 I
+b10000010 J
+b0 K
+#190182400
+b11 A
+b11 B
+b11110000 C
+b10 D
+b0 E
+b10 F
+b0 G
+b0 H
+b10000010 I
+b1100100 J
+b0 K
+#200192000
+b11 A
+b100 B
+b1 C
+b0 D
+b0 E
+b10 F
+b0 G
+b1111101 H
+b1100100 I
+b1101110 J
+b0 K
+#210201600
+b11 A
+b101 B
+b1 C
+b0 D
+b0 E
+b10 F
+b0 G
+b1111101 H
+b1101110 I
+b1111000 J
+b0 K
+#220211200
+b11 A
+b110 B
+b1 C
+b0 D
+b0 E
+b11 F
+b1111101 G
+b1111101 H
+b1111000 I
+b1111000 J
+b111100000000000 K
+#230220800
+b11 A
+b111 B
+b0 C
+b0 D
+b0 E
+b11 F
+b1111111 G
+b1111101 H
+b1111000 I
+b1111011 J
+b111100000001000 K
+#240230400
+b11 A
+b1000 B
+b10100000 C
+b1 D
+b0 E
+b11 F
+b10000001 G
+b1111101 H
+b1111011 I
+b1111011 J
+b111010100000000 K
+#250240000
+b11 A
+b1001 B
+b1001010111 C
+b10 D
+b0 E
+b11 F
+b10000011 G
+b1111101 H
+b1111011 I
+b1011101 J
+b101010000000000 K
+#260249600
+b11 A
+b1010 B
+b0 C
+b0 D
+b0 E
+b11 F
+b10000110 G
+b1111101 H
+b1011101 I
+b1100010 J
+b101010000100100 K
+#270259200
+b11 A
+b1011 B
+b0 C
+b11 D
+b1 E
+b101 F
+b0 G
+b0 H
+b1100010 I
+b0 J
+b0 K
+#280268800
+b11 A
+b1100 B
+b0 C
+b11 D
+b1 E
+b101 F
+b0 G
+b0 H
+b0 I
+b0 J
+b0 K
+#290278400
